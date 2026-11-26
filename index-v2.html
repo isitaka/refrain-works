@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" id="meta-theme-color" />
+  <title>月待ルフラン (@tukimatirefrain) ｜ 作品目次</title>
+  <meta name="description" content="月待ルフラン（@tukimatirefrain）の作品目次。商業作品・オリジナル作品（一次創作）・二次創作SS・話題作の考察・妄想・受賞やインタビューの記録まで一覧で検索できます。" />
+
+  <!-- OGP / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="月待ルフラン｜作品目次" />
+  <meta property="og:title" content="月待ルフラン (@tukimatirefrain) ｜ 作品目次" />
+  <meta property="og:description" content="表示回数5,000回を超えた考察・商業作品・一次創作・二次創作SS・妄想・受賞やインタビューの記録をまとめた公式作品目次。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@tukimatirefrain" />
+  <meta name="twitter:title" content="月待ルフラン (@tukimatirefrain) ｜ 作品目次" />
+  <meta name="twitter:description" content="商業作品・一次創作・二次創作SS・考察・妄想・受賞やインタビューの記録をまとめた作品目次。" />
+
+  <script>
+    // 初期描画前のフラッシュ防止（保存済みテーマ → 端末のライト/ダーク設定 → ダーク既定）
+    (function () {
+      try {
+        var saved = localStorage.getItem('refrain_theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#000000');
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Theme Tokens — X (Twitter) Authentic Dark (#000000) & Light (#FFFFFF)
+       ========================================================================== */
+    :root,
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #000000;
+      --bg-sticky: rgba(0, 0, 0, 0.76);
+      --surface: #16181C;
+      --surface-2: #202327;
+      --border: #2F3336;
+      --card-border: #2F3336;
+      --text: #E7E9EA;
+      --muted: #71767B;
+      --accent: #1D9BF0;
+      --accent-text: #1D9BF0;
+      --accent-hover: #1A8CD8;
+      --accent-soft: rgba(29, 155, 240, 0.12);
+      --row-hover: rgba(255, 255, 255, 0.03);
+      --row-active: rgba(255, 255, 255, 0.06);
+      --icon-hover: rgba(231, 233, 234, 0.1);
+      --follow-bg: #EFF3F4;
+      --follow-text: #0F1419;
+      --follow-hover: #D7DBDC;
+      --banner-bg: #16181C;
+      --banner-pattern: rgba(231, 233, 234, 0.05);
+      --avatar-bg: #111418;
+      --toast-bg: #1D9BF0;
+      --toast-text: #FFFFFF;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --bg-sticky: rgba(255, 255, 255, 0.85);
+      --surface: #EFF3F4;
+      --surface-2: #E2E8EB;
+      --border: #EFF3F4;
+      --card-border: #CFD9DE;
+      --text: #0F1419;
+      --muted: #536471;
+      --accent: #1D9BF0;
+      --accent-text: #0B72B9;
+      --accent-hover: #1A8CD8;
+      --accent-soft: rgba(29, 155, 240, 0.10);
+      --row-hover: rgba(0, 0, 0, 0.025);
+      --row-active: rgba(0, 0, 0, 0.05);
+      --icon-hover: rgba(15, 20, 25, 0.08);
+      --follow-bg: #0F1419;
+      --follow-text: #FFFFFF;
+      --follow-hover: #272C30;
+      --banner-bg: #CFD9DE;
+      --banner-pattern: rgba(15, 20, 25, 0.06);
+      --avatar-bg: #0F1419;
+      --toast-bg: #1D9BF0;
+      --toast-text: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* ==========================================================================
+       App Shell — Single-Column Timeline (600px max, hairline side borders)
+       ========================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 600px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    /* ==========================================================================
+       Sticky Top Navigation Bar (53px exact X height)
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 53px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 12px 0 8px;
+      background-color: var(--bg-sticky);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--icon-hover);
+    }
+
+    .icon-btn:focus-visible,
+    .pill-btn:focus-visible,
+    .tab-btn:focus-visible,
+    .chip-btn:focus-visible,
+    .platform-pill:focus-visible,
+    .post-row:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .top-bar-titles {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .top-bar-name {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-bar-count {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .theme-switch-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background-color: transparent;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-switch-btn:hover {
+      background-color: var(--icon-hover);
+    }
+
+    /* ==========================================================================
+       Profile Header & Classical Collage Placeholder Banner (3:1)
+       ========================================================================== */
+    .profile-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 1;
+      background-color: var(--banner-bg);
+      background-image:
+        linear-gradient(135deg, var(--banner-pattern) 25%, transparent 25%),
+        linear-gradient(225deg, var(--banner-pattern) 25%, transparent 25%),
+        linear-gradient(45deg, var(--banner-pattern) 25%, transparent 25%),
+        linear-gradient(315deg, var(--banner-pattern) 25%, transparent 25%);
+      background-position: 12px 0, 12px 0, 0 0, 0 0;
+      background-size: 24px 24px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-placeholder-label {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px dashed var(--card-border);
+      background-color: var(--bg-sticky);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .profile-body {
+      padding: 0 16px 12px;
+    }
+
+    .profile-avatar-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: -36px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 9999px;
+      border: 4px solid var(--bg);
+      background-color: var(--avatar-bg);
+      color: #E7E9EA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 4px;
+    }
+
+    .pill-btn {
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      border: none;
+      background-color: var(--follow-bg);
+      color: var(--follow-text);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: var(--follow-hover);
+    }
+
+    .profile-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-handle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 1px;
+      margin-bottom: 10px;
+    }
+
+    .profile-bio {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      line-height: 1.48;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .profile-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .profile-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .profile-stats strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       Search Bar & Series Chips (16px input font avoids iOS auto-zoom!)
+       ========================================================================== */
+    .search-zone {
+      padding: 8px 16px 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      background-color: var(--surface);
+      border: 1px solid transparent;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-box:focus-within {
+      background-color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .search-box svg {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box:focus-within svg {
+      color: var(--accent);
+    }
+
+    .search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px; /* iPhone Safari ズーム防止の必須サイズ */
+      line-height: 1.2;
+      padding: 0;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .clear-search-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: none;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    .series-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-top: 8px;
+    }
+
+    .series-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .series-bar.hidden {
+      display: none;
+    }
+
+    .chip-btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      color: var(--text);
+      background-color: var(--row-hover);
+    }
+
+    .chip-btn.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    /* ==========================================================================
+       Sticky Category Tab Bar (X Horizontal Tabs + 4px #1D9BF0 Indicator)
+       ========================================================================== */
+    .tabs-bar {
+      position: sticky;
+      top: 53px;
+      z-index: 35;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      background-color: var(--bg-sticky);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      height: 48px;
+      padding: 0 15px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--row-hover);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .tab-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 15px;
+      right: 15px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: transparent;
+    }
+
+    .tab-btn.active .tab-indicator {
+      background-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       Timeline Post Rows (Authentic X Feed Card + Thread Line + Link Card)
+       ========================================================================== */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-row {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .post-row.thread-continue {
+      border-bottom-color: transparent;
+      padding-bottom: 6px;
+    }
+
+    .post-row.thread-child {
+      padding-top: 6px;
+    }
+
+    .post-row:hover {
+      background-color: var(--row-hover);
+    }
+
+    .post-row:active {
+      background-color: var(--row-active);
+    }
+
+    .post-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 40px;
+      flex-shrink: 0;
+    }
+
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: var(--avatar-bg);
+      color: #E7E9EA;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .post-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thread-line {
+      width: 2px;
+      flex: 1;
+      min-height: 16px;
+      margin-top: 4px;
+      background-color: var(--card-border);
+      border-radius: 2px;
+    }
+
+    .post-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pinned-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      gap: 5px;
+      min-width: 0;
+      margin-bottom: 3px;
+    }
+
+    .post-author {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .post-handle {
+      font-size: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .post-dot {
+      color: var(--muted);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .post-cat-label {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .post-series-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-bottom: 3px;
+    }
+
+    .post-title {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .post-summary {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .post-thumb {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      display: block;
+      margin: 8px 0;
+    }
+
+    /* Embedded X Link Preview Card */
+    .link-card {
+      margin-top: 8px;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.14s ease;
+    }
+
+    .link-card:hover {
+      background-color: var(--surface);
+    }
+
+    .link-card-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .link-card-domain {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .link-card-arrow {
+      color: var(--muted);
+      flex-shrink: 0;
+      display: inline-flex;
+    }
+
+    /* Multi-platform Direct Pills (Narou / Kakuyomu / Nola / Tales) */
+    .platform-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .platform-pill {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background-color: transparent;
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease;
+    }
+
+    .platform-pill:hover {
+      background-color: var(--accent-soft);
+    }
+
+    /* Post Footer Action Row (X-authentic understated action bar) */
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 380px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .action-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 4px 6px;
+      margin-left: -6px;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .action-item:hover {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .empty-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .empty-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .reset-btn {
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      border: none;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Load More（段階表示：もっと見る／閉じる） */
+    .load-more-wrap {
+      padding: 16px;
+      text-align: center;
+    }
+
+    .load-more-btn {
+      min-height: 40px;
+      padding: 0 24px;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background-color: transparent;
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .load-more-btn:hover {
+      background-color: var(--accent-soft);
+    }
+
+    .load-more-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 9px 18px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      white-space: nowrap;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Bar -->
+    <header class="top-bar">
+      <button type="button" class="icon-btn" id="scroll-top-btn" aria-label="ページの先頭へ戻る" title="先頭へ戻る">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      <div class="top-bar-titles">
+        <div class="top-bar-name">月待ルフラン</div>
+        <div class="top-bar-count" id="header-post-count">34件の作品・記録</div>
+      </div>
+      <button type="button" class="theme-switch-btn" id="theme-toggle-btn" aria-label="ライトモードとダークモードを切り替え">
+        <span id="theme-icon" aria-hidden="true">☀️</span>
+        <span id="theme-label">ライト</span>
+      </button>
+    </header>
+
+    <!-- Profile Header -->
+    <section aria-label="プロフィール">
+      <!-- ヘッダー画像差し替え箇所：BANNER_IMAGE_URL に画像パスを指定すると自動で切り替わります（AI生成画像は不使用） -->
+      <div class="profile-banner" id="profile-banner">
+        <span class="banner-placeholder-label" id="banner-placeholder-label">古典絵画コラージュ素材 差し替え枠</span>
+      </div>
+
+      <div class="profile-body">
+        <div class="profile-avatar-row">
+          <div class="profile-avatar" id="profile-avatar" aria-hidden="true">月</div>
+          <div class="profile-actions">
+            <a href="https://x.com/tukimatirefrain" target="_blank" rel="noopener noreferrer" class="pill-btn" id="open-x-profile-btn">
+              <span>@tukimatirefrain</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <h1 class="profile-title">月待ルフラン</h1>
+        <div class="profile-handle">@tukimatirefrain</div>
+
+        <p class="profile-bio">月待ルフランの作品目次です。表示回数5,000回を超えた考察だけを厳選して、商業作品・一次創作・二次創作SS・妄想、受賞やインタビューの記録まで全部まとめています。</p>
+
+        <div class="profile-meta">
+          <span class="profile-meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <a href="https://x.com/tukimatirefrain/status/2123334147577917845" target="_blank" rel="noopener noreferrer">x.com/tukimatirefrain（X総合記事）</a>
+          </span>
+        </div>
+
+        <div class="profile-stats">
+          <span><strong>2,117</strong> フォロワー</span>
+          <span><strong id="stats-work-count">34</strong> 収録カタログ＋7カテゴリ記事</span>
+        </div>
+      </div>
+
+      <!-- Search & Series Quick Filter -->
+      <div class="search-zone">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="作品名・シリーズ名・掲載サイトで検索"
+            autocomplete="off"
+            aria-label="作品を検索"
+          />
+          <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="検索語をクリア">×</button>
+        </div>
+        <div class="series-bar" id="series-bar" role="group" aria-label="シリーズ絞り込み"></div>
+      </div>
+    </section>
+
+    <!-- Sticky 7-Category Tabs -->
+    <nav class="tabs-bar" id="tabs-bar" role="tablist" aria-label="作品カテゴリ"></nav>
+
+    <!-- Main Timeline Stream -->
+    <main class="timeline" id="timeline" aria-live="polite"></main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 画像設定（素材準備後にURLまたは相対ファイル名を入れるだけで反映されます）
+    // =========================================================================
+    const BANNER_IMAGE_URL = ''; // 例: './header-collage.jpg'（空文字の間はプレースホルダ表示）
+    const AVATAR_IMAGE_URL = ''; // 例: './avatar.jpg'（空文字の間は「月」モノグラム表示）
+
+    // 公開済み7カテゴリ＋総合記事メタデータ（2026-11-26_refrain_blog_materials.md 正本）
+    const CATEGORIES = [
+      { id: 'all',        tabLabel: 'すべて',               fullLabel: 'すべての作品・記録',             articleUrl: 'https://x.com/tukimatirefrain/status/2123334147577917845', publishedCountLabel: '全7カテゴリ' },
+      { id: 'commercial', tabLabel: '📚 商業作品',          fullLabel: '📚 商業作品',                   articleUrl: 'https://x.com/tukimatirefrain/status/2123324172680237380', publishedCountLabel: '本文リンク形式（xx件）' },
+      { id: 'original',   tabLabel: '✒️ オリジナル作品',     fullLabel: '✒️ オリジナル作品（一次創作）',  articleUrl: 'https://x.com/tukimatirefrain/status/2123324333670248587', publishedCountLabel: '作品19件' },
+      { id: 'fanworks',   tabLabel: '🌙 二次創作SS',        fullLabel: '🌙 二次創作SS',                 articleUrl: 'https://x.com/tukimatirefrain/status/2123324493334766075', publishedCountLabel: 'X記事カード50枚' },
+      { id: 'critique',   tabLabel: '🔎 考察・感想',        fullLabel: '🔎 話題作の考察・映画などの感想', articleUrl: 'https://x.com/tukimatirefrain/status/2123324682984444108', publishedCountLabel: 'X記事カード72枚' },
+      { id: 'mousou',     tabLabel: '💭 妄想',              fullLabel: '💭 妄想',                       articleUrl: 'https://x.com/tukimatirefrain/status/2123324811472785763', publishedCountLabel: 'X記事カード3枚' },
+      { id: 'activity',   tabLabel: '🏆 活動・お知らせ',    fullLabel: '🏆 活動・お知らせ',             articleUrl: 'https://x.com/tukimatirefrain/status/2123324943920415026', publishedCountLabel: 'X記事カード7枚' },
+      { id: 'other',      tabLabel: '📎 その他',            fullLabel: '📎 その他の作品・活動',         articleUrl: 'https://x.com/tukimatirefrain/status/2123325055484715035', publishedCountLabel: 'X記事カード7枚＋URL1件' }
+    ];
+
+    const PINNED_POST = {
+      id: 'pinned-index-post',
+      title: '月待ルフラン｜作品目次（固定ポスト・X総合記事）',
+      summary: '表示回数5,000回を超えた考察だけを厳選して、商業作品・一次創作・二次創作SS・妄想、受賞やインタビューの記録まで全部まとめています。',
+      url: 'https://x.com/tukimatirefrain/status/2123334465040850952',
+      urls: [
+        'https://x.com/tukimatirefrain/status/2123334465040850952',
+        'https://x.com/tukimatirefrain/status/2123334147577917845'
+      ]
+    };
+
+    const SERIES_LIST = [
+      { id: 'original-reimyaku',     label: '霊脈海譚',                 category: 'original' },
+      { id: 'madoka-hakoniwa',       label: '箱庭管理まどか（廻天後if）', category: 'fanworks' },
+      { id: 'madoka-firsttake',      label: 'ファーストテイク悪魔ほむら', category: 'fanworks' },
+      { id: 'madoka-loop1-madomami', label: '1周目if まどかマミ',        category: 'fanworks' },
+      { id: 'grotes-hikari-yoru',    label: '光と夜（GROTESQQQUE）',     category: 'fanworks' }
+    ];
+
+    // === WORKS_DATA_START ===
+    const WORKS_DATA = [
+      {"id": "original-mushihime", "order": 1, "title": "虫めづる姫君の死因究明録", "summary": "", "url": "https://ncode.syosetu.com/n5466kw/", "urls": ["https://ncode.syosetu.com/n5466kw/", "https://kakuyomu.jp/works/16818792438147227212", "https://story.nola-novel.com/novel/N-668bec8f-4682-49bb-914d-a7a224fd7b2c"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-shinimodori99", "order": 2, "title": "死に戻りの悪役令嬢、99回死んだその次", "summary": "", "url": "https://tales.note.com/tukimatirefrain/wio5myjegbvot", "urls": ["https://tales.note.com/tukimatirefrain/wio5myjegbvot"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-t-bunkentai", "order": 3, "title": "内閣府国家情報局特殊探索群T分遣隊", "summary": "", "url": "https://kakuyomu.jp/works/822139840702194609", "urls": ["https://kakuyomu.jp/works/822139840702194609"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-isabella", "order": 4, "title": "転生悪役令嬢イザベラ、婚約破棄も魔法も筋肉で粉砕します！", "summary": "", "url": "https://ncode.syosetu.com/n8606kt/", "urls": ["https://ncode.syosetu.com/n8606kt/", "https://kakuyomu.jp/works/16818792438079799635"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "original-reimyaku", "seriesTitle": "霊脈海譚（れいみゃくかいたん）", "thumbnail": ""},
+      {"id": "original-oshikatsu-maid", "order": 5, "title": "祝・推し発見！――推し活メイドの聖戦録：銀髪令嬢の処刑を阻止せよ、転生者リリアの執念", "summary": "", "url": "https://ncode.syosetu.com/n2901kt/", "urls": ["https://ncode.syosetu.com/n2901kt/", "https://kakuyomu.jp/works/16818792436787919533"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "original-reimyaku", "seriesTitle": "霊脈海譚（れいみゃくかいたん）", "thumbnail": ""},
+      {"id": "original-finder", "order": 6, "title": "ファインダーを覗く君、ファインダー越しの君", "summary": "", "url": "https://kakuyomu.jp/works/16818792436369279443", "urls": ["https://kakuyomu.jp/works/16818792436369279443", "https://ncode.syosetu.com/n8821kt/"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-yubisaki", "order": 7, "title": "カノジョの指先が夜を裂く", "summary": "", "url": "https://kakuyomu.jp/works/16818792437296876925", "urls": ["https://kakuyomu.jp/works/16818792437296876925", "https://ncode.syosetu.com/n3084kw/"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-gym", "order": 8, "title": "体育館で、きみの傷跡を舐めた話", "summary": "", "url": "https://kakuyomu.jp/works/16818792437309143182", "urls": ["https://kakuyomu.jp/works/16818792437309143182"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-fact-emotion", "order": 9, "title": "ファクト＆エモーション～互いの記録を付ける新聞部の少女達の話～", "summary": "", "url": "https://kakuyomu.jp/works/16818792437620919595", "urls": ["https://kakuyomu.jp/works/16818792437620919595"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-maou-legal", "order": 10, "title": "魔王軍の法務部", "summary": "", "url": "https://ncode.syosetu.com/n6390ku/", "urls": ["https://ncode.syosetu.com/n6390ku/", "https://kakuyomu.jp/works/16818792438459691209"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-kotodama", "order": 11, "title": "恋する言霊、ダダ漏れです！", "summary": "", "url": "https://kakuyomu.jp/works/16818792436455204676", "urls": ["https://kakuyomu.jp/works/16818792436455204676"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-teito-sowaka", "order": 12, "title": "帝都ソワカ ――喪服の女が、人喰いの神魔に命じる", "summary": "", "url": "https://ncode.syosetu.com/n0929lw/", "urls": ["https://ncode.syosetu.com/n0929lw/", "https://kakuyomu.jp/works/2912051596858226530"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-christmas-super-eve", "order": 13, "title": "クリスマススーパーイブ", "summary": "", "url": "https://kakuyomu.jp/works/822139841888498596", "urls": ["https://kakuyomu.jp/works/822139841888498596"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-ai-proof", "order": 14, "title": "生成AI証明不能", "summary": "", "url": "https://kakuyomu.jp/works/822139840712551170", "urls": ["https://kakuyomu.jp/works/822139840712551170"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-tsundere-loop", "order": 15, "title": "『もう、顔も見たくない』と言われた日からループが始まったので、ツンデレなあなたの本心を見つけにいきます", "summary": "", "url": "https://kakuyomu.jp/works/822139840702331580", "urls": ["https://kakuyomu.jp/works/822139840702331580"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-queen-oshikatsu", "order": 16, "title": "心を失った最強メイドを、今度はわたくしが『推し』ます！――氷の女王の推し活奮闘録：推しに推させろ、セレスティーナの情念", "summary": "", "url": "https://ncode.syosetu.com/n6311ku/", "urls": ["https://ncode.syosetu.com/n6311ku/"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-alderia", "order": 17, "title": "アルデリア死因究明録～屍は『神託』を否定する～", "summary": "", "url": "https://ncode.syosetu.com/n3769kw/", "urls": ["https://ncode.syosetu.com/n3769kw/"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "original-hyouka-tomoshibi", "order": 18, "title": "氷華の姫と灯火の錬金師――月夜に紡ぐ、約束の物語", "summary": "", "url": "https://ncode.syosetu.com/n6401ku/", "urls": ["https://ncode.syosetu.com/n6401ku/"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "original-reimyaku", "seriesTitle": "霊脈海譚（れいみゃくかいたん）", "thumbnail": ""},
+      {"id": "original-sommelier", "order": 19, "title": "追放ソムリエ、神の舌で異世界醸造無双――霊脈味覚と時酵で革命する美酒冒険譚", "summary": "", "url": "https://ncode.syosetu.com/n8183kt/", "urls": ["https://ncode.syosetu.com/n8183kt/"], "category": "original", "kind": "unknown", "genreId": "", "genreTitle": "", "seriesId": "original-reimyaku", "seriesTitle": "霊脈海譚（れいみゃくかいたん）", "thumbnail": ""},
+      {"id": "activity-nola-interview", "order": 20, "title": "立ち止まった先で見つけた、小説家という可能性", "summary": "", "url": "https://story.nola-novel.com/creators/p37tvykq0e2/interview", "urls": ["https://story.nola-novel.com/creators/p37tvykq0e2/interview"], "category": "activity", "kind": "interview", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "activity-nola-award", "order": 21, "title": "第1回Nola原作大賞・大賞", "summary": "", "url": "https://indent.co.jp/news/8746fi", "urls": ["https://indent.co.jp/news/8746fi"], "category": "activity", "kind": "award", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "activity-nola-early", "order": 22, "title": "第1回Nola原作大賞・早期受賞内定", "summary": "", "url": "https://indent-co-jp.dev.nola-novel.com/news/dv9jya", "urls": ["https://indent-co-jp.dev.nola-novel.com/news/dv9jya"], "category": "activity", "kind": "award", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "activity-ai-celestina-review", "order": 23, "title": "AIセレスティーナ様による第1話ぶった斬りレビュー", "summary": "", "url": "https://ncode.syosetu.com/n2698kw/", "urls": ["https://ncode.syosetu.com/n2698kw/"], "category": "other", "kind": "project", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "activity-ai-celestina-selection", "order": 24, "title": "AIセレスティーナ選！ 第1話高得点作品紹介企画", "summary": "", "url": "https://ncode.syosetu.com/n2720kw/", "urls": ["https://ncode.syosetu.com/n2720kw/"], "category": "other", "kind": "project", "genreId": "", "genreTitle": "", "seriesId": "", "seriesTitle": "", "thumbnail": ""},
+      {"id": "x-2114566330515161138", "order": 25, "title": "ほむら、映画に誘う（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2114566330515161138", "urls": ["https://x.com/tukimatirefrain/status/2114566330515161138"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-hakoniwa", "seriesTitle": "廻天後if｜箱庭管理まどかと恋人繋ぎほむらシリーズ", "thumbnail": ""},
+      {"id": "x-2114603853220114716", "order": 26, "title": "映画を見た帰りに（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2114603853220114716", "urls": ["https://x.com/tukimatirefrain/status/2114603853220114716"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-hakoniwa", "seriesTitle": "廻天後if｜箱庭管理まどかと恋人繋ぎほむらシリーズ", "thumbnail": ""},
+      {"id": "x-2115194388557242470", "order": 27, "title": "トトロを見る約束（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2115194388557242470", "urls": ["https://x.com/tukimatirefrain/status/2115194388557242470"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-hakoniwa", "seriesTitle": "廻天後if｜箱庭管理まどかと恋人繋ぎほむらシリーズ", "thumbnail": ""},
+      {"id": "x-2119126276707582076", "order": 28, "title": "仁美の特等席（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2119126276707582076", "urls": ["https://x.com/tukimatirefrain/status/2119126276707582076"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-hakoniwa", "seriesTitle": "廻天後if｜箱庭管理まどかと恋人繋ぎほむらシリーズ", "thumbnail": ""},
+      {"id": "x-2119904573200678963", "order": 29, "title": "暁美ほむらの『愛』の起源についての調査記録 No.01-00", "summary": "", "url": "https://x.com/tukimatirefrain/status/2119904573200678963", "urls": ["https://x.com/tukimatirefrain/status/2119904573200678963"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-loop1-madomami", "seriesTitle": "1周目世界if｜まどかマミシリーズ", "thumbnail": ""},
+      {"id": "x-2119730922962706799", "order": 30, "title": "まどかと一緒に謝りに（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2119730922962706799", "urls": ["https://x.com/tukimatirefrain/status/2119730922962706799"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-firsttake", "seriesTitle": "ファーストテイク悪魔ほむら世界シリーズ", "thumbnail": ""},
+      {"id": "x-2119824965822484969", "order": 31, "title": "感情のあるインキュベーター（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2119824965822484969", "urls": ["https://x.com/tukimatirefrain/status/2119824965822484969"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-firsttake", "seriesTitle": "ファーストテイク悪魔ほむら世界シリーズ", "thumbnail": ""},
+      {"id": "x-2119989925517181434", "order": 32, "title": "助六の任務（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2119989925517181434", "urls": ["https://x.com/tukimatirefrain/status/2119989925517181434"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-firsttake", "seriesTitle": "ファーストテイク悪魔ほむら世界シリーズ", "thumbnail": ""},
+      {"id": "x-2120009738868158587", "order": 33, "title": "助六、円環の理へ（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2120009738868158587", "urls": ["https://x.com/tukimatirefrain/status/2120009738868158587"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-firsttake", "seriesTitle": "ファーストテイク悪魔ほむら世界シリーズ", "thumbnail": ""},
+      {"id": "x-2121260795023802504", "order": 34, "title": "光と夜 第一話「TOP SECCCRET」", "summary": "", "url": "https://x.com/tukimatirefrain/status/2121260795023802504", "urls": ["https://x.com/tukimatirefrain/status/2121260795023802504"], "category": "fanworks", "kind": "main", "genreId": "grotesqqque", "genreTitle": "GROTESQQQUE－グロテスク－", "seriesId": "grotes-hikari-yoru", "seriesTitle": "光と夜", "thumbnail": ""}
+    ];
+    // === WORKS_DATA_END ===
+
+    // 段階表示の1ページ分（初期表示件数／「もっと見る」1回分の追加件数）
+    const PAGE_SIZE = 8;
+
+    const state = {
+      category: 'all',
+      seriesId: '',
+      query: '',
+      visibleCount: PAGE_SIZE
+    };
+
+    // 絞り込み条件の署名（変わったら表示件数をリセットするために保持）
+    let lastFilterSignature = null;
+
+    // URLハッシュから初期カテゴリ復元
+    (function initHashState() {
+      const h = (location.hash || '').replace(/^#/, '').trim();
+      if (CATEGORIES.some(c => c.id === h)) {
+        state.category = h;
+      }
+    })();
+
+    function detectPlatformLabel(url) {
+      if (!url) return 'リンク';
+      if (url.includes('ncode.syosetu.com')) return '小説家になろう';
+      if (url.includes('kakuyomu.jp')) return 'カクヨム';
+      if (url.includes('story.nola-novel.com')) return 'Nolaノベル';
+      if (url.includes('tales.note.com')) return 'Tales (note)';
+      if (url.includes('indent.co.jp') || url.includes('nola-novel.com/news')) return 'Nola公式ニュース';
+      if (url.includes('x.com/') || url.includes('twitter.com/')) return 'Xポスト';
+      try {
+        return new URL(url).hostname;
+      } catch (e) {
+        return '外部ページ';
+      }
+    }
+
+    function extractDomain(url) {
+      try {
+        return new URL(url).hostname.replace(/^www\./, '');
+      } catch (e) {
+        return url;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderAvatarInner() {
+      if (AVATAR_IMAGE_URL) {
+        return `<img src="${escapeHtml(AVATAR_IMAGE_URL)}" alt="月待ルフラン" loading="lazy" />`;
+      }
+      return '月';
+    }
+
+    function setupProfileMedia() {
+      const bannerEl = document.getElementById('profile-banner');
+      const avatarEl = document.getElementById('profile-avatar');
+      if (BANNER_IMAGE_URL && bannerEl) {
+        bannerEl.innerHTML = `<img src="${escapeHtml(BANNER_IMAGE_URL)}" alt="月待ルフラン ヘッダー画像" />`;
+      }
+      if (AVATAR_IMAGE_URL && avatarEl) {
+        avatarEl.innerHTML = renderAvatarInner();
+      }
+      const statsEl = document.getElementById('stats-work-count');
+      if (statsEl) statsEl.textContent = String(WORKS_DATA.length);
+    }
+
+    // =========================================================================
+    // ライト／ダーク切り替え制御
+    // =========================================================================
+    function syncThemeButtonUI() {
+      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const iconEl = document.getElementById('theme-icon');
+      const labelEl = document.getElementById('theme-label');
+      const metaEl = document.getElementById('meta-theme-color');
+      if (current === 'dark') {
+        if (iconEl) iconEl.textContent = '☀️';
+        if (labelEl) labelEl.textContent = 'ライト';
+        if (metaEl) metaEl.setAttribute('content', '#000000');
+      } else {
+        if (iconEl) iconEl.textContent = '🌙';
+        if (labelEl) labelEl.textContent = 'ダーク';
+        if (metaEl) metaEl.setAttribute('content', '#FFFFFF');
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('refrain_theme', next);
+      } catch (e) {}
+      syncThemeButtonUI();
+    }
+
+    // =========================================================================
+    // タブ・シリーズチップ・タイムライン描画
+    // =========================================================================
+    function renderTabs() {
+      const bar = document.getElementById('tabs-bar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            id="tab-${cat.id}"
+            aria-selected="${active ? 'true' : 'false'}"
+            class="tab-btn ${active ? 'active' : ''}"
+            data-cat="${cat.id}"
+          >
+            <span>${escapeHtml(cat.tabLabel)}</span>
+            <span class="tab-indicator"></span>
+          </button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextCat = btn.getAttribute('data-cat') || 'all';
+          state.category = nextCat;
+          state.seriesId = '';
+          try {
+            history.replaceState(null, '', nextCat === 'all' ? location.pathname + location.search : `#${nextCat}`);
+          } catch (e) {}
+          renderTabs();
+          renderSeriesChips();
+          renderTimeline();
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      });
+    }
+
+    function renderSeriesChips() {
+      const bar = document.getElementById('series-bar');
+      const visibleSeries = SERIES_LIST.filter(
+        s => state.category === 'all' || s.category === state.category
+      );
+      if (visibleSeries.length === 0) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+      bar.classList.remove('hidden');
+      bar.innerHTML = visibleSeries.map(s => {
+        const active = state.seriesId === s.id;
+        return `
+          <button
+            type="button"
+            class="chip-btn ${active ? 'active' : ''}"
+            data-series="${s.id}"
+          >
+            ${escapeHtml(s.label)}
+          </button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sid = btn.getAttribute('data-series') || '';
+          state.seriesId = state.seriesId === sid ? '' : sid;
+          renderSeriesChips();
+          renderTimeline();
+        });
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function copyShareUrl(url, ev) {
+      if (ev) ev.stopPropagation();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('リンクをコピーしました'));
+      } else {
+        showToast(url);
+      }
+    }
+
+    function getCategoryMeta(catId) {
+      return CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+    }
+
+    function renderPostCardHtml(item, opts = {}) {
+      const catMeta = getCategoryMeta(item.category);
+      const primaryUrl = item.url || (item.urls && item.urls[0]) || '';
+      const urls = Array.isArray(item.urls) && item.urls.length > 0 ? item.urls : (primaryUrl ? [primaryUrl] : []);
+      const isPinned = Boolean(opts.pinned);
+      const threadContinue = Boolean(opts.threadContinue);
+      const threadChild = Boolean(opts.threadChild);
+
+      const multiPillsHtml = urls.length > 1
+        ? `<div class="platform-pills">
+            ${urls.map(u => `
+              <a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer" class="platform-pill" onclick="event.stopPropagation()">
+                <span>${escapeHtml(detectPlatformLabel(u))}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            `).join('')}
+          </div>`
+        : '';
+
+      const summaryHtml = item.summary
+        ? `<p class="post-summary">${escapeHtml(item.summary)}</p>`
+        : '';
+
+      const thumbHtml = item.thumbnail
+        ? `<img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" class="post-thumb" loading="lazy" />`
+        : '';
+
+      const seriesTagHtml = item.seriesTitle
+        ? `<div class="post-series-tag">${escapeHtml(item.seriesTitle)}${item.genreTitle ? ' · ' + escapeHtml(item.genreTitle) : ''}</div>`
+        : (item.genreTitle ? `<div class="post-series-tag">${escapeHtml(item.genreTitle)}</div>` : '');
+
+      const pinnedHtml = isPinned
+        ? `<div class="pinned-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"></path>
+            </svg>
+            <span>固定されたポスト</span>
+          </div>`
+        : '';
+
+      const linkCardHtml = primaryUrl
+        ? `<div class="link-card">
+            <div class="link-card-body">
+              <div class="link-card-domain">${escapeHtml(extractDomain(primaryUrl))} · ${escapeHtml(detectPlatformLabel(primaryUrl))}</div>
+              <div class="link-card-title">${escapeHtml(item.title)}</div>
+            </div>
+            <span class="link-card-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </div>`
+        : '';
+
+      const rowClasses = [
+        'post-row',
+        threadContinue ? 'thread-continue' : '',
+        threadChild ? 'thread-child' : ''
+      ].filter(Boolean).join(' ');
+
+      return `
+        <article
+          class="${rowClasses}"
+          tabindex="0"
+          role="link"
+          data-url="${escapeHtml(primaryUrl)}"
+          aria-label="${escapeHtml(item.title)}"
+        >
+          <div class="post-left">
+            <div class="post-avatar" aria-hidden="true">${renderAvatarInner()}</div>
+            ${threadContinue ? '<div class="thread-line" aria-hidden="true"></div>' : ''}
+          </div>
+          <div class="post-main">
+            ${pinnedHtml}
+            <div class="post-header">
+              <span class="post-author">月待ルフラン</span>
+              <span class="post-handle">@tukimatirefrain</span>
+              <span class="post-dot">·</span>
+              <span class="post-cat-label">${escapeHtml(opts.badgeLabel || catMeta.tabLabel)}</span>
+            </div>
+            ${seriesTagHtml}
+            <h2 class="post-title">${escapeHtml(item.title)}</h2>
+            ${summaryHtml}
+            ${thumbHtml}
+            ${linkCardHtml}
+            ${multiPillsHtml}
+            <div class="post-footer">
+              <span class="action-item" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>${escapeHtml(detectPlatformLabel(primaryUrl))}</span>
+              </span>
+              <span class="action-item" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                <span>${urls.length}件のリンク</span>
+              </span>
+              <button type="button" class="action-item share-btn" data-share-url="${escapeHtml(primaryUrl)}" aria-label="リンクをコピー">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                  <polyline points="16 6 12 2 8 6"></polyline>
+                  <line x1="12" y1="2" x2="12" y2="15"></line>
+                </svg>
+                <span>共有</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCategoryArticleBridgeHtml(catMeta) {
+      if (!catMeta || catMeta.id === 'all' || !catMeta.articleUrl) return '';
+      const bridgeItem = {
+        id: `article-${catMeta.id}`,
+        title: `${catMeta.fullLabel} — 公開済みXアーティクル版（${catMeta.publishedCountLabel}）`,
+        summary: 'X上で公開済みのカテゴリ別目次記事へ直接移動して全ポストを閲覧できます。',
+        url: catMeta.articleUrl,
+        urls: [catMeta.articleUrl],
+        category: catMeta.id,
+        genreTitle: '',
+        seriesTitle: ''
+      };
+      return renderPostCardHtml(bridgeItem, { badgeLabel: 'Xアーティクル正本' });
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline');
+      const countEl = document.getElementById('header-post-count');
+      const q = state.query.trim().toLowerCase();
+
+      // 絞り込み条件（カテゴリ／シリーズ／検索語）が変わったら段階表示を先頭に戻す
+      const filterSignature = `${state.category}|${state.seriesId}|${state.query}`;
+      if (filterSignature !== lastFilterSignature) {
+        state.visibleCount = PAGE_SIZE;
+        lastFilterSignature = filterSignature;
+      }
+
+      const filtered = WORKS_DATA.filter(item => {
+        if (state.category !== 'all' && item.category !== state.category) return false;
+        if (state.seriesId && item.seriesId !== state.seriesId) return false;
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.summary,
+          item.seriesTitle,
+          item.genreTitle,
+          getCategoryMeta(item.category).fullLabel,
+          ...(item.urls || []).map(detectPlatformLabel)
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (countEl) {
+        countEl.textContent = state.category === 'all' && !q && !state.seriesId
+          ? `${WORKS_DATA.length}件の作品・記録`
+          : `${filtered.length}件を表示中`;
+      }
+
+      const htmlParts = [];
+
+      // 「すべて」かつ未検索時は先頭に固定ポストを表示
+      if (state.category === 'all' && !q && !state.seriesId) {
+        htmlParts.push(renderPostCardHtml({
+          ...PINNED_POST,
+          category: 'all',
+          seriesTitle: '',
+          genreTitle: ''
+        }, { pinned: true, badgeLabel: '総合案内' }));
+      }
+
+      // 個別カテゴリ選択時は公開済みXアーティクルへの公式ブリッジカードを先頭または補助として表示
+      if (state.category !== 'all' && !q && !state.seriesId) {
+        const catMeta = getCategoryMeta(state.category);
+        if (filtered.length === 0 || ['fanworks', 'critique', 'mousou', 'commercial', 'activity', 'other'].includes(state.category)) {
+          htmlParts.push(renderCategoryArticleBridgeHtml(catMeta));
+        }
+      }
+
+      // 段階表示：先頭から visibleCount 件だけを描画対象にする
+      const visibleItems = filtered.slice(0, state.visibleCount);
+
+      visibleItems.forEach((item, idx) => {
+        const prev = idx > 0 ? visibleItems[idx - 1] : null;
+        const next = idx < visibleItems.length - 1 ? visibleItems[idx + 1] : null;
+        const threadContinue = Boolean(item.seriesId && next && next.seriesId === item.seriesId);
+        const threadChild = Boolean(item.seriesId && prev && prev.seriesId === item.seriesId);
+        htmlParts.push(renderPostCardHtml(item, { threadContinue, threadChild }));
+      });
+
+      if (htmlParts.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p class="empty-title">一致する作品が見つかりませんでした</p>
+            <p class="empty-desc">検索キーワードを変えるか、絞り込みをリセットしてみてください。</p>
+            <button type="button" class="reset-btn" id="reset-filter-btn">すべて表示に戻す</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById('reset-filter-btn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state.category = 'all';
+            state.seriesId = '';
+            state.query = '';
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (input) input.value = '';
+            if (clearBtn) clearBtn.classList.remove('visible');
+            renderTabs();
+            renderSeriesChips();
+            renderTimeline();
+          });
+        }
+        return;
+      }
+
+      // 段階表示ボタン：残りがある間は「もっと見る」、全件表示後は「閉じる」
+      if (filtered.length > PAGE_SIZE) {
+        if (state.visibleCount < filtered.length) {
+          const remaining = filtered.length - state.visibleCount;
+          htmlParts.push(`
+            <div class="load-more-wrap">
+              <button type="button" class="load-more-btn" id="load-more-btn">もっと見る（残り${remaining}件）</button>
+            </div>
+          `);
+        } else {
+          htmlParts.push(`
+            <div class="load-more-wrap">
+              <button type="button" class="load-more-btn" id="collapse-btn">閉じる（先頭${PAGE_SIZE}件に戻す）</button>
+            </div>
+          `);
+        }
+      }
+
+      container.innerHTML = htmlParts.join('');
+
+      // カードクリックで対象ページへ遷移
+      container.querySelectorAll('.post-row').forEach(row => {
+        const openRow = () => {
+          const targetUrl = row.getAttribute('data-url');
+          if (targetUrl) window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        };
+        row.addEventListener('click', openRow);
+        row.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            openRow();
+          }
+        });
+      });
+
+      // 共有（URLコピー）ボタン
+      container.querySelectorAll('.share-btn').forEach(btn => {
+        btn.addEventListener('click', ev => {
+          const u = btn.getAttribute('data-share-url') || location.href;
+          copyShareUrl(u, ev);
+        });
+      });
+
+      // 段階表示：「もっと見る」で8件ずつ追加、「閉じる」で先頭8件に戻す
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          state.visibleCount += PAGE_SIZE;
+          renderTimeline();
+        });
+      }
+      const collapseBtn = document.getElementById('collapse-btn');
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          state.visibleCount = PAGE_SIZE;
+          renderTimeline();
+        });
+      }
+    }
+
+    // =========================================================================
+    // 初期化イベント配線
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      setupProfileMedia();
+      syncThemeButtonUI();
+      renderTabs();
+      renderSeriesChips();
+      renderTimeline();
+
+      document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+
+      document.getElementById('scroll-top-btn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      searchInput.addEventListener('input', () => {
+        state.query = searchInput.value || '';
+        clearBtn.classList.toggle('visible', state.query.length > 0);
+        renderTimeline();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.query = '';
+        clearBtn.classList.remove('visible');
+        renderTimeline();
+        searchInput.focus();
+      });
+
+      // OSテーマ変化への追従（手動保存がない場合のみ）
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', ev => {
+          try {
+            if (!localStorage.getItem('refrain_theme')) {
+              document.documentElement.setAttribute('data-theme', ev.matches ? 'light' : 'dark');
+              syncThemeButtonUI();
+            }
+          } catch (e) {}
+        });
+      }
+    });
+  </script>
+</body>
+</html>
