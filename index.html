@@ -869,34 +869,6 @@
       cursor: pointer;
     }
 
-    /* Load More（段階表示：もっと見る／閉じる） */
-    .load-more-wrap {
-      padding: 16px;
-      text-align: center;
-    }
-
-    .load-more-btn {
-      min-height: 40px;
-      padding: 0 24px;
-      border-radius: 9999px;
-      border: 1px solid var(--card-border);
-      background-color: transparent;
-      color: var(--accent-text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.14s ease;
-    }
-
-    .load-more-btn:hover {
-      background-color: var(--accent-soft);
-    }
-
-    .load-more-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
     /* Toast Notification */
     .toast {
       position: fixed;
@@ -1049,7 +1021,7 @@
       { id: 'madoka-hakoniwa',       label: '箱庭管理まどか（廻天後if）', category: 'fanworks' },
       { id: 'madoka-firsttake',      label: 'ファーストテイク悪魔ほむら', category: 'fanworks' },
       { id: 'madoka-loop1-madomami', label: '1周目if まどかマミ',        category: 'fanworks' },
-      { id: 'grotes-hikari-yoru',    label: '光と夜（GROTESQQQUE）',     category: 'fanworks' }
+      { id: 'grotes-hikari-yoru',    label: '光と夜（GUROTESQQQUE）',     category: 'fanworks' }
     ];
 
     // === WORKS_DATA_START ===
@@ -1087,22 +1059,15 @@
       {"id": "x-2119824965822484969", "order": 31, "title": "感情のあるインキュベーター（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2119824965822484969", "urls": ["https://x.com/tukimatirefrain/status/2119824965822484969"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-firsttake", "seriesTitle": "ファーストテイク悪魔ほむら世界シリーズ", "thumbnail": ""},
       {"id": "x-2119989925517181434", "order": 32, "title": "助六の任務（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2119989925517181434", "urls": ["https://x.com/tukimatirefrain/status/2119989925517181434"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-firsttake", "seriesTitle": "ファーストテイク悪魔ほむら世界シリーズ", "thumbnail": ""},
       {"id": "x-2120009738868158587", "order": 33, "title": "助六、円環の理へ（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2120009738868158587", "urls": ["https://x.com/tukimatirefrain/status/2120009738868158587"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-firsttake", "seriesTitle": "ファーストテイク悪魔ほむら世界シリーズ", "thumbnail": ""},
-      {"id": "x-2121260795023802504", "order": 34, "title": "光と夜 第一話「TOP SECCCRET」", "summary": "", "url": "https://x.com/tukimatirefrain/status/2121260795023802504", "urls": ["https://x.com/tukimatirefrain/status/2121260795023802504"], "category": "fanworks", "kind": "main", "genreId": "grotesqqque", "genreTitle": "GROTESQQQUE－グロテスク－", "seriesId": "grotes-hikari-yoru", "seriesTitle": "光と夜", "thumbnail": ""}
+      {"id": "x-2121260795023802504", "order": 34, "title": "光と夜 第一話「TOP SECCCRET」", "summary": "", "url": "https://x.com/tukimatirefrain/status/2121260795023802504", "urls": ["https://x.com/tukimatirefrain/status/2121260795023802504"], "category": "fanworks", "kind": "main", "genreId": "gurotesqqque", "genreTitle": "GUROTESQQQUE－グロテスク－", "seriesId": "grotes-hikari-yoru", "seriesTitle": "光と夜", "thumbnail": ""}
     ];
     // === WORKS_DATA_END ===
-
-    // 段階表示の1ページ分（初期表示件数／「もっと見る」1回分の追加件数）
-    const PAGE_SIZE = 8;
 
     const state = {
       category: 'all',
       seriesId: '',
-      query: '',
-      visibleCount: PAGE_SIZE
+      query: ''
     };
-
-    // 絞り込み条件の署名（変わったら表示件数をリセットするために保持）
-    let lastFilterSignature = null;
 
     // URLハッシュから初期カテゴリ復元
     (function initHashState() {
@@ -1424,13 +1389,6 @@
       const countEl = document.getElementById('header-post-count');
       const q = state.query.trim().toLowerCase();
 
-      // 絞り込み条件（カテゴリ／シリーズ／検索語）が変わったら段階表示を先頭に戻す
-      const filterSignature = `${state.category}|${state.seriesId}|${state.query}`;
-      if (filterSignature !== lastFilterSignature) {
-        state.visibleCount = PAGE_SIZE;
-        lastFilterSignature = filterSignature;
-      }
-
       const filtered = WORKS_DATA.filter(item => {
         if (state.category !== 'all' && item.category !== state.category) return false;
         if (state.seriesId && item.seriesId !== state.seriesId) return false;
@@ -1472,12 +1430,9 @@
         }
       }
 
-      // 段階表示：先頭から visibleCount 件だけを描画対象にする
-      const visibleItems = filtered.slice(0, state.visibleCount);
-
-      visibleItems.forEach((item, idx) => {
-        const prev = idx > 0 ? visibleItems[idx - 1] : null;
-        const next = idx < visibleItems.length - 1 ? visibleItems[idx + 1] : null;
+      filtered.forEach((item, idx) => {
+        const prev = idx > 0 ? filtered[idx - 1] : null;
+        const next = idx < filtered.length - 1 ? filtered[idx + 1] : null;
         const threadContinue = Boolean(item.seriesId && next && next.seriesId === item.seriesId);
         const threadChild = Boolean(item.seriesId && prev && prev.seriesId === item.seriesId);
         htmlParts.push(renderPostCardHtml(item, { threadContinue, threadChild }));
@@ -1509,24 +1464,6 @@
         return;
       }
 
-      // 段階表示ボタン：残りがある間は「もっと見る」、全件表示後は「閉じる」
-      if (filtered.length > PAGE_SIZE) {
-        if (state.visibleCount < filtered.length) {
-          const remaining = filtered.length - state.visibleCount;
-          htmlParts.push(`
-            <div class="load-more-wrap">
-              <button type="button" class="load-more-btn" id="load-more-btn">もっと見る（残り${remaining}件）</button>
-            </div>
-          `);
-        } else {
-          htmlParts.push(`
-            <div class="load-more-wrap">
-              <button type="button" class="load-more-btn" id="collapse-btn">閉じる（先頭${PAGE_SIZE}件に戻す）</button>
-            </div>
-          `);
-        }
-      }
-
       container.innerHTML = htmlParts.join('');
 
       // カードクリックで対象ページへ遷移
@@ -1551,22 +1488,6 @@
           copyShareUrl(u, ev);
         });
       });
-
-      // 段階表示：「もっと見る」で8件ずつ追加、「閉じる」で先頭8件に戻す
-      const loadMoreBtn = document.getElementById('load-more-btn');
-      if (loadMoreBtn) {
-        loadMoreBtn.addEventListener('click', () => {
-          state.visibleCount += PAGE_SIZE;
-          renderTimeline();
-        });
-      }
-      const collapseBtn = document.getElementById('collapse-btn');
-      if (collapseBtn) {
-        collapseBtn.addEventListener('click', () => {
-          state.visibleCount = PAGE_SIZE;
-          renderTimeline();
-        });
-      }
     }
 
     // =========================================================================
