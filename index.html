@@ -265,21 +265,6 @@
       display: block;
     }
 
-    .banner-placeholder-label {
-      position: absolute;
-      right: 12px;
-      bottom: 10px;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px dashed var(--card-border);
-      background-color: var(--bg-sticky);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-
     .profile-body {
       padding: 0 16px 12px;
     }
@@ -1113,7 +1098,6 @@
     <section aria-label="プロフィール">
       <!-- ヘッダー画像差し替え箇所：BANNER_IMAGE_URL に画像パスを指定すると自動で切り替わります（AI生成画像は不使用） -->
       <div class="profile-banner" id="profile-banner">
-        <span class="banner-placeholder-label" id="banner-placeholder-label">古典絵画コラージュ素材 差し替え枠</span>
       </div>
 
       <div class="profile-body">
@@ -1204,7 +1188,7 @@
     // =========================================================================
     // 画像設定（素材準備後にURLまたは相対ファイル名を入れるだけで反映されます）
     // =========================================================================
-    const BANNER_IMAGE_URL = ''; // 例: './header-collage.jpg'（空文字の間はプレースホルダ表示）
+    const BANNER_IMAGE_URL = ''; // 例: './header-collage.jpg'（空文字の間は模様の背景のみ表示）
     const AVATAR_IMAGE_URL = ''; // 例: './avatar.jpg'（空文字の間は「月」モノグラム表示）
 
     // 公開済み7カテゴリ＋総合記事メタデータ（2026-11-26_refrain_blog_materials.md 正本）
