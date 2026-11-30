@@ -104,9 +104,18 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
       font-size: 15px;
       line-height: 1.45;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    /* 横はみ出し防止。body に overflow-x: hidden を付けると body がスクロールコンテナになり
+       上部バー・カテゴリタブの position: sticky が効かなくなるため、body は clip にする */
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      overflow-x: clip;
     }
 
     a {
@@ -128,7 +137,6 @@
       margin: 0 auto;
       border-left: 1px solid var(--border);
       border-right: 1px solid var(--border);
-      padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
     }
 
     @media (max-width: 600px) {
@@ -205,6 +213,8 @@
       line-height: 1.2;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .theme-switch-btn {
@@ -439,6 +449,14 @@
       color: var(--muted);
     }
 
+    /* type="search" のブラウザ標準クリアボタンを消し、独自の青丸ボタン1つに統一 */
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
     .clear-search-btn {
       width: 22px;
       height: 22px;
@@ -467,14 +485,17 @@
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      padding-top: 8px;
     }
 
     .series-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .series-bar.hidden {
+    .series-rail {
+      margin-top: 8px;
+    }
+
+    .series-rail.hidden {
       display: none;
     }
 
@@ -507,19 +528,23 @@
     /* ==========================================================================
        Sticky Category Tab Bar (X Horizontal Tabs + 4px #1D9BF0 Indicator)
        ========================================================================== */
-    .tabs-bar {
+    /* .scroll-rail（position: relative）より詳細度を上げ、sticky を確実に効かせる */
+    .scroll-rail.tabs-rail {
       position: sticky;
       top: 53px;
       z-index: 35;
-      display: flex;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
       background-color: var(--bg-sticky);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+    }
+
+    .tabs-bar {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
     .tabs-bar::-webkit-scrollbar {
@@ -566,6 +591,86 @@
 
     .tab-btn.active .tab-indicator {
       background-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       Scroll Rail Hints — 横スクロール領域の端フェード＋矢印（タブ／シリーズチップ共通）
+       ========================================================================== */
+    .scroll-rail {
+      position: relative;
+    }
+
+    .scroll-rail::before,
+    .scroll-rail::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 56px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.16s ease;
+    }
+
+    .scroll-rail::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg) 35%, transparent);
+    }
+
+    .scroll-rail::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg) 35%, transparent);
+    }
+
+    .scroll-rail.can-left::before,
+    .scroll-rail.can-right::after {
+      opacity: 1;
+    }
+
+    .scroll-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      margin-top: -14px;
+      padding: 0;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background-color: var(--bg);
+      color: var(--text);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.14s ease;
+    }
+
+    .scroll-arrow:hover {
+      background-color: var(--surface);
+    }
+
+    .scroll-arrow.left {
+      left: 4px;
+    }
+
+    .scroll-arrow.right {
+      right: 4px;
+    }
+
+    .scroll-rail.can-left .scroll-arrow.left,
+    .scroll-rail.can-right .scroll-arrow.right {
+      display: inline-flex;
+    }
+
+    .series-rail .scroll-arrow.left {
+      left: 0;
+    }
+
+    .series-rail .scroll-arrow.right {
+      right: 0;
     }
 
     /* ==========================================================================
@@ -869,6 +974,96 @@
       cursor: pointer;
     }
 
+    /* Category notice（収録0件カテゴリの案内） */
+    .category-notice {
+      margin: 0;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-notice strong {
+      color: var(--text);
+    }
+
+    /* Load More（段階表示：もっと見る／閉じる） */
+    .load-more-wrap {
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .load-more-btn {
+      min-height: 40px;
+      padding: 0 24px;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background-color: transparent;
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .load-more-btn:hover {
+      background-color: var(--accent-soft);
+    }
+
+    .load-more-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Site Footer */
+    .site-footer {
+      padding: 28px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .footer-end {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a,
+    .footer-top-btn {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links a:hover,
+    .footer-top-btn:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .footer-top-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 12px;
+    }
+
     /* Toast Notification */
     .toast {
       position: fixed;
@@ -906,7 +1101,7 @@
       </button>
       <div class="top-bar-titles">
         <div class="top-bar-name">月待ルフラン</div>
-        <div class="top-bar-count" id="header-post-count">34件の作品・記録</div>
+        <div class="top-bar-count" id="header-post-count" aria-live="polite">34件の作品・記録</div>
       </div>
       <button type="button" class="theme-switch-btn" id="theme-toggle-btn" aria-label="ライトモードとダークモードを切り替え">
         <span id="theme-icon" aria-hidden="true">☀️</span>
@@ -973,15 +1168,34 @@
           />
           <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="検索語をクリア">×</button>
         </div>
-        <div class="series-bar" id="series-bar" role="group" aria-label="シリーズ絞り込み"></div>
+        <div class="scroll-rail series-rail" id="series-rail">
+          <div class="series-bar scroll-track" id="series-bar" role="group" aria-label="シリーズ絞り込み"></div>
+          <button type="button" class="scroll-arrow left" data-dir="-1" tabindex="-1" aria-hidden="true" title="シリーズを左へ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+          <button type="button" class="scroll-arrow right" data-dir="1" tabindex="-1" aria-hidden="true" title="シリーズを右へ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+        </div>
       </div>
     </section>
 
-    <!-- Sticky 7-Category Tabs -->
-    <nav class="tabs-bar" id="tabs-bar" role="tablist" aria-label="作品カテゴリ"></nav>
+    <!-- Sticky 7-Category Tabs（横スクロール時は端フェード＋矢印で続きを示す） -->
+    <div class="scroll-rail tabs-rail" id="tabs-rail">
+      <nav class="tabs-bar scroll-track" id="tabs-bar" role="tablist" aria-label="作品カテゴリ"></nav>
+      <button type="button" class="scroll-arrow left" data-dir="-1" tabindex="-1" aria-hidden="true" title="カテゴリを左へ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+      <button type="button" class="scroll-arrow right" data-dir="1" tabindex="-1" aria-hidden="true" title="カテゴリを右へ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+    </div>
 
     <!-- Main Timeline Stream -->
-    <main class="timeline" id="timeline" aria-live="polite"></main>
+    <main class="timeline" id="timeline"></main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p class="footer-end" id="footer-end">― 作品目次はここまでです ―</p>
+      <nav class="footer-links" aria-label="フッターリンク">
+        <a href="https://x.com/tukimatirefrain" target="_blank" rel="noopener noreferrer">X @tukimatirefrain</a>
+        <a href="https://x.com/tukimatirefrain/status/2123334147577917845" target="_blank" rel="noopener noreferrer">X総合記事（作品目次）</a>
+        <button type="button" class="footer-top-btn" id="footer-top-btn">ページの先頭へ ↑</button>
+      </nav>
+      <p class="footer-copy">© 月待ルフラン</p>
+    </footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -996,7 +1210,7 @@
     // 公開済み7カテゴリ＋総合記事メタデータ（2026-11-26_refrain_blog_materials.md 正本）
     const CATEGORIES = [
       { id: 'all',        tabLabel: 'すべて',               fullLabel: 'すべての作品・記録',             articleUrl: 'https://x.com/tukimatirefrain/status/2123334147577917845', publishedCountLabel: '全7カテゴリ' },
-      { id: 'commercial', tabLabel: '📚 商業作品',          fullLabel: '📚 商業作品',                   articleUrl: 'https://x.com/tukimatirefrain/status/2123324172680237380', publishedCountLabel: '本文リンク形式（xx件）' },
+      { id: 'commercial', tabLabel: '📚 商業作品',          fullLabel: '📚 商業作品',                   articleUrl: 'https://x.com/tukimatirefrain/status/2123324172680237380', publishedCountLabel: '本文リンク形式（0件）' },
       { id: 'original',   tabLabel: '✒️ オリジナル作品',     fullLabel: '✒️ オリジナル作品（一次創作）',  articleUrl: 'https://x.com/tukimatirefrain/status/2123324333670248587', publishedCountLabel: '作品19件' },
       { id: 'fanworks',   tabLabel: '🌙 二次創作SS',        fullLabel: '🌙 二次創作SS',                 articleUrl: 'https://x.com/tukimatirefrain/status/2123324493334766075', publishedCountLabel: 'X記事カード50枚' },
       { id: 'critique',   tabLabel: '🔎 考察・感想',        fullLabel: '🔎 話題作の考察・映画などの感想', articleUrl: 'https://x.com/tukimatirefrain/status/2123324682984444108', publishedCountLabel: 'X記事カード72枚' },
@@ -1010,9 +1224,9 @@
       title: '月待ルフラン｜作品目次（固定ポスト・X総合記事）',
       summary: '表示回数5,000回を超えた考察だけを厳選して、商業作品・一次創作・二次創作SS・妄想、受賞やインタビューの記録まで全部まとめています。',
       url: 'https://x.com/tukimatirefrain/status/2123334465040850952',
+      // 固定ポスト本体のみ。X総合記事（…2123334147577917845）はプロフィール欄とフッターから開ける
       urls: [
-        'https://x.com/tukimatirefrain/status/2123334465040850952',
-        'https://x.com/tukimatirefrain/status/2123334147577917845'
+        'https://x.com/tukimatirefrain/status/2123334465040850952'
       ]
     };
 
@@ -1063,19 +1277,25 @@
     ];
     // === WORKS_DATA_END ===
 
+    // 段階表示の1ページ分（初期表示件数／「もっと見る」1回分の追加件数）
+    const PAGE_SIZE = 8;
+
     const state = {
       category: 'all',
       seriesId: '',
-      query: ''
+      query: '',
+      visibleCount: PAGE_SIZE
     };
 
-    // URLハッシュから初期カテゴリ復元
-    (function initHashState() {
+    // 絞り込み条件の署名（変わったら表示件数をリセットするために保持）
+    let lastFilterSignature = null;
+
+    // URLハッシュからカテゴリ復元（初期表示・戻る/進む）
+    function readHashCategory() {
       const h = (location.hash || '').replace(/^#/, '').trim();
-      if (CATEGORIES.some(c => c.id === h)) {
-        state.category = h;
-      }
-    })();
+      return CATEGORIES.some(c => c.id === h) ? h : 'all';
+    }
+    state.category = readHashCategory();
 
     function detectPlatformLabel(url) {
       if (!url) return 'リンク';
@@ -1171,6 +1391,8 @@
             role="tab"
             id="tab-${cat.id}"
             aria-selected="${active ? 'true' : 'false'}"
+            aria-controls="timeline"
+            tabindex="${active ? '0' : '-1'}"
             class="tab-btn ${active ? 'active' : ''}"
             data-cat="${cat.id}"
           >
@@ -1181,38 +1403,107 @@
       }).join('');
 
       bar.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectCategory(btn.getAttribute('data-cat') || 'all'));
+      });
+    }
+
+    function selectCategory(nextCat, opts = {}) {
+      state.category = nextCat;
+      state.seriesId = '';
+      if (!opts.fromHash) {
+        try {
+          history.replaceState(null, '', nextCat === 'all' ? location.pathname + location.search : `#${nextCat}`);
+        } catch (e) {}
+      }
+      renderTabs();
+      renderSeriesChips();
+      renderTimeline();
+      revealActiveTab(true);
+      if (opts.focus) {
+        const t = document.getElementById(`tab-${nextCat}`);
+        if (t) t.focus({ preventScroll: true });
+      }
+    }
+
+    // タブ列のキーボード操作（←→ Home End）
+    function onTabsKeydown(ev) {
+      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (!keys.includes(ev.key)) return;
+      ev.preventDefault();
+      const idx = CATEGORIES.findIndex(c => c.id === state.category);
+      let next = idx;
+      if (ev.key === 'ArrowLeft') next = (idx - 1 + CATEGORIES.length) % CATEGORIES.length;
+      if (ev.key === 'ArrowRight') next = (idx + 1) % CATEGORIES.length;
+      if (ev.key === 'Home') next = 0;
+      if (ev.key === 'End') next = CATEGORIES.length - 1;
+      selectCategory(CATEGORIES[next].id, { focus: true });
+    }
+
+    // =========================================================================
+    // 横スクロール領域のヒント（端フェード＋矢印）— タブ列・シリーズチップ共通
+    // =========================================================================
+    function setupScrollRail(railId) {
+      const rail = document.getElementById(railId);
+      if (!rail) return;
+      const track = rail.querySelector('.scroll-track');
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        rail.classList.toggle('can-left', track.scrollLeft > 2);
+        rail.classList.toggle('can-right', max > 2 && track.scrollLeft < max - 2);
+      };
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      rail.querySelectorAll('.scroll-arrow').forEach(btn => {
         btn.addEventListener('click', () => {
-          const nextCat = btn.getAttribute('data-cat') || 'all';
-          state.category = nextCat;
-          state.seriesId = '';
-          try {
-            history.replaceState(null, '', nextCat === 'all' ? location.pathname + location.search : `#${nextCat}`);
-          } catch (e) {}
-          renderTabs();
-          renderSeriesChips();
-          renderTimeline();
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          const dir = Number(btn.getAttribute('data-dir')) || 1;
+          track.scrollBy({ left: dir * Math.max(120, track.clientWidth * 0.7), behavior: 'smooth' });
         });
       });
+      rail._updateHints = update;
+      update();
+    }
+
+    function refreshScrollRails() {
+      ['tabs-rail', 'series-rail'].forEach(id => {
+        const rail = document.getElementById(id);
+        if (rail && rail._updateHints) rail._updateHints();
+      });
+    }
+
+    // 指定要素がスクロール領域内で見えるよう中央寄せ（ページ自体は縦スクロールさせない）
+    function revealInTrack(track, el, smooth) {
+      if (!track || !el) return;
+      const tr = track.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      const elLeft = er.left - tr.left + track.scrollLeft;
+      const target = elLeft - (track.clientWidth - er.width) / 2;
+      track.scrollTo({ left: Math.max(0, target), behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    function revealActiveTab(smooth) {
+      revealInTrack(document.getElementById('tabs-bar'), document.getElementById(`tab-${state.category}`), smooth);
+      refreshScrollRails();
     }
 
     function renderSeriesChips() {
       const bar = document.getElementById('series-bar');
+      const rail = document.getElementById('series-rail');
       const visibleSeries = SERIES_LIST.filter(
         s => state.category === 'all' || s.category === state.category
       );
       if (visibleSeries.length === 0) {
-        bar.classList.add('hidden');
+        rail.classList.add('hidden');
         bar.innerHTML = '';
         return;
       }
-      bar.classList.remove('hidden');
+      rail.classList.remove('hidden');
       bar.innerHTML = visibleSeries.map(s => {
         const active = state.seriesId === s.id;
         return `
           <button
             type="button"
             class="chip-btn ${active ? 'active' : ''}"
+            aria-pressed="${active ? 'true' : 'false'}"
             data-series="${s.id}"
           >
             ${escapeHtml(s.label)}
@@ -1226,8 +1517,11 @@
           state.seriesId = state.seriesId === sid ? '' : sid;
           renderSeriesChips();
           renderTimeline();
+          const activeChip = bar.querySelector(`[data-series="${sid}"]`);
+          if (state.seriesId && activeChip) revealInTrack(bar, activeChip, true);
         });
       });
+      if (rail._updateHints) rail._updateHints();
     }
 
     function showToast(msg) {
@@ -1260,11 +1554,21 @@
       const threadContinue = Boolean(opts.threadContinue);
       const threadChild = Boolean(opts.threadChild);
 
+      // 同じ掲載先が複数ある場合は「Xポスト 1」「Xポスト 2」のように区別する
+      const pillLabels = urls.map(detectPlatformLabel);
+      const labelTotals = pillLabels.reduce((m, l) => (m[l] = (m[l] || 0) + 1, m), {});
+      const labelSeen = {};
+      const pillTexts = pillLabels.map(l => {
+        if (labelTotals[l] < 2) return l;
+        labelSeen[l] = (labelSeen[l] || 0) + 1;
+        return `${l} ${labelSeen[l]}`;
+      });
+
       const multiPillsHtml = urls.length > 1
         ? `<div class="platform-pills">
-            ${urls.map(u => `
+            ${urls.map((u, i) => `
               <a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer" class="platform-pill" onclick="event.stopPropagation()">
-                <span>${escapeHtml(detectPlatformLabel(u))}</span>
+                <span>${escapeHtml(pillTexts[i])}</span>
                 <span aria-hidden="true">↗</span>
               </a>
             `).join('')}
@@ -1318,6 +1622,7 @@
           class="${rowClasses}"
           tabindex="0"
           role="link"
+          ${opts.workIndex !== undefined ? `data-work-index="${opts.workIndex}"` : ''}
           data-url="${escapeHtml(primaryUrl)}"
           aria-label="${escapeHtml(item.title)}"
         >
@@ -1389,6 +1694,13 @@
       const countEl = document.getElementById('header-post-count');
       const q = state.query.trim().toLowerCase();
 
+      // 絞り込み条件（カテゴリ／シリーズ／検索語）が変わったら段階表示を先頭に戻す
+      const filterSignature = `${state.category}|${state.seriesId}|${state.query}`;
+      if (filterSignature !== lastFilterSignature) {
+        state.visibleCount = PAGE_SIZE;
+        lastFilterSignature = filterSignature;
+      }
+
       const filtered = WORKS_DATA.filter(item => {
         if (state.category !== 'all' && item.category !== state.category) return false;
         if (state.seriesId && item.seriesId !== state.seriesId) return false;
@@ -1404,16 +1716,34 @@
         return haystack.includes(q);
       });
 
+      // 段階表示：先頭から visibleCount 件だけを描画対象にする
+      const visibleItems = filtered.slice(0, state.visibleCount);
+      const unfiltered = !q && !state.seriesId;
+      const catMeta = getCategoryMeta(state.category);
+      const showPinned = state.category === 'all' && unfiltered;
+      // 個別カテゴリ選択時は公開済みXアーティクルへの公式ブリッジカードを先頭に表示
+      const showBridge = state.category !== 'all' && unfiltered && Boolean(catMeta.articleUrl) &&
+        (filtered.length === 0 || ['fanworks', 'critique', 'mousou', 'commercial', 'activity', 'other'].includes(state.category));
+
+      // ヘッダー件数＝画面に出ている作品カード数。作品以外のカード（固定ポスト／X記事版）は内訳として明示する
       if (countEl) {
-        countEl.textContent = state.category === 'all' && !q && !state.seriesId
-          ? `${WORKS_DATA.length}件の作品・記録`
-          : `${filtered.length}件を表示中`;
+        const extras = [showPinned ? '固定ポスト' : '', showBridge ? 'X記事版' : ''].filter(Boolean);
+        let label;
+        if (filtered.length === 0 && extras.length > 0) {
+          label = `収録0件（${extras.join('・')}のみ表示）`;
+        } else {
+          label = visibleItems.length < filtered.length
+            ? `${visibleItems.length}／${filtered.length}件を表示中`
+            : `${filtered.length}件を表示中`;
+          if (extras.length > 0) label += `（＋${extras.join('・')}）`;
+        }
+        countEl.textContent = label;
       }
 
       const htmlParts = [];
 
       // 「すべて」かつ未検索時は先頭に固定ポストを表示
-      if (state.category === 'all' && !q && !state.seriesId) {
+      if (showPinned) {
         htmlParts.push(renderPostCardHtml({
           ...PINNED_POST,
           category: 'all',
@@ -1422,21 +1752,29 @@
         }, { pinned: true, badgeLabel: '総合案内' }));
       }
 
-      // 個別カテゴリ選択時は公開済みXアーティクルへの公式ブリッジカードを先頭または補助として表示
-      if (state.category !== 'all' && !q && !state.seriesId) {
-        const catMeta = getCategoryMeta(state.category);
-        if (filtered.length === 0 || ['fanworks', 'critique', 'mousou', 'commercial', 'activity', 'other'].includes(state.category)) {
-          htmlParts.push(renderCategoryArticleBridgeHtml(catMeta));
+      if (showBridge) {
+        if (filtered.length === 0) {
+          htmlParts.push(`
+            <p class="category-notice"><strong>このカテゴリは、目次ブログ側の収録が0件です。</strong>公開済みのX記事版から最新の状態をご覧ください。</p>
+          `);
         }
+        htmlParts.push(renderCategoryArticleBridgeHtml(catMeta));
       }
 
-      filtered.forEach((item, idx) => {
-        const prev = idx > 0 ? filtered[idx - 1] : null;
-        const next = idx < filtered.length - 1 ? filtered[idx + 1] : null;
+      visibleItems.forEach((item, idx) => {
+        const prev = idx > 0 ? visibleItems[idx - 1] : null;
+        const next = idx < visibleItems.length - 1 ? visibleItems[idx + 1] : null;
         const threadContinue = Boolean(item.seriesId && next && next.seriesId === item.seriesId);
         const threadChild = Boolean(item.seriesId && prev && prev.seriesId === item.seriesId);
-        htmlParts.push(renderPostCardHtml(item, { threadContinue, threadChild }));
+        htmlParts.push(renderPostCardHtml(item, { threadContinue, threadChild, workIndex: idx }));
       });
+
+      const footerEnd = document.getElementById('footer-end');
+      if (footerEnd) {
+        footerEnd.textContent = visibleItems.length < filtered.length
+          ? `― 残り${filtered.length - visibleItems.length}件は「もっと見る」で表示できます ―`
+          : '― 作品目次はここまでです ―';
+      }
 
       if (htmlParts.length === 0) {
         container.innerHTML = `
@@ -1449,19 +1787,33 @@
         const resetBtn = document.getElementById('reset-filter-btn');
         if (resetBtn) {
           resetBtn.addEventListener('click', () => {
-            state.category = 'all';
-            state.seriesId = '';
             state.query = '';
             const input = document.getElementById('search-input');
             const clearBtn = document.getElementById('clear-search-btn');
             if (input) input.value = '';
             if (clearBtn) clearBtn.classList.remove('visible');
-            renderTabs();
-            renderSeriesChips();
-            renderTimeline();
+            selectCategory('all');
           });
         }
         return;
+      }
+
+      // 段階表示ボタン：残りがある間は「もっと見る」、全件表示後は「閉じる」
+      if (filtered.length > PAGE_SIZE) {
+        if (state.visibleCount < filtered.length) {
+          const remaining = filtered.length - state.visibleCount;
+          htmlParts.push(`
+            <div class="load-more-wrap">
+              <button type="button" class="load-more-btn" id="load-more-btn">もっと見る（残り${remaining}件）</button>
+            </div>
+          `);
+        } else {
+          htmlParts.push(`
+            <div class="load-more-wrap">
+              <button type="button" class="load-more-btn" id="collapse-btn">閉じる（先頭${PAGE_SIZE}件に戻す）</button>
+            </div>
+          `);
+        }
       }
 
       container.innerHTML = htmlParts.join('');
@@ -1488,6 +1840,33 @@
           copyShareUrl(u, ev);
         });
       });
+
+      // 段階表示：「もっと見る」で8件ずつ追加、「閉じる」で先頭8件に戻す
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          const firstNewIndex = state.visibleCount;
+          state.visibleCount += PAGE_SIZE;
+          renderTimeline();
+          // 押したボタンは再描画で消えるため、追加された最初のカードへフォーカスを移す
+          const firstNew = container.querySelector(`[data-work-index="${firstNewIndex}"]`);
+          if (firstNew) firstNew.focus({ preventScroll: true });
+        });
+      }
+      const collapseBtn = document.getElementById('collapse-btn');
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          state.visibleCount = PAGE_SIZE;
+          renderTimeline();
+          // 畳んだ結果ページが縮むので、一覧の先頭が見える位置へ戻す
+          const rail = document.getElementById('tabs-rail');
+          const offset = 53 + (rail ? rail.offsetHeight : 0);
+          const top = container.getBoundingClientRect().top + window.scrollY - offset;
+          if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          const loadMore = document.getElementById('load-more-btn');
+          if (loadMore) loadMore.focus({ preventScroll: true });
+        });
+      }
     }
 
     // =========================================================================
@@ -1496,15 +1875,27 @@
     document.addEventListener('DOMContentLoaded', () => {
       setupProfileMedia();
       syncThemeButtonUI();
+      setupScrollRail('tabs-rail');
+      setupScrollRail('series-rail');
       renderTabs();
       renderSeriesChips();
       renderTimeline();
+      revealActiveTab(false);
+      document.getElementById('tabs-bar').addEventListener('keydown', onTabsKeydown);
+      // Webフォント・日本語フォントの読み込み後に幅が変わるのでヒントを再計算
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => { revealActiveTab(false); });
+      }
+      window.addEventListener('hashchange', () => {
+        const cat = readHashCategory();
+        if (cat !== state.category) selectCategory(cat, { fromHash: true });
+      });
 
       document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
 
-      document.getElementById('scroll-top-btn').addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('scroll-top-btn').addEventListener('click', scrollToTop);
+      document.getElementById('footer-top-btn').addEventListener('click', scrollToTop);
 
       const searchInput = document.getElementById('search-input');
       const clearBtn = document.getElementById('clear-search-btn');
@@ -1515,12 +1906,20 @@
         renderTimeline();
       });
 
-      clearBtn.addEventListener('click', () => {
+      const clearSearch = () => {
         searchInput.value = '';
         state.query = '';
         clearBtn.classList.remove('visible');
         renderTimeline();
         searchInput.focus();
+      };
+      clearBtn.addEventListener('click', clearSearch);
+      // 標準クリアボタンを消した代わりに Esc キーでのクリアを維持
+      searchInput.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape' && searchInput.value) {
+          ev.preventDefault();
+          clearSearch();
+        }
       });
 
       // OSテーマ変化への追従（手動保存がない場合のみ）
