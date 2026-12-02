@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" id="meta-theme-color" />
-  <title>月待ルフラン (@tukimatirefrain) ｜ 作品目次</title>
+  <title>月待ルフラン｜作品目次（@tukimatirefrain）</title>
   <meta name="description" content="月待ルフラン（@tukimatirefrain）の作品目次。商業作品・オリジナル作品（一次創作）・二次創作SS・話題作の考察・妄想・受賞やインタビューの記録まで一覧で検索できます。" />
 
   <!-- OGP / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="月待ルフラン｜作品目次" />
-  <meta property="og:title" content="月待ルフラン (@tukimatirefrain) ｜ 作品目次" />
-  <meta property="og:description" content="表示回数5,000回を超えた考察・商業作品・一次創作・二次創作SS・妄想・受賞やインタビューの記録をまとめた公式作品目次。" />
+  <meta property="og:title" content="月待ルフラン｜作品目次（@tukimatirefrain）" />
+  <meta property="og:description" content="表示回数5,000回を超えた考察だけを厳選して、商業作品・一次創作・二次創作SS・妄想、受賞やインタビューの記録まで全部まとめています。" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@tukimatirefrain" />
-  <meta name="twitter:title" content="月待ルフラン (@tukimatirefrain) ｜ 作品目次" />
-  <meta name="twitter:description" content="商業作品・一次創作・二次創作SS・考察・妄想・受賞やインタビューの記録をまとめた作品目次。" />
+  <meta name="twitter:title" content="月待ルフラン｜作品目次（@tukimatirefrain）" />
+  <meta name="twitter:description" content="表示回数5,000回を超えた考察だけを厳選して、商業作品・一次創作・二次創作SS・妄想、受賞やインタビューの記録まで全部まとめています。" />
 
   <script>
     // 初期描画前のフラッシュ防止（保存済みテーマ → 端末のライト/ダーク設定 → ダーク既定）
@@ -218,6 +218,12 @@
     }
 
     #theme-icon { display: inline-flex; align-items: center; }
+    #theme-icon.swap { animation: icon-swap 0.36s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    @keyframes icon-swap {
+      from { transform: rotate(-90deg) scale(0.6); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
     .theme-switch-btn {
       height: 32px;
       padding: 0 12px;
@@ -295,6 +301,41 @@
       font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
       overflow: hidden;
       flex-shrink: 0;
+      position: relative;
+    }
+
+    /* 月の出（初回表示だけの演出）：影の円が左へ抜け、「月」が三日月から満月へ満ちるように現れる */
+    .profile-avatar.moonrise::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 9999px;
+      background-color: var(--avatar-bg);
+      animation: moon-wax 1.6s cubic-bezier(0.45, 0.05, 0.3, 1) 0.15s both;
+      pointer-events: none;
+    }
+
+    /* 演出中だけ地を月明かりの色に灯し、影の円との境目を三日月の形として見せる */
+    .profile-avatar.moonrise {
+      animation:
+        moon-face 2.4s ease-in-out 0.15s both,
+        moon-halo 2.4s ease-out 0.15s both;
+    }
+
+    @keyframes moon-wax {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-104%); }
+    }
+
+    @keyframes moon-face {
+      0%, 62% { background-color: #3A3F45; }
+      100% { background-color: var(--avatar-bg); }
+    }
+
+    @keyframes moon-halo {
+      0%, 50% { box-shadow: 0 0 0 0 rgba(231, 233, 234, 0); }
+      70% { box-shadow: 0 0 20px 3px rgba(231, 233, 234, 0.24); }
+      100% { box-shadow: 0 0 0 0 rgba(231, 233, 234, 0); }
     }
 
     .profile-avatar img {
@@ -527,6 +568,7 @@
     }
 
     .tabs-bar {
+      position: relative;
       display: flex;
       overflow-x: auto;
       scrollbar-width: none;
@@ -565,18 +607,21 @@
       font-weight: 800;
     }
 
-    .tab-indicator {
+    /* 選択中タブの下線（1本の線が選んだタブまで滑って移動する） */
+    .tabs-ink {
       position: absolute;
+      left: 0;
       bottom: 0;
-      left: 15px;
-      right: 15px;
+      width: 0;
       height: 4px;
       border-radius: 9999px;
-      background-color: transparent;
+      background-color: var(--accent);
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.2, 1), width 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
     }
 
-    .tab-btn.active .tab-indicator {
-      background-color: var(--accent);
+    .tabs-ink.no-anim {
+      transition: none;
     }
 
     /* ==========================================================================
@@ -626,12 +671,14 @@
       border: 1px solid var(--card-border);
       background-color: var(--bg);
       color: var(--text);
-      display: none;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-      transition: background-color 0.14s ease;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.16s ease, visibility 0s linear 0.16s, background-color 0.14s ease;
     }
 
     .scroll-arrow:hover {
@@ -648,7 +695,9 @@
 
     .scroll-rail.can-left .scroll-arrow.left,
     .scroll-rail.can-right .scroll-arrow.right {
-      display: inline-flex;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.16s ease, visibility 0s, background-color 0.14s ease;
     }
 
     .series-rail .scroll-arrow.left {
@@ -1061,6 +1110,38 @@
       font-size: 12px;
     }
 
+    /* 操作への応答：カテゴリ切替で一覧が入れ替わったこと／「もっと見る」で増えた分を示す */
+    .timeline.is-switching {
+      animation: timeline-in 0.22s ease-out;
+    }
+
+    @keyframes timeline-in {
+      from { opacity: 0.15; }
+      to { opacity: 1; }
+    }
+
+    .post-row.is-new {
+      animation: row-in 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    @keyframes row-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .share-btn.is-done {
+      color: var(--accent);
+    }
+
+    .share-btn.is-done svg {
+      animation: share-pop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+    }
+
+    @keyframes share-pop {
+      from { transform: scale(0.4); }
+      to { transform: none; }
+    }
+
     /* Toast Notification */
     .toast {
       position: fixed;
@@ -1084,6 +1165,24 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* 端末で「視差効果を減らす」が有効なら動きを止める */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .profile-avatar.moonrise::after {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1092,8 +1191,8 @@
     <header class="top-bar">
       <button type="button" class="icon-btn" id="scroll-top-btn" aria-label="ページの先頭へ戻る" title="先頭へ戻る">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5"></path>
-          <path d="M12 19l-7-7 7-7"></path>
+          <path d="M12 19V5"></path>
+          <path d="M5 12l7-7 7 7"></path>
         </svg>
       </button>
       <div class="top-bar-titles">
@@ -1142,8 +1241,9 @@
         </div>
 
         <div class="profile-stats">
-          <span><strong>2,117</strong> フォロワー</span>
-          <span><strong id="stats-work-count">34</strong> 収録カタログ＋7カテゴリ記事</span>
+          <span title="2026年12月2日時点"><strong>2,132</strong> フォロワー</span>
+          <span><strong id="stats-work-count">35</strong> 作品・記録</span>
+          <span><strong>7</strong> カテゴリ</span>
         </div>
       </div>
 
@@ -1203,16 +1303,17 @@
     const BANNER_IMAGE_URL = ''; // 例: './header-collage.jpg'（空文字の間は模様の背景のみ表示）
     const AVATAR_IMAGE_URL = ''; // 例: './avatar.jpg'（空文字の間は「月」モノグラム表示）
 
-    // 公開済み7カテゴリ＋総合記事メタデータ（2026-11-26_refrain_blog_materials.md 正本）
+    // 公開済み7カテゴリ＋総合記事メタデータ（2026-11-26_refrain_blog_materials.md 正本。
+    // articleTitle と件数は 2026-12-02 に各X記事の公開内容で照合）
     const CATEGORIES = [
-      { id: 'all',        tabLabel: 'すべて',               fullLabel: 'すべての作品・記録',             articleUrl: 'https://x.com/tukimatirefrain/status/2123334147577917845', publishedCountLabel: '全7カテゴリ' },
-      { id: 'commercial', tabLabel: '商業作品',          fullLabel: '商業作品',                   articleUrl: 'https://x.com/tukimatirefrain/status/2123324172680237380', publishedCountLabel: '本文リンク形式（0件）' },
-      { id: 'original',   tabLabel: 'オリジナル作品',     fullLabel: 'オリジナル作品（一次創作）',  articleUrl: 'https://x.com/tukimatirefrain/status/2123324333670248587', publishedCountLabel: '作品19件' },
-      { id: 'fanworks',   tabLabel: '二次創作SS',        fullLabel: '二次創作SS',                 articleUrl: 'https://x.com/tukimatirefrain/status/2123324493334766075', publishedCountLabel: 'X記事カード50枚' },
-      { id: 'critique',   tabLabel: '考察・感想',        fullLabel: '話題作の考察・映画などの感想', articleUrl: 'https://x.com/tukimatirefrain/status/2123324682984444108', publishedCountLabel: 'X記事カード72枚' },
-      { id: 'mousou',     tabLabel: '妄想',              fullLabel: '妄想',                       articleUrl: 'https://x.com/tukimatirefrain/status/2123324811472785763', publishedCountLabel: 'X記事カード3枚' },
-      { id: 'activity',   tabLabel: '活動・お知らせ',    fullLabel: '活動・お知らせ',             articleUrl: 'https://x.com/tukimatirefrain/status/2123324943920415026', publishedCountLabel: 'X記事カード7枚' },
-      { id: 'other',      tabLabel: 'その他',            fullLabel: 'その他の作品・活動',         articleUrl: 'https://x.com/tukimatirefrain/status/2123325055484715035', publishedCountLabel: 'X記事カード7枚＋URL1件' }
+      { id: 'all',        tabLabel: 'すべて',          fullLabel: 'すべての作品・記録',           articleTitle: '月待ルフラン｜作品目次',                             articleUrl: 'https://x.com/tukimatirefrain/status/2123334147577917845', publishedCountLabel: '全7カテゴリ' },
+      { id: 'commercial', tabLabel: '商業作品',        fullLabel: '商業作品',                     articleTitle: '月待ルフラン｜作品目次・商業作品',                   articleUrl: 'https://x.com/tukimatirefrain/status/2123324172680237380', publishedCountLabel: '掲載0件・公式発表後に追加' },
+      { id: 'original',   tabLabel: 'オリジナル作品',  fullLabel: 'オリジナル作品（一次創作）',   articleTitle: '月待ルフラン｜作品目次・オリジナル作品（一次創作）', articleUrl: 'https://x.com/tukimatirefrain/status/2123324333670248587', publishedCountLabel: '作品19件' },
+      { id: 'fanworks',   tabLabel: '二次創作SS',      fullLabel: '二次創作SS',                   articleTitle: '月待ルフラン｜作品目次・二次創作SS',                 articleUrl: 'https://x.com/tukimatirefrain/status/2123324493334766075', publishedCountLabel: 'ポスト51件' },
+      { id: 'critique',   tabLabel: '考察・感想',      fullLabel: '話題作の考察・映画などの感想', articleTitle: '月待ルフラン｜作品目次・話題作の考察・映画などの感想', articleUrl: 'https://x.com/tukimatirefrain/status/2123324682984444108', publishedCountLabel: 'ポスト72件' },
+      { id: 'mousou',     tabLabel: '妄想',            fullLabel: '妄想',                         articleTitle: '月待ルフラン｜作品目次・妄想',                       articleUrl: 'https://x.com/tukimatirefrain/status/2123324811472785763', publishedCountLabel: 'ポスト3件' },
+      { id: 'activity',   tabLabel: '活動・お知らせ',  fullLabel: '活動・お知らせ',               articleTitle: '月待ルフラン｜作品目次・活動・お知らせ',             articleUrl: 'https://x.com/tukimatirefrain/status/2123324943920415026', publishedCountLabel: 'ポスト7件' },
+      { id: 'other',      tabLabel: 'その他',          fullLabel: 'その他の作品・活動',           articleTitle: '月待ルフラン｜作品目次・その他の作品・活動',         articleUrl: 'https://x.com/tukimatirefrain/status/2123325055484715035', publishedCountLabel: 'ポスト7件＋リンク1件' }
     ];
 
     const PINNED_POST = {
@@ -1226,12 +1327,15 @@
       ]
     };
 
+    // firstEpisodeUrl：各シリーズの本当の第1話。ブログ収録分の最古＝第1話とは限らない
+    // （例：箱庭管理まどかの収録は第21・22・28・30話）ため、X記事「二次創作SS」の第1話を明示する
+    // firstEpisodeLabel：作者の表記に合わせる（『光と夜』は各話タイトルが「第一話」表記）
     const SERIES_LIST = [
       { id: 'original-reimyaku',     label: '霊脈海譚',                 category: 'original' },
-      { id: 'madoka-hakoniwa',       label: '箱庭管理まどか（廻天後if）', category: 'fanworks' },
-      { id: 'madoka-firsttake',      label: 'ファーストテイク悪魔ほむら', category: 'fanworks' },
-      { id: 'madoka-loop1-madomami', label: '1周目if まどかマミ',        category: 'fanworks' },
-      { id: 'grotes-hikari-yoru',    label: '光と夜（GROTESQQQUE）',     category: 'fanworks' }
+      { id: 'madoka-hakoniwa',       label: '箱庭管理まどか（廻天後if）', category: 'fanworks', firstEpisodeUrl: 'https://x.com/tukimatirefrain/status/2108853437714878816' },
+      { id: 'madoka-firsttake',      label: 'ファーストテイク悪魔ほむら', category: 'fanworks', firstEpisodeUrl: 'https://x.com/tukimatirefrain/status/2115333393680593038' },
+      { id: 'madoka-loop1-madomami', label: '1周目if まどかマミ',        category: 'fanworks', firstEpisodeUrl: 'https://x.com/tukimatirefrain/status/2119904573200678963' },
+      { id: 'grotes-hikari-yoru',    label: '光と夜（GROTESQQQUE）',     category: 'fanworks', firstEpisodeUrl: 'https://x.com/tukimatirefrain/status/2121260795023802504', firstEpisodeLabel: '第一話から読む' }
     ];
 
     // === WORKS_DATA_START ===
@@ -1277,6 +1381,11 @@
     // 段階表示の1ページ分（初期表示件数／「もっと見る」1回分の追加件数）
     const PAGE_SIZE = 8;
 
+    // 端末の「視差効果を減らす」設定（JS側のスムーズスクロールも合わせて止める）
+    const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const prefersReducedMotion = () => Boolean(reduceMotionQuery && reduceMotionQuery.matches);
+    const scrollBehavior = () => (prefersReducedMotion() ? 'auto' : 'smooth');
+
     const state = {
       category: 'all',
       seriesId: '',
@@ -1307,6 +1416,15 @@
       } catch (e) {
         return '外部ページ';
       }
+    }
+
+    // リンクカードの行動ラベル（押すと何が起きるか）
+    function linkCtaLabel(url) {
+      const label = detectPlatformLabel(url);
+      const readable = ['小説家になろう', 'カクヨム', 'Nolaノベル', 'Tales (note)'];
+      if (readable.includes(label)) return `${label.replace(' (note)', '')}で読む`;
+      if (label === 'Xポスト') return 'Xで開く';
+      return `${label}を開く`;
     }
 
     function extractDomain(url) {
@@ -1344,6 +1462,20 @@
       }
       const statsEl = document.getElementById('stats-work-count');
       if (statsEl) statsEl.textContent = String(WORKS_DATA.length);
+      playMoonriseOnce(avatarEl);
+    }
+
+    // 月の出の演出は1セッションに1回だけ（タブ移動や再読み込みのたびに繰り返さない）
+    function playMoonriseOnce(avatarEl) {
+      if (!avatarEl || prefersReducedMotion()) return;
+      try {
+        if (sessionStorage.getItem('refrain_moonrise')) return;
+        sessionStorage.setItem('refrain_moonrise', '1');
+      } catch (e) {}
+      avatarEl.classList.add('moonrise');
+      avatarEl.addEventListener('animationend', ev => {
+        if (ev.animationName === 'moon-halo') avatarEl.classList.remove('moonrise');
+      });
     }
 
     // =========================================================================
@@ -1354,13 +1486,16 @@
       const iconEl = document.getElementById('theme-icon');
       const labelEl = document.getElementById('theme-label');
       const metaEl = document.getElementById('meta-theme-color');
+      const btnEl = document.getElementById('theme-toggle-btn');
       if (current === 'dark') {
         if (iconEl) iconEl.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
         if (labelEl) labelEl.textContent = 'ライト';
+        if (btnEl) btnEl.setAttribute('aria-label', 'ライトモードに切り替える');
         if (metaEl) metaEl.setAttribute('content', '#000000');
       } else {
         if (iconEl) iconEl.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
         if (labelEl) labelEl.textContent = 'ダーク';
+        if (btnEl) btnEl.setAttribute('aria-label', 'ダークモードに切り替える');
         if (metaEl) metaEl.setAttribute('content', '#FFFFFF');
       }
     }
@@ -1373,12 +1508,18 @@
         localStorage.setItem('refrain_theme', next);
       } catch (e) {}
       syncThemeButtonUI();
+      const iconEl = document.getElementById('theme-icon');
+      if (iconEl) {
+        iconEl.classList.remove('swap');
+        void iconEl.offsetWidth;
+        iconEl.classList.add('swap');
+      }
     }
 
     // =========================================================================
     // タブ・シリーズチップ・タイムライン描画
     // =========================================================================
-    function renderTabs() {
+    function renderTabs(opts = {}) {
       const bar = document.getElementById('tabs-bar');
       bar.innerHTML = CATEGORIES.map(cat => {
         const active = state.category === cat.id;
@@ -1394,14 +1535,38 @@
             data-cat="${cat.id}"
           >
             <span>${escapeHtml(cat.tabLabel)}</span>
-            <span class="tab-indicator"></span>
           </button>
         `;
-      }).join('');
+      }).join('') + '<span class="tabs-ink" id="tabs-ink" aria-hidden="true"></span>';
+      if (!opts.deferInk) placeTabInk(false);
 
       bar.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => selectCategory(btn.getAttribute('data-cat') || 'all'));
       });
+    }
+
+    // 下線を選択中タブの文字幅に合わせて置く。animate=true なら直前の位置から滑らせる
+    let lastInk = null;
+    function placeTabInk(animate) {
+      const ink = document.getElementById('tabs-ink');
+      const tab = document.getElementById(`tab-${state.category}`);
+      if (!ink || !tab) return;
+      const inset = 16;
+      const next = { x: tab.offsetLeft + inset, w: Math.max(0, tab.offsetWidth - inset * 2) };
+      ink.classList.add('no-anim');
+      if (animate && lastInk) {
+        ink.style.transform = `translateX(${lastInk.x}px)`;
+        ink.style.width = `${lastInk.w}px`;
+        void ink.offsetWidth;
+        ink.classList.remove('no-anim');
+      }
+      ink.style.transform = `translateX(${next.x}px)`;
+      ink.style.width = `${next.w}px`;
+      if (!animate) {
+        void ink.offsetWidth;
+        ink.classList.remove('no-anim');
+      }
+      lastInk = next;
     }
 
     function selectCategory(nextCat, opts = {}) {
@@ -1412,9 +1577,10 @@
           history.replaceState(null, '', nextCat === 'all' ? location.pathname + location.search : `#${nextCat}`);
         } catch (e) {}
       }
-      renderTabs();
+      renderTabs({ deferInk: true });
+      placeTabInk(true);
       renderSeriesChips();
-      renderTimeline();
+      renderTimeline({ switching: true });
       revealActiveTab(true);
       if (opts.focus) {
         const t = document.getElementById(`tab-${nextCat}`);
@@ -1453,7 +1619,7 @@
       rail.querySelectorAll('.scroll-arrow').forEach(btn => {
         btn.addEventListener('click', () => {
           const dir = Number(btn.getAttribute('data-dir')) || 1;
-          track.scrollBy({ left: dir * Math.max(120, track.clientWidth * 0.7), behavior: 'smooth' });
+          track.scrollBy({ left: dir * Math.max(120, track.clientWidth * 0.7), behavior: scrollBehavior() });
         });
       });
       rail._updateHints = update;
@@ -1474,7 +1640,7 @@
       const er = el.getBoundingClientRect();
       const elLeft = er.left - tr.left + track.scrollLeft;
       const target = elLeft - (track.clientWidth - er.width) / 2;
-      track.scrollTo({ left: Math.max(0, target), behavior: smooth ? 'smooth' : 'auto' });
+      track.scrollTo({ left: Math.max(0, target), behavior: smooth ? scrollBehavior() : 'auto' });
     }
 
     function revealActiveTab(smooth) {
@@ -1513,7 +1679,7 @@
           const sid = btn.getAttribute('data-series') || '';
           state.seriesId = state.seriesId === sid ? '' : sid;
           renderSeriesChips();
-          renderTimeline();
+          renderTimeline({ switching: true });
           const activeChip = bar.querySelector(`[data-series="${sid}"]`);
           if (state.seriesId && activeChip) revealInTrack(bar, activeChip, true);
         });
@@ -1530,12 +1696,53 @@
       showToast._timer = setTimeout(() => t.classList.remove('show'), 1800);
     }
 
-    function copyShareUrl(url, ev) {
-      if (ev) ev.stopPropagation();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => showToast('リンクをコピーしました'));
-      } else {
-        showToast(url);
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy failed'));
+      });
+    }
+
+    function markShareDone(btn) {
+      if (!btn) return;
+      const label = btn.querySelector('span');
+      btn.classList.add('is-done');
+      if (label) label.textContent = 'コピー済み';
+      clearTimeout(btn._doneTimer);
+      btn._doneTimer = setTimeout(() => {
+        btn.classList.remove('is-done');
+        if (label) label.textContent = '共有';
+      }, 1800);
+    }
+
+    // スマホ等では端末の共有シートを開き、それ以外ではリンクをコピーする
+    async function shareLink(url, title, btn) {
+      const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (navigator.share && coarse) {
+        try {
+          await navigator.share({ title: title || document.title, url });
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+      try {
+        await copyText(url);
+        markShareDone(btn);
+        showToast('リンクをコピーしました');
+      } catch (e) {
+        showToast('コピーできませんでした。長押しでリンクを開いてください');
       }
     }
 
@@ -1596,8 +1803,8 @@
       const linkCardHtml = primaryUrl
         ? `<div class="link-card">
             <div class="link-card-body">
-              <div class="link-card-domain">${escapeHtml(extractDomain(primaryUrl))} · ${escapeHtml(detectPlatformLabel(primaryUrl))}</div>
-              <div class="link-card-title">${escapeHtml(item.title)}</div>
+              <div class="link-card-domain">${escapeHtml(extractDomain(primaryUrl))} · ${escapeHtml(opts.platformLabel || detectPlatformLabel(primaryUrl))}</div>
+              <div class="link-card-title">${escapeHtml(opts.ctaLabel || linkCtaLabel(primaryUrl))}</div>
             </div>
             <span class="link-card-arrow" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1608,16 +1815,11 @@
           </div>`
         : '';
 
-      // 連載の第2話以降のカードには、第1話への導線を小さく添える（シリーズ内の最小orderを第1話とする）
+      // 連載の第1話以外のカードには、シリーズ本来の第1話への導線を小さく添える
       let firstEpisodeHtml = '';
-      if (item.seriesId) {
-        const siblings = WORKS_DATA.filter(w => w.seriesId === item.seriesId);
-        if (siblings.length > 1) {
-          const firstEp = siblings.reduce((a, b) => ((a.order ?? 0) <= (b.order ?? 0) ? a : b));
-          if (firstEp.id !== item.id && firstEp.url) {
-            firstEpisodeHtml = `<div class="post-first-ep"><a href="${escapeHtml(firstEp.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">第1話から読む</a></div>`;
-          }
-        }
+      const seriesMeta = item.seriesId ? SERIES_LIST.find(s => s.id === item.seriesId) : null;
+      if (seriesMeta && seriesMeta.firstEpisodeUrl && seriesMeta.firstEpisodeUrl !== primaryUrl) {
+        firstEpisodeHtml = `<div class="post-first-ep"><a href="${escapeHtml(seriesMeta.firstEpisodeUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escapeHtml(seriesMeta.firstEpisodeLabel || '第1話から読む')}</a></div>`;
       }
 
       const rowClasses = [
@@ -1670,7 +1872,7 @@
                 </svg>
                 <span>${urls.length}件のリンク</span>
               </span>
-              <button type="button" class="action-item share-btn" data-share-url="${escapeHtml(primaryUrl)}" aria-label="リンクをコピー">
+              <button type="button" class="action-item share-btn" data-share-url="${escapeHtml(primaryUrl)}" aria-label="このリンクを共有">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
                   <polyline points="16 6 12 2 8 6"></polyline>
@@ -1688,18 +1890,18 @@
       if (!catMeta || catMeta.id === 'all' || !catMeta.articleUrl) return '';
       const bridgeItem = {
         id: `article-${catMeta.id}`,
-        title: `${catMeta.fullLabel} — 公開済みXアーティクル版（${catMeta.publishedCountLabel}）`,
-        summary: 'X上で公開済みのカテゴリ別目次記事へ直接移動して全ポストを閲覧できます。',
+        title: catMeta.articleTitle || catMeta.fullLabel,
+        summary: `X記事で、このカテゴリの全体を読めます（${catMeta.publishedCountLabel}）。`,
         url: catMeta.articleUrl,
         urls: [catMeta.articleUrl],
         category: catMeta.id,
         genreTitle: '',
         seriesTitle: ''
       };
-      return renderPostCardHtml(bridgeItem, { badgeLabel: 'Xアーティクル正本' });
+      return renderPostCardHtml(bridgeItem, { badgeLabel: 'X記事', ctaLabel: 'X記事を開く', platformLabel: 'X記事' });
     }
 
-    function renderTimeline() {
+    function renderTimeline(renderOpts = {}) {
       const container = document.getElementById('timeline');
       const countEl = document.getElementById('header-post-count');
       const q = state.query.trim().toLowerCase();
@@ -1731,13 +1933,13 @@
       const unfiltered = !q && !state.seriesId;
       const catMeta = getCategoryMeta(state.category);
       const showPinned = state.category === 'all' && unfiltered;
-      // 個別カテゴリ選択時は公開済みXアーティクルへの公式ブリッジカードを先頭に表示
+      // 個別カテゴリ選択時は公開済みのカテゴリ別X記事へのカードを先頭に表示
       const showBridge = state.category !== 'all' && unfiltered && Boolean(catMeta.articleUrl) &&
         (filtered.length === 0 || ['fanworks', 'critique', 'mousou', 'commercial', 'activity', 'other'].includes(state.category));
 
-      // ヘッダー件数＝画面に出ている作品カード数。作品以外のカード（固定ポスト／X記事版）は内訳として明示する
+      // ヘッダー件数＝画面に出ている作品カード数。作品以外のカード（固定ポスト／X記事）は内訳として明示する
       if (countEl) {
-        const extras = [showPinned ? '固定ポスト' : '', showBridge ? 'X記事版' : ''].filter(Boolean);
+        const extras = [showPinned ? '固定ポスト' : '', showBridge ? 'X記事' : ''].filter(Boolean);
         let label;
         if (filtered.length === 0 && extras.length > 0) {
           label = `収録0件（${extras.join('・')}のみ表示）`;
@@ -1765,7 +1967,7 @@
       if (showBridge) {
         if (filtered.length === 0) {
           htmlParts.push(`
-            <p class="category-notice"><strong>このカテゴリは、目次ブログ側の収録が0件です。</strong>公開済みのX記事版から最新の状態をご覧ください。</p>
+            <p class="category-notice"><strong>このカテゴリの作品は、まだこの目次に収録していません。</strong>下のX記事で最新の状態を読めます。</p>
           `);
         }
         htmlParts.push(renderCategoryArticleBridgeHtml(catMeta));
@@ -1789,9 +1991,9 @@
       if (htmlParts.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
-            <p class="empty-title">一致する作品が見つかりませんでした</p>
-            <p class="empty-desc">検索キーワードを変えるか、絞り込みをリセットしてみてください。</p>
-            <button type="button" class="reset-btn" id="reset-filter-btn">すべて表示に戻す</button>
+            <p class="empty-title">${q ? `「${escapeHtml(state.query.trim())}」に一致する作品はありません` : 'この条件に一致する作品はありません'}</p>
+            <p class="empty-desc">別の言葉で検索するか、絞り込みを解除してください。作品名・シリーズ名・掲載サイト名で探せます。</p>
+            <button type="button" class="reset-btn" id="reset-filter-btn">絞り込みを解除</button>
           </div>
         `;
         const resetBtn = document.getElementById('reset-filter-btn');
@@ -1828,6 +2030,21 @@
 
       container.innerHTML = htmlParts.join('');
 
+      if (renderOpts.switching && !prefersReducedMotion()) {
+        container.classList.remove('is-switching');
+        void container.offsetWidth;
+        container.classList.add('is-switching');
+      }
+      if (typeof renderOpts.newFrom === 'number') {
+        container.querySelectorAll('.post-row[data-work-index]').forEach(row => {
+          const i = Number(row.getAttribute('data-work-index'));
+          if (i >= renderOpts.newFrom) {
+            row.classList.add('is-new');
+            row.style.animationDelay = `${(i - renderOpts.newFrom) * 40}ms`;
+          }
+        });
+      }
+
       // カードクリックで対象ページへ遷移
       container.querySelectorAll('.post-row').forEach(row => {
         const openRow = () => {
@@ -1846,8 +2063,10 @@
       // 共有（URLコピー）ボタン
       container.querySelectorAll('.share-btn').forEach(btn => {
         btn.addEventListener('click', ev => {
+          ev.stopPropagation();
           const u = btn.getAttribute('data-share-url') || location.href;
-          copyShareUrl(u, ev);
+          const row = btn.closest('.post-row');
+          shareLink(u, row ? row.getAttribute('aria-label') : '', btn);
         });
       });
 
@@ -1857,7 +2076,7 @@
         loadMoreBtn.addEventListener('click', () => {
           const firstNewIndex = state.visibleCount;
           state.visibleCount += PAGE_SIZE;
-          renderTimeline();
+          renderTimeline({ newFrom: firstNewIndex });
           // 押したボタンは再描画で消えるため、追加された最初のカードへフォーカスを移す
           const firstNew = container.querySelector(`[data-work-index="${firstNewIndex}"]`);
           if (firstNew) firstNew.focus({ preventScroll: true });
@@ -1872,7 +2091,7 @@
           const rail = document.getElementById('tabs-rail');
           const offset = 53 + (rail ? rail.offsetHeight : 0);
           const top = container.getBoundingClientRect().top + window.scrollY - offset;
-          if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() });
           const loadMore = document.getElementById('load-more-btn');
           if (loadMore) loadMore.focus({ preventScroll: true });
         });
@@ -1894,8 +2113,9 @@
       document.getElementById('tabs-bar').addEventListener('keydown', onTabsKeydown);
       // Webフォント・日本語フォントの読み込み後に幅が変わるのでヒントを再計算
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => { revealActiveTab(false); });
+        document.fonts.ready.then(() => { placeTabInk(false); revealActiveTab(false); });
       }
+      window.addEventListener('resize', () => placeTabInk(false));
       window.addEventListener('hashchange', () => {
         const cat = readHashCategory();
         if (cat !== state.category) selectCategory(cat, { fromHash: true });
@@ -1903,7 +2123,7 @@
 
       document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
 
-      const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+      const scrollToTop = () => window.scrollTo({ top: 0, behavior: scrollBehavior() });
       document.getElementById('scroll-top-btn').addEventListener('click', scrollToTop);
       document.getElementById('footer-top-btn').addEventListener('click', scrollToTop);
 
