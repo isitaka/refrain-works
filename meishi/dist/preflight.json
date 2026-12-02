@@ -1,0 +1,393 @@
+{
+  "generatedAt": "2026-12-02T22:41:41.810Z",
+  "textBoxes": {
+    "A-face_front": [
+      {
+        "id": "title",
+        "text": "作家",
+        "x": 75.77418619791666,
+        "y": 9.868131510416665,
+        "w": 2.4680664062499997,
+        "h": 6.916373697916666,
+        "inside": true,
+        "marginFromTrim": 6.87
+      },
+      {
+        "id": "name",
+        "text": "月待ルフラン",
+        "x": 66.82382812499999,
+        "y": 9.367903645833332,
+        "w": 6.35,
+        "h": 37.32278645833333,
+        "inside": true,
+        "marginFromTrim": 6.37
+      },
+      {
+        "id": "roman",
+        "text": "Tsukimachi Refrain",
+        "x": 57.81145833333333,
+        "y": 49.08847656249999,
+        "w": 24.37473958333333,
+        "h": 2.5383463541666664,
+        "inside": true,
+        "marginFromTrim": 6.37
+      }
+    ],
+    "B-noface_front": [
+      {
+        "id": "title",
+        "text": "作家",
+        "x": 75.77418619791666,
+        "y": 9.868131510416665,
+        "w": 2.4680664062499997,
+        "h": 6.916373697916666,
+        "inside": true,
+        "marginFromTrim": 6.87
+      },
+      {
+        "id": "name",
+        "text": "月待ルフラン",
+        "x": 66.82382812499999,
+        "y": 9.367903645833332,
+        "w": 6.35,
+        "h": 37.32278645833333,
+        "inside": true,
+        "marginFromTrim": 6.37
+      },
+      {
+        "id": "roman",
+        "text": "Tsukimachi Refrain",
+        "x": 57.81145833333333,
+        "y": 49.08847656249999,
+        "w": 24.37473958333333,
+        "h": 2.5383463541666664,
+        "inside": true,
+        "marginFromTrim": 6.37
+      }
+    ],
+    "back": [
+      {
+        "id": "prize",
+        "text": "第一回Nola原作大賞大賞受賞",
+        "x": 6.999055989583333,
+        "y": 8.598958333333332,
+        "w": 42.61031901041666,
+        "h": 3.3734374999999996,
+        "inside": true,
+        "marginFromTrim": 4
+      },
+      {
+        "id": "work",
+        "text": "『虫めづる姫君の死因究明録』",
+        "x": 7.002918906249999,
+        "y": 11.972395833333332,
+        "w": 42.60645609375,
+        "h": 4.398697916666666,
+        "inside": true,
+        "marginFromTrim": 4
+      },
+      {
+        "id": "qr",
+        "text": "",
+        "x": 6.999055989583333,
+        "y": 33.99895833333333,
+        "w": 19.99671223958333,
+        "h": 19.99671223958333,
+        "inside": true,
+        "marginFromTrim": 4
+      },
+      {
+        "id": "x-label",
+        "text": "X",
+        "x": 29.997135416666662,
+        "y": 40.36549479166666,
+        "w": 25.933300781249997,
+        "h": 3.208072916666666,
+        "inside": true,
+        "marginFromTrim": 14.43
+      },
+      {
+        "id": "handle",
+        "text": "@tukimatirefrain",
+        "x": 29.997135416666662,
+        "y": 43.57356770833333,
+        "w": 25.933300781249997,
+        "h": 4.05556640625,
+        "inside": true,
+        "marginFromTrim": 10.37
+      }
+    ]
+  },
+  "files": {
+    "A-face": {
+      "rgb": "dist/print/meishi_A-face_rgb.pdf",
+      "cmyk": "dist/print/meishi_A-face_cmyk.pdf",
+      "cmykTombo": "dist/print/meishi_A-face_cmyk_tombo.pdf"
+    },
+    "B-noface": {
+      "rgb": "dist/print/meishi_B-noface_rgb.pdf",
+      "cmyk": "dist/print/meishi_B-noface_cmyk.pdf",
+      "cmykTombo": "dist/print/meishi_B-noface_cmyk_tombo.pdf"
+    }
+  },
+  "titles": {
+    "dist/print/meishi_A-face_rgb.pdf": "月待ルフラン 名刺 A（顔画像あり） RGB（1ページ目 表／2ページ目 裏）",
+    "dist/print/meishi_A-face_cmyk.pdf": "月待ルフラン 名刺 A（顔画像あり） CMYK（1ページ目 表／2ページ目 裏）",
+    "dist/print/meishi_A-face_cmyk_tombo.pdf": "月待ルフラン 名刺 A（顔画像あり） CMYK トンボ付き（1ページ目 表／2ページ目 裏）",
+    "dist/print/meishi_B-noface_rgb.pdf": "月待ルフラン 名刺 B（顔画像なし） RGB（1ページ目 表／2ページ目 裏）",
+    "dist/print/meishi_B-noface_cmyk.pdf": "月待ルフラン 名刺 B（顔画像なし） CMYK（1ページ目 表／2ページ目 裏）",
+    "dist/print/meishi_B-noface_cmyk_tombo.pdf": "月待ルフラン 名刺 B（顔画像なし） CMYK トンボ付き（1ページ目 表／2ページ目 裏）"
+  },
+  "checks": [
+    {
+      "name": "トンボ付きの用紙で、説明の1行がトンボの線と重ならず用紙内に収まっている：A-face_front",
+      "ok": true,
+      "detail": "説明の行 23〜94.38mm × 92.5〜95.21mm／重なる線 0本"
+    },
+    {
+      "name": "トンボ付きの用紙で、説明の1行がトンボの線と重ならず用紙内に収まっている：B-noface_front",
+      "ok": true,
+      "detail": "説明の行 23〜94.27mm × 92.5〜95.21mm／重なる線 0本"
+    },
+    {
+      "name": "トンボ付きの用紙で、説明の1行がトンボの線と重ならず用紙内に収まっている：back",
+      "ok": true,
+      "detail": "説明の行 23〜91.06mm × 92.5〜95.21mm／重なる線 0本"
+    },
+    {
+      "name": "文字が安全域（仕上がり線から4mm以上内側）に収まっている：A-face_front",
+      "ok": true,
+      "detail": "仕上がり線までの最小距離 6.37mm"
+    },
+    {
+      "name": "文字が安全域（仕上がり線から4mm以上内側）に収まっている：B-noface_front",
+      "ok": true,
+      "detail": "仕上がり線までの最小距離 6.37mm"
+    },
+    {
+      "name": "文字が安全域（仕上がり線から4mm以上内側）に収まっている：back",
+      "ok": true,
+      "detail": "仕上がり線までの最小距離 4.00mm"
+    },
+    {
+      "name": "QRコードをスミ1色（DeviceGray）に差し替えた：dist/print/meishi_A-face_cmyk.pdf",
+      "ok": true,
+      "detail": "差し替え 1件"
+    },
+    {
+      "name": "QRコードをスミ1色（DeviceGray）に差し替えた：dist/print/meishi_A-face_cmyk_tombo.pdf",
+      "ok": true,
+      "detail": "差し替え 1件"
+    },
+    {
+      "name": "QRコードをスミ1色（DeviceGray）に差し替えた：dist/print/meishi_B-noface_cmyk.pdf",
+      "ok": true,
+      "detail": "差し替え 1件"
+    },
+    {
+      "name": "QRコードをスミ1色（DeviceGray）に差し替えた：dist/print/meishi_B-noface_cmyk_tombo.pdf",
+      "ok": true,
+      "detail": "差し替え 1件"
+    },
+    {
+      "name": "文書のタイトルが中身に合っている：dist/print/meishi_A-face_rgb.pdf",
+      "ok": true,
+      "detail": "タイトル「月待ルフラン 名刺 A（顔画像あり） RGB（1ページ目 表／2ページ目 裏）」"
+    },
+    {
+      "name": "フォントが残っていない（すべてアウトライン化）：dist/print/meishi_A-face_rgb.pdf",
+      "ok": true,
+      "detail": "フォント 0件"
+    },
+    {
+      "name": "用紙・仕上がり線・塗り足し線が正しい（2ページ）：dist/print/meishi_A-face_rgb.pdf",
+      "ok": true,
+      "detail": "用紙 97×61mm／仕上がり 91×55mm／塗り足し 97×61mm"
+    },
+    {
+      "name": "画像の実効解像度がすべて300ppi以上：dist/print/meishi_A-face_rgb.pdf",
+      "ok": true,
+      "detail": "900×900 icc 953ppi / 1337×841 icc 350ppi / 984×984 icc 1243ppi"
+    },
+    {
+      "name": "文書のタイトルが中身に合っている：dist/print/meishi_A-face_cmyk.pdf",
+      "ok": true,
+      "detail": "タイトル「月待ルフラン 名刺 A（顔画像あり） CMYK（1ページ目 表／2ページ目 裏）」"
+    },
+    {
+      "name": "フォントが残っていない（すべてアウトライン化）：dist/print/meishi_A-face_cmyk.pdf",
+      "ok": true,
+      "detail": "フォント 0件"
+    },
+    {
+      "name": "用紙・仕上がり線・塗り足し線が正しい（2ページ）：dist/print/meishi_A-face_cmyk.pdf",
+      "ok": true,
+      "detail": "用紙 97×61mm／仕上がり 91×55mm／塗り足し 97×61mm"
+    },
+    {
+      "name": "画像の実効解像度がすべて300ppi以上：dist/print/meishi_A-face_cmyk.pdf",
+      "ok": true,
+      "detail": "900×900 cmyk 953ppi / 1337×841 cmyk 350ppi / 984×984 gray 1243ppi"
+    },
+    {
+      "name": "文書のタイトルが中身に合っている：dist/print/meishi_A-face_cmyk_tombo.pdf",
+      "ok": true,
+      "detail": "タイトル「月待ルフラン 名刺 A（顔画像あり） CMYK トンボ付き（1ページ目 表／2ページ目 裏）」"
+    },
+    {
+      "name": "フォントが残っていない（すべてアウトライン化）：dist/print/meishi_A-face_cmyk_tombo.pdf",
+      "ok": true,
+      "detail": "フォント 0件"
+    },
+    {
+      "name": "用紙・仕上がり線・塗り足し線が正しい（2ページ）：dist/print/meishi_A-face_cmyk_tombo.pdf",
+      "ok": true,
+      "detail": "用紙 137×101mm／仕上がり 91×55mm／塗り足し 97×61mm"
+    },
+    {
+      "name": "画像の実効解像度がすべて300ppi以上：dist/print/meishi_A-face_cmyk_tombo.pdf",
+      "ok": true,
+      "detail": "900×900 cmyk 953ppi / 1337×841 cmyk 351ppi / 984×984 gray 1243ppi"
+    },
+    {
+      "name": "文書のタイトルが中身に合っている：dist/print/meishi_B-noface_rgb.pdf",
+      "ok": true,
+      "detail": "タイトル「月待ルフラン 名刺 B（顔画像なし） RGB（1ページ目 表／2ページ目 裏）」"
+    },
+    {
+      "name": "フォントが残っていない（すべてアウトライン化）：dist/print/meishi_B-noface_rgb.pdf",
+      "ok": true,
+      "detail": "フォント 0件"
+    },
+    {
+      "name": "用紙・仕上がり線・塗り足し線が正しい（2ページ）：dist/print/meishi_B-noface_rgb.pdf",
+      "ok": true,
+      "detail": "用紙 97×61mm／仕上がり 91×55mm／塗り足し 97×61mm"
+    },
+    {
+      "name": "画像の実効解像度がすべて300ppi以上：dist/print/meishi_B-noface_rgb.pdf",
+      "ok": true,
+      "detail": "380×380 icc 402ppi / 1337×841 icc 350ppi / 984×984 icc 1243ppi"
+    },
+    {
+      "name": "文書のタイトルが中身に合っている：dist/print/meishi_B-noface_cmyk.pdf",
+      "ok": true,
+      "detail": "タイトル「月待ルフラン 名刺 B（顔画像なし） CMYK（1ページ目 表／2ページ目 裏）」"
+    },
+    {
+      "name": "フォントが残っていない（すべてアウトライン化）：dist/print/meishi_B-noface_cmyk.pdf",
+      "ok": true,
+      "detail": "フォント 0件"
+    },
+    {
+      "name": "用紙・仕上がり線・塗り足し線が正しい（2ページ）：dist/print/meishi_B-noface_cmyk.pdf",
+      "ok": true,
+      "detail": "用紙 97×61mm／仕上がり 91×55mm／塗り足し 97×61mm"
+    },
+    {
+      "name": "画像の実効解像度がすべて300ppi以上：dist/print/meishi_B-noface_cmyk.pdf",
+      "ok": true,
+      "detail": "380×380 cmyk 402ppi / 1337×841 cmyk 350ppi / 984×984 gray 1243ppi"
+    },
+    {
+      "name": "文書のタイトルが中身に合っている：dist/print/meishi_B-noface_cmyk_tombo.pdf",
+      "ok": true,
+      "detail": "タイトル「月待ルフラン 名刺 B（顔画像なし） CMYK トンボ付き（1ページ目 表／2ページ目 裏）」"
+    },
+    {
+      "name": "フォントが残っていない（すべてアウトライン化）：dist/print/meishi_B-noface_cmyk_tombo.pdf",
+      "ok": true,
+      "detail": "フォント 0件"
+    },
+    {
+      "name": "用紙・仕上がり線・塗り足し線が正しい（2ページ）：dist/print/meishi_B-noface_cmyk_tombo.pdf",
+      "ok": true,
+      "detail": "用紙 137×101mm／仕上がり 91×55mm／塗り足し 97×61mm"
+    },
+    {
+      "name": "画像の実効解像度がすべて300ppi以上：dist/print/meishi_B-noface_cmyk_tombo.pdf",
+      "ok": true,
+      "detail": "380×380 cmyk 402ppi / 1337×841 cmyk 351ppi / 984×984 gray 1243ppi"
+    },
+    {
+      "name": "総インキ量が320%以下：A-face",
+      "ok": true,
+      "detail": "表 最大292.9%（99.9%点 284.3%）／裏 最大296.9%（99.9%点 292.5%）"
+    },
+    {
+      "name": "QRコードがスミ（K版）1色だけで刷られる：A-face",
+      "ok": true,
+      "detail": "QR部分の最大値 C0% M0% Y0% K100%"
+    },
+    {
+      "name": "総インキ量が320%以下：B-noface",
+      "ok": true,
+      "detail": "表 最大296.9%（99.9%点 278.8%）／裏 最大296.9%（99.9%点 292.5%）"
+    },
+    {
+      "name": "QRコードがスミ（K版）1色だけで刷られる：B-noface",
+      "ok": true,
+      "detail": "QR部分の最大値 C0% M0% Y0% K100%"
+    },
+    {
+      "name": "QRコードが https://x.com/tukimatirefrain と読める：A-face RGB版 350dpi",
+      "ok": true,
+      "detail": "読み取り結果 https://x.com/tukimatirefrain"
+    },
+    {
+      "name": "QRコードが https://x.com/tukimatirefrain と読める：A-face CMYK版 350dpi",
+      "ok": true,
+      "detail": "読み取り結果 https://x.com/tukimatirefrain"
+    },
+    {
+      "name": "QRコードが https://x.com/tukimatirefrain と読める：A-face CMYK版 縮小＋ぼかし（約110dpi相当）",
+      "ok": true,
+      "detail": "読み取り結果 https://x.com/tukimatirefrain"
+    },
+    {
+      "name": "QRコードが https://x.com/tukimatirefrain と読める：B-noface RGB版 350dpi",
+      "ok": true,
+      "detail": "読み取り結果 https://x.com/tukimatirefrain"
+    },
+    {
+      "name": "QRコードが https://x.com/tukimatirefrain と読める：B-noface CMYK版 350dpi",
+      "ok": true,
+      "detail": "読み取り結果 https://x.com/tukimatirefrain"
+    },
+    {
+      "name": "QRコードが https://x.com/tukimatirefrain と読める：B-noface CMYK版 縮小＋ぼかし（約110dpi相当）",
+      "ok": true,
+      "detail": "読み取り結果 https://x.com/tukimatirefrain"
+    }
+  ],
+  "tomboLabels": {
+    "A-face_front": {
+      "x0": 23,
+      "y0": 92.5,
+      "x1": 94.38,
+      "y1": 95.21,
+      "hits": 0,
+      "inPage": true
+    },
+    "B-noface_front": {
+      "x0": 23,
+      "y0": 92.5,
+      "x1": 94.27,
+      "y1": 95.21,
+      "hits": 0,
+      "inPage": true
+    },
+    "back": {
+      "x0": 23,
+      "y0": 92.5,
+      "x1": 91.06,
+      "y1": 95.21,
+      "hits": 0,
+      "inPage": true
+    }
+  },
+  "summary": {
+    "total": 44,
+    "ng": 0
+  }
+}

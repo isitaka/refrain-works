@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>月待ルフラン 名刺 表</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  /* 月の印：Xアイコン右下にある「三日月・満月・三日月」を図形に起こしたもの。
+     三日月は欠けた側を満月へ向け、右上がりの対角に置く。満月の円の中身だけが版で変わる。
+       A（顔画像あり）… Xアイコンそのもの（Xと同じく正方形を円で切り抜く）
+       B（顔画像なし）… Xヘッダー中央「星月夜」の渦の部分 */
+  #mark { position: absolute; inset: 0; width: 97mm; height: 61mm; overflow: visible; }
+  #mark .ink { fill: var(--night); }
+
+  .name {
+    position: absolute;
+    writing-mode: vertical-rl;
+    font-family: "Shippori Mincho B1", serif;
+    font-weight: 600;
+    font-size: 18pt;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    font-feature-settings: "vpal" 1;   /* 縦組みの字幅をつめ、カタカナの間延びを防ぐ */
+    white-space: nowrap;
+  }
+  .title {
+    position: absolute;
+    writing-mode: vertical-rl;
+    font-family: "Shippori Mincho B1", serif;
+    font-weight: 500;
+    font-size: 7pt;
+    line-height: 1;
+    letter-spacing: 0.4em;
+    white-space: nowrap;
+  }
+  .roman {
+    position: absolute;
+    font-family: "Garamond Adj", serif;
+    font-weight: 400;
+    font-size: 7.2pt;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="canvas" id="canvas">
+  <svg id="mark" viewBox="0 0 97 61" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><clipPath id="moon-clip"><circle id="moon-clip-c"/></clipPath></defs>
+    <g id="mark-g"></g>
+  </svg>
+  <div class="title" id="title">作家</div>
+  <div class="name" id="name">月待ルフラン</div>
+  <div class="roman" id="roman">Tsukimachi Refrain</div>
+</div>
+<div class="guides"><div class="trim"></div><div class="safe"></div></div>
+
+<script src="layout.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const variant = q.get('v') === 'b' ? 'b' : 'a';
+
+  // 印の寸法（mm、キャンバス座標）。R=満月の半径（直径24mm）、r=三日月の外径、gap=満月と三日月のすき間、
+  // ring=満月のふちの線幅（淡い髪色が紙の白に溶けて円が崩れないように引く）。
+  // 角度は画面座標（0°=右、90°=下）。三日月の厚みは外径の0.45倍。
+  const MARK = { cx: 31, cy: 30.5, R: 12, r: 5.2, gap: 1.6, aUpper: -45, aLower: 135, dRatio: 0.45, rinRatio: 1.0, ring: 0.25 };
+  // 試作用の上書き（?R=12&r=5.2&ring=0.25 など）。本番の書き出しでは使わない
+  for (const k of Object.keys(MARK)) if (q.has(k)) MARK[k] = +q.get(k);
+  const MOON_IMAGE = { a: '../assets/build/avatar.jpg', b: '../assets/build/moon-sky.jpg' };
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const rad = d => d * Math.PI / 180;
+  const f = n => n.toFixed(4);
+
+  // 外円から、開く向きへ d だけずらした内円を抜いた三日月の輪郭（円弧2本の閉じたパス）
+  function crescent(cx, cy, r, dirDeg, dRatio, rinRatio) {
+    const th = rad(dirDeg), d = dRatio * r, rin = rinRatio * r;
+    const phi = Math.acos((r * r - rin * rin + d * d) / (2 * d) / r);
+    const p1 = [cx + r * Math.cos(th + phi), cy + r * Math.sin(th + phi)];
+    const p2 = [cx + r * Math.cos(th - phi), cy + r * Math.sin(th - phi)];
+    return `M${f(p1[0])} ${f(p1[1])} A${f(r)} ${f(r)} 0 1 1 ${f(p2[0])} ${f(p2[1])} ` +
+           `A${f(rin)} ${f(rin)} 0 0 0 ${f(p1[0])} ${f(p1[1])} Z`;
+  }
+
+  function drawMark() {
+    const g = document.getElementById('mark-g');
+    const D = MARK.R + MARK.gap + MARK.r;
+    for (const a of [MARK.aUpper, MARK.aLower]) {
+      const c = [MARK.cx + D * Math.cos(rad(a)), MARK.cy + D * Math.sin(rad(a))];
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', crescent(c[0], c[1], MARK.r, a + 180, MARK.dRatio, MARK.rinRatio));
+      path.setAttribute('class', 'ink');
+      g.appendChild(path);
+    }
+    const cc = document.getElementById('moon-clip-c');
+    cc.setAttribute('cx', MARK.cx); cc.setAttribute('cy', MARK.cy); cc.setAttribute('r', MARK.R);
+    const img = document.createElementNS(NS, 'image');
+    img.setAttribute('href', MOON_IMAGE[variant]);
+    img.setAttribute('x', MARK.cx - MARK.R); img.setAttribute('y', MARK.cy - MARK.R);
+    img.setAttribute('width', 2 * MARK.R); img.setAttribute('height', 2 * MARK.R);
+    img.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    img.setAttribute('clip-path', 'url(#moon-clip)');
+    g.appendChild(img);
+    if (MARK.ring > 0) {
+      const ring = document.createElementNS(NS, 'circle');
+      ring.setAttribute('cx', MARK.cx); ring.setAttribute('cy', MARK.cy); ring.setAttribute('r', MARK.R - MARK.ring / 2);
+      ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', 'var(--night)'); ring.setAttribute('stroke-width', MARK.ring);
+      g.appendChild(ring);
+    }
+    return new Promise((res, rej) => { const probe = new Image(); probe.onload = res; probe.onerror = rej; probe.src = MOON_IMAGE[variant]; });
+  }
+
+  // 名前・肩書・欧文の配置。名前の列と欧文をひとかたまりとして上下中央に置く
+  function layoutText() {
+    const { mmBox, place } = CardLayout;
+    const nx = q.has('nx') ? +q.get('nx') : 70;   // 名前の列の中心 x
+    const name = mmBox('name'), roman = mmBox('roman');
+    const gapToRoman = 2.4;
+    const groupH = name.h + gapToRoman + roman.h;
+    const top = (61 - groupH) / 2;
+    place('name', nx - name.w / 2, top);
+    place('title', nx + name.w / 2 + 2.6, top + 0.5);
+    place('roman', nx - roman.w / 2, top + name.h + gapToRoman);
+  }
+
+  Promise.all([document.fonts.ready, drawMark()]).then(() => {
+    layoutText();
+    CardLayout.finish();
+  });
+</script>
+</body>
+</html>

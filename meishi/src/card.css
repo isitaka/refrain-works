@@ -1,0 +1,82 @@
+/*
+ * 月待ルフラン 名刺 — 共通スタイル
+ * 仕上がり 91×55mm、塗り足し各3mm（キャンバス 97×61mm）。座標はすべてmm。
+ * 文字は仕上がり線から4mm以上内側（キャンバス座標で x 7〜90 / y 7〜54）に置く。
+ */
+@import url("../node_modules/@fontsource/shippori-mincho-b1/500.css");
+@import url("../node_modules/@fontsource/shippori-mincho-b1/600.css");
+@import url("../node_modules/@fontsource/shippori-mincho-b1/700.css");
+
+/* 欧文は EB Garamond。和文の明朝と並べたときに小さく見えないよう 112% に補正する */
+@font-face {
+  font-family: "Garamond Adj";
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 112%;
+  src: url("../node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Garamond Adj";
+  font-weight: 500;
+  font-style: normal;
+  size-adjust: 112%;
+  src: url("../node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Garamond Adj";
+  font-weight: 400;
+  font-style: italic;
+  size-adjust: 112%;
+  src: url("../node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2") format("woff2");
+}
+
+:root {
+  /* 夜（裏面の地・表面の文字）: アイコンの最暗部の藍から */
+  --night: #1b1f45;
+  /* 月白（裏面の文字） */
+  --moonwhite: #f3f4fc;
+  /* 藤（裏面の補助文字）: アイコンの髪の影色から */
+  --wisteria: #c4c9ef;
+  /* 紙 */
+  --paper: #ffffff;
+
+  --jp: "Garamond Adj", "Shippori Mincho B1", serif;
+}
+
+@page {
+  size: 97mm 61mm;
+  margin: 0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 97mm;
+  height: 61mm;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  position: relative;
+  font-family: var(--jp);
+  color: var(--night);
+  background: var(--paper);
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 97mm;
+  height: 61mm;
+  overflow: hidden;
+}
+
+/* 確認用のガイド（?guides で表示。書き出しには出さない） */
+.guides { display: none; }
+body.show-guides .guides { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 99; }
+.guides .trim { position: absolute; left: 3mm; top: 3mm; width: 91mm; height: 55mm; outline: 0.1mm solid #e4007f; }
+.guides .safe { position: absolute; left: 7mm; top: 7mm; width: 83mm; height: 47mm; outline: 0.1mm dashed #00a0e9; }

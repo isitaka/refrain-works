@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>月待ルフラン 名刺 一覧</title>
+<style>
+  @import url("../node_modules/@fontsource/shippori-mincho-b1/500.css");
+  @import url("../node_modules/@fontsource/shippori-mincho-b1/600.css");
+  :root { --night: #1b1f45; --board: #e3e5ee; --sub: #5a5f86; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    padding: 56px 60px 60px;
+    background: var(--board);
+    color: var(--night);
+    font-family: "Shippori Mincho B1", serif;
+  }
+  h1 { font-weight: 600; font-size: 22px; letter-spacing: 0.12em; }
+  .spec { margin-top: 8px; font-size: 13px; line-height: 1.7; color: var(--sub); letter-spacing: 0.04em; }
+  .row { margin-top: 40px; }
+  .row h2 { font-weight: 600; font-size: 15px; letter-spacing: 0.1em; margin-bottom: 14px; }
+  .pair { display: grid; grid-template-columns: 455px 455px; gap: 50px; }
+  figure { display: flex; flex-direction: column; gap: 10px; }
+  figure img {
+    width: 455px; height: 275px; display: block;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(27, 31, 69, 0.18), 0 10px 28px -8px rgba(27, 31, 69, 0.35);
+  }
+  figcaption { font-size: 12px; color: var(--sub); letter-spacing: 0.2em; }
+</style>
+</head>
+<body>
+  <h1>月待ルフラン　名刺</h1>
+  <p class="spec">仕上がり91×55mm（塗り足し3mm）　表：白地に月の印と縦組みの筆名　裏：Xヘッダーの「星月夜」とXのQRコード（A・B共通）</p>
+
+  <section class="row">
+    <h2>A　顔画像あり</h2>
+    <div class="pair">
+      <figure><img src="../dist/preview/A-face_front.png" alt="A 表"><figcaption>表</figcaption></figure>
+      <figure><img src="../dist/preview/back.png" alt="裏"><figcaption>裏</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>B　顔画像なし</h2>
+    <div class="pair">
+      <figure><img src="../dist/preview/B-noface_front.png" alt="B 表"><figcaption>表</figcaption></figure>
+      <figure><img src="../dist/preview/back.png" alt="裏"><figcaption>裏</figcaption></figure>
+    </div>
+  </section>
+  <script>
+    Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())])
+      .then(() => { document.body.dataset.ready = '1'; });
+  </script>
+</body>
+</html>
