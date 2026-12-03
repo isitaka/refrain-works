@@ -1,0 +1,91 @@
+# 作品目次の自動更新と点検
+#  - 毎朝（日本時間 5:17）と、index.html が更新されたときに実行する
+#  - フォロワー数・カテゴリ別X記事のタイトルと件数を、変わったときだけ書き換えて公開する
+#  - 作品データのズレ（第1話リンク・記事からの消失など）は書き換えず、Issue「自動点検：要確認」で知らせる
+#  - 取得元が応答しない日は何も書き換えず、ジョブを失敗させて GitHub の通知で知らせる
+#  - 処理の中身は scripts/auto_update.py
+name: 作品目次の自動更新
+
+on:
+  schedule:
+    - cron: "17 20 * * *" # 毎日 20:17 UTC = 日本時間 5:17
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - scripts/auto_update.py
+      - .github/workflows/auto-update.yml
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: X の公開情報を取得して照合
+        id: run
+        run: python3 scripts/auto_update.py --report auto_update_report.md
+
+      - name: ページのスクリプトが壊れていないか確認
+        if: steps.run.outputs.changed == 'true'
+        run: |
+          node -e '
+            const s = require("fs").readFileSync("index.html", "utf8");
+            const blocks = [...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+            if (blocks.length === 0) throw new Error("script が見つかりません");
+            blocks.forEach(b => new Function(b));
+            console.log("ok:", blocks.length, "blocks");
+          '
+
+      - name: 変更をコミットして公開
+        if: steps.run.outputs.changed == 'true'
+        env:
+          SUMMARY: ${{ steps.run.outputs.summary }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "自動更新：${SUMMARY}"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          echo "::error::push に3回失敗しました（他の更新と衝突した可能性があります）"
+          exit 1
+
+      - name: Pages の再構築を依頼（自動で始まらなかった場合の保険）
+        if: steps.run.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "再構築の依頼は不要または失敗（公開は通常の自動ビルドで行われます）"
+
+      - name: 要確認の Issue を更新
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRIFT: ${{ steps.run.outputs.drift }}
+        run: |
+          LABEL="自動点検"
+          TITLE="自動点検：要確認"
+          existing=$(gh issue list --repo "${{ github.repository }}" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ "$DRIFT" = "true" ]; then
+            gh label create "$LABEL" --repo "${{ github.repository }}" --color "1D9BF0" --description "作品目次の毎日の自動点検" 2>/dev/null || true
+            if [ -n "$existing" ]; then
+              gh issue edit "$existing" --repo "${{ github.repository }}" --body-file auto_update_report.md
+            else
+              gh issue create --repo "${{ github.repository }}" --title "$TITLE" --label "$LABEL" --body-file auto_update_report.md
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" --repo "${{ github.repository }}" --comment "指摘がすべて解消したため、自動で閉じます。"
+          fi

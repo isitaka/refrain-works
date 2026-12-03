@@ -1241,7 +1241,7 @@
         </div>
 
         <div class="profile-stats">
-          <span title="2026年12月2日時点"><strong>2,132</strong> フォロワー</span>
+          <span data-auto="followers" title="毎日自動確認（最終変更 2026年12月2日）"><strong>2,132</strong> フォロワー</span>
           <span><strong id="stats-work-count">35</strong> 作品・記録</span>
           <span><strong>7</strong> カテゴリ</span>
         </div>
@@ -1303,8 +1303,9 @@
     const BANNER_IMAGE_URL = ''; // 例: './header-collage.jpg'（空文字の間は模様の背景のみ表示）
     const AVATAR_IMAGE_URL = ''; // 例: './avatar.jpg'（空文字の間は「月」モノグラム表示）
 
-    // 公開済み7カテゴリ＋総合記事メタデータ（2026-11-26_refrain_blog_materials.md 正本。
-    // articleTitle と件数は 2026-12-02 に各X記事の公開内容で照合）
+    // 公開済み7カテゴリ＋総合記事メタデータ（2026-11-26_refrain_blog_materials.md 正本）
+    // articleTitle と「ポストN件」形式の件数は scripts/auto_update.py が毎日X記事と照合して自動更新する。
+    // 1行1カテゴリ・この並び（articleTitle → articleUrl → publishedCountLabel）を崩さないこと
     const CATEGORIES = [
       { id: 'all',        tabLabel: 'すべて',          fullLabel: 'すべての作品・記録',           articleTitle: '月待ルフラン｜作品目次',                             articleUrl: 'https://x.com/tukimatirefrain/status/2123334147577917845', publishedCountLabel: '全7カテゴリ' },
       { id: 'commercial', tabLabel: '商業作品',        fullLabel: '商業作品',                     articleTitle: '月待ルフラン｜作品目次・商業作品',                   articleUrl: 'https://x.com/tukimatirefrain/status/2123324172680237380', publishedCountLabel: '掲載0件・公式発表後に追加' },
@@ -1327,7 +1328,7 @@
       ]
     };
 
-    // firstEpisodeUrl：各シリーズの本当の第1話。ブログ収録分の最古＝第1話とは限らない
+    // firstEpisodeUrl：各シリーズの本当の第1話（毎日の自動点検でX記事と照合し、ズレはIssueで知らせる）。ブログ収録分の最古＝第1話とは限らない
     // （例：箱庭管理まどかの収録は第21・22・28・30話）ため、X記事「二次創作SS」の第1話を明示する
     // firstEpisodeLabel：作者の表記に合わせる（『光と夜』は各話タイトルが「第一話」表記）
     const SERIES_LIST = [
