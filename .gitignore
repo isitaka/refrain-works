@@ -1,0 +1,5 @@
+# Python の実行時キャッシュ
+__pycache__/
+*.pyc
+# 自動点検スクリプトが作る Issue 本文（Actions 内でのみ使用）
+auto_update_report.md
