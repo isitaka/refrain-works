@@ -727,6 +727,14 @@
       font-weight: 700;
     }
 
+    .tweet-context a {
+      color: inherit;
+    }
+
+    a.avatar-link {
+      display: block;
+    }
+
     .tweet-username,
     .tweet-dot,
     .tweet-cat {
@@ -2930,7 +2938,7 @@ const LIVE_FEED = [
         if (m[1]) {
           html += `<a href="${escapeHtml(m[1])}" target="_blank" rel="noopener">${escapeHtml(m[1])}</a>`;
         } else if (m[2]) {
-          html += `<a href="https://x.com/hashtag/${encodeURIComponent(m[2])}" target="_blank" rel="noopener">#${escapeHtml(m[2])}</a>`;
+          html += `<a href="https://x.com/search?q=%23${encodeURIComponent(m[2])}" target="_blank" rel="noopener">#${escapeHtml(m[2])}</a>`;
         } else if (m[3]) {
           html += `<a href="https://x.com/${escapeHtml(m[3])}" target="_blank" rel="noopener">@${escapeHtml(m[3])}</a>`;
         }
@@ -2995,12 +3003,19 @@ const LIVE_FEED = [
       const author = quote.author || {};
       const authorName = author.name || '';
       const authorScreenName = author.screen_name || '';
+      const quoteProfileUrl = authorScreenName ? `https://x.com/${escapeHtml(authorScreenName)}` : '';
+      const quoteNameHtml = quoteProfileUrl
+        ? `<a class="tweet-fullname" href="${quoteProfileUrl}" target="_blank" rel="noopener">${escapeHtml(authorName)}</a>`
+        : `<span class="tweet-fullname">${escapeHtml(authorName)}</span>`;
+      const quoteUserHtml = quoteProfileUrl
+        ? `<a class="tweet-username" href="${quoteProfileUrl}" target="_blank" rel="noopener">@${escapeHtml(authorScreenName)}</a>`
+        : `<span class="tweet-username">@${escapeHtml(authorScreenName)}</span>`;
       const mediaHtml = renderFeedMediaHtml(quote.media);
       return `
               <div class="quote-card">
                 <div class="tweet-header">
-                  <span class="tweet-fullname">${escapeHtml(authorName)}</span>
-                  <span class="tweet-username">@${escapeHtml(authorScreenName)}</span>
+                  ${quoteNameHtml}
+                  ${quoteUserHtml}
                   <span class="tweet-dot" aria-hidden="true">·</span>
                   <span class="tweet-cat">${escapeHtml(formatFeedTime(quote))}</span>
                 </div>
@@ -3021,10 +3036,21 @@ const LIVE_FEED = [
             ? renderAvatarInner()
             : escapeHtml(authorName.slice(0, 1)));
 
+      const profileUrl = authorScreenName ? `https://x.com/${escapeHtml(authorScreenName)}` : '';
+      const authorNameHtml = profileUrl
+        ? `<a class="tweet-fullname" href="${profileUrl}" target="_blank" rel="noopener">${escapeHtml(authorName)}</a>`
+        : `<span class="tweet-fullname">${escapeHtml(authorName)}</span>`;
+      const authorUserHtml = profileUrl
+        ? `<a class="tweet-username" href="${profileUrl}" target="_blank" rel="noopener">@${escapeHtml(authorScreenName)}</a>`
+        : `<span class="tweet-username">@${escapeHtml(authorScreenName)}</span>`;
+
+      const reposterNameHtml = post.reposted_by && post.reposted_by.screen_name
+        ? `<a href="https://x.com/${escapeHtml(post.reposted_by.screen_name)}" target="_blank" rel="noopener">${escapeHtml(post.reposted_by.name)}</a>`
+        : escapeHtml((post.reposted_by && post.reposted_by.name) || '');
       const repostHtml = post.reposted_by && post.reposted_by.name
         ? `<div class="tweet-context">
             <span class="tweet-context-icon retweet">${ICONS.retweet}</span>
-            <span>${escapeHtml(post.reposted_by.name)}さんがリツイートしました</span>
+            <span>${reposterNameHtml}さんがリツイートしました</span>
           </div>`
         : '';
 
@@ -3043,12 +3069,14 @@ const LIVE_FEED = [
           ${repostHtml}
           <div class="tweet-row">
             <div class="tweet-left">
-              <div class="avatar" aria-hidden="true">${avatarHtml}</div>
+              ${profileUrl
+                ? `<a class="avatar-link" href="${profileUrl}" target="_blank" rel="noopener" aria-label="${escapeHtml(authorName)}のプロフィール（Xで開く）"><div class="avatar" aria-hidden="true">${avatarHtml}</div></a>`
+                : `<div class="avatar" aria-hidden="true">${avatarHtml}</div>`}
             </div>
             <div class="tweet-body">
               <div class="tweet-header">
-                <span class="tweet-fullname">${escapeHtml(authorName)}</span>
-                <span class="tweet-username">@${escapeHtml(authorScreenName)}</span>
+                ${authorNameHtml}
+                ${authorUserHtml}
                 <span class="tweet-dot" aria-hidden="true">·</span>
                 <span class="tweet-cat">${escapeHtml(formatFeedTime(post))}</span>
               </div>
