@@ -738,6 +738,39 @@
       line-height: 1.5;
     }
 
+    /* 最新ポスト（本人の実ポスト表示用） */
+    .live-text {
+      white-space: pre-line;
+    }
+
+    .live-text a {
+      color: #0084B4;
+    }
+
+    .live-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .live-media.single {
+      grid-template-columns: 1fr;
+    }
+
+    .live-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #E1E8ED;
+      border-radius: 5px;
+    }
+
+    .live-media.single img {
+      max-height: 320px;
+      object-fit: cover;
+    }
+
     /* サマリーカード（画像なし・文字タイル） */
     .summary-card {
       display: flex;
@@ -1427,8 +1460,8 @@
     // =========================================================================
     // 画像設定（素材準備後にURLまたは相対ファイル名を入れるだけで反映されます）
     // =========================================================================
-    const BANNER_IMAGE_URL = ''; // 例: './header-collage.jpg'（空文字の間はプレースホルダ表示）
-    const AVATAR_IMAGE_URL = ''; // 例: './avatar.jpg'（空文字の間は「月」モノグラム表示）
+    const BANNER_IMAGE_URL = 'assets/banner.jpg'; // 本人のXヘッダー画像（実画像）
+    const AVATAR_IMAGE_URL = 'assets/avatar.jpg'; // 本人のXプロフィール画像（実画像）
 
     // 公開済み7カテゴリ＋総合記事メタデータ（2026-11-26_refrain_blog_materials.md 正本）
     const CATEGORIES = [
@@ -1499,6 +1532,24 @@
       {"id": "x-2121260795023802504", "order": 34, "title": "光と夜 第一話「TOP SECCCRET」", "summary": "", "url": "https://x.com/tukimatirefrain/status/2121260795023802504", "urls": ["https://x.com/tukimatirefrain/status/2121260795023802504"], "category": "fanworks", "kind": "main", "genreId": "grotesqqque", "genreTitle": "GROTESQQQUE－グロテスク－", "seriesId": "grotes-hikari-yoru", "seriesTitle": "光と夜", "thumbnail": ""}
     ];
     // === WORKS_DATA_END ===
+
+    // ==== LIVE_POST_START ====
+    // 本人の最新ポスト（X公開情報から取得した実データ。自動更新スクリプトはこのブロックを書き換える）
+    const LIVE_POST = {
+          "id": "2130588281175687201",
+          "url": "https://x.com/manatee_pr/status/2130588281175687201",
+          "text": "🟨【#C109 まで残り“21”日！】\n冬コミ2日目12/30(水)「東3ホ34a」マナティエトセトラでは #映画グロテスクアンソロ を頒布予定！\n本日のサンプル:がまくんさん(@gama_rakugaki)&ひしさん(@hisibird)\n\n🍈通販→ https://www.melonbooks.co.jp/detail/detail.php?product_id=3973809\nBOOTH電子版 →https://manatee-iroiro.booth.pm/items/9287291",
+          "created_at": "2026-12-09T18:00:05+09:00",
+          "replies": 0,
+          "reposts": 20,
+          "likes": 43,
+          "views": 1519,
+          "media": [
+                "https://pbs.twimg.com/media/HY48GxQb0AAeNXU.jpg?name=medium",
+                "https://pbs.twimg.com/media/HY48GxRaUAAb3HJ.jpg?name=medium"
+          ]
+    };
+    // ==== LIVE_POST_END ====
 
     const state = {
       category: 'all',
@@ -1856,6 +1907,92 @@
       `;
     }
 
+    // =========================================================================
+    // 最新ポスト（本人の実ポスト）描画
+    // =========================================================================
+    function linkifyLiveText(text) {
+      const pattern = /(https?:\/\/[^\s]+)|#([^\s#@]+)|@([A-Za-z0-9_]+)/g;
+      let html = '';
+      let lastIndex = 0;
+      let m;
+      while ((m = pattern.exec(text)) !== null) {
+        html += escapeHtml(text.slice(lastIndex, m.index));
+        if (m[1]) {
+          html += `<a href="${escapeHtml(m[1])}" target="_blank" rel="noopener">${escapeHtml(m[1])}</a>`;
+        } else if (m[2]) {
+          html += `<a href="https://x.com/hashtag/${encodeURIComponent(m[2])}" target="_blank" rel="noopener">#${escapeHtml(m[2])}</a>`;
+        } else if (m[3]) {
+          html += `<a href="https://x.com/${escapeHtml(m[3])}" target="_blank" rel="noopener">@${escapeHtml(m[3])}</a>`;
+        }
+        lastIndex = m.index + m[0].length;
+      }
+      html += escapeHtml(text.slice(lastIndex));
+      return html;
+    }
+
+    function formatLivePostTime(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${d.getMonth() + 1}月${d.getDate()}日 ${hh}:${mm}`;
+    }
+
+    function renderLivePostHtml() {
+      const post = LIVE_POST;
+      if (!post || !post.url || !post.text) return '';
+
+      const mediaHtml = Array.isArray(post.media) && post.media.length > 0
+        ? `<div class="live-media${post.media.length === 1 ? ' single' : ''}">
+            ${post.media.map(u => `<img src="${escapeHtml(u)}" alt="ポストの画像" loading="lazy" />`).join('')}
+          </div>`
+        : '';
+
+      return `
+        <article
+          class="tweet is-live"
+          tabindex="0"
+          role="link"
+          data-url="${escapeHtml(post.url)}"
+          aria-label="最新のポスト"
+        >
+          <div class="tweet-row">
+            <div class="tweet-left">
+              <div class="avatar" aria-hidden="true">${renderAvatarInner()}</div>
+            </div>
+            <div class="tweet-body">
+              <div class="tweet-header">
+                <span class="tweet-fullname">月待ルフラン</span>
+                <span class="tweet-username">@tukimatirefrain</span>
+                <span class="tweet-dot" aria-hidden="true">·</span>
+                <span class="tweet-cat">${escapeHtml(formatLivePostTime(post.created_at))}</span>
+              </div>
+              <p class="tweet-text live-text">${linkifyLiveText(post.text)}</p>
+              ${mediaHtml}
+              <div class="tweet-actions">
+                <span class="action action-reply">
+                  ${ICONS.reply}
+                  <span>${post.replies}</span>
+                </span>
+                <span class="action action-retweet">
+                  ${ICONS.retweet}
+                  <span>${post.reposts}</span>
+                </span>
+                <span class="action action-fav">
+                  ${ICONS.star}
+                  <span>${post.likes}</span>
+                </span>
+                <button type="button" class="action share-btn" data-share-url="${escapeHtml(post.url)}" aria-label="リンクをコピー">
+                  ${ICONS.share}
+                  <span>共有</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     function renderCategoryArticleBridgeHtml(catMeta) {
       if (!catMeta || catMeta.id === 'all' || !catMeta.articleUrl) return '';
       const bridgeItem = {
@@ -1925,8 +2062,9 @@
 
       const htmlParts = [];
 
-      // 「すべて」かつ未検索・シリーズ未選択時は先頭に固定ツイートを表示
+      // 「すべて」かつ未検索・シリーズ未選択時は先頭に最新ポストと固定ツイートを表示
       if (state.category === 'all' && !q && !state.seriesId) {
+        htmlParts.push(renderLivePostHtml());
         htmlParts.push(renderPostCardHtml({
           ...PINNED_POST,
           category: 'all',
