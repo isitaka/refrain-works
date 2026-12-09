@@ -666,6 +666,10 @@
       flex-shrink: 0;
     }
 
+    .tweet-context-icon.retweet {
+      color: #609928;
+    }
+
     .tweet-row {
       display: flex;
       gap: 8px;
@@ -1538,6 +1542,15 @@
     const LIVE_POST = {
           "id": "2130588281175687201",
           "url": "https://x.com/manatee_pr/status/2130588281175687201",
+          "author": {
+                "name": "サークル「マナティエトセトラ」広報部",
+                "screen_name": "manatee_pr",
+                "avatar_url": "https://pbs.twimg.com/profile_images/2126917400373436416/l5O5tj0U_200x200.jpg"
+          },
+          "reposted_by": {
+                "name": "月待ルフラン",
+                "screen_name": "tukimatirefrain"
+          },
           "text": "🟨【#C109 まで残り“21”日！】\n冬コミ2日目12/30(水)「東3ホ34a」マナティエトセトラでは #映画グロテスクアンソロ を頒布予定！\n本日のサンプル:がまくんさん(@gama_rakugaki)&ひしさん(@hisibird)\n\n🍈通販→ https://www.melonbooks.co.jp/detail/detail.php?product_id=3973809\nBOOTH電子版 →https://manatee-iroiro.booth.pm/items/9287291",
           "created_at": "2026-12-09T18:00:05+09:00",
           "replies": 0,
@@ -1908,7 +1921,7 @@
     }
 
     // =========================================================================
-    // 最新ポスト（本人の実ポスト）描画
+    // 最新ポスト（実ポスト／リツイート）描画
     // =========================================================================
     function linkifyLiveText(text) {
       const pattern = /(https?:\/\/[^\s]+)|#([^\s#@]+)|@([A-Za-z0-9_]+)/g;
@@ -1942,6 +1955,20 @@
       const post = LIVE_POST;
       if (!post || !post.url || !post.text) return '';
 
+      const author = post.author || {};
+      const authorName = author.name || '月待ルフラン';
+      const authorScreenName = author.screen_name || 'tukimatirefrain';
+      const avatarHtml = author.avatar_url
+        ? `<img src="${escapeHtml(author.avatar_url)}" alt="${escapeHtml(authorName)}" loading="lazy" />`
+        : renderAvatarInner();
+
+      const repostHtml = post.reposted_by && post.reposted_by.name
+        ? `<div class="tweet-context">
+            <span class="tweet-context-icon retweet">${ICONS.retweet}</span>
+            <span>${escapeHtml(post.reposted_by.name)}さんがリツイートしました</span>
+          </div>`
+        : '';
+
       const mediaHtml = Array.isArray(post.media) && post.media.length > 0
         ? `<div class="live-media${post.media.length === 1 ? ' single' : ''}">
             ${post.media.map(u => `<img src="${escapeHtml(u)}" alt="ポストの画像" loading="lazy" />`).join('')}
@@ -1956,14 +1983,15 @@
           data-url="${escapeHtml(post.url)}"
           aria-label="最新のポスト"
         >
+          ${repostHtml}
           <div class="tweet-row">
             <div class="tweet-left">
-              <div class="avatar" aria-hidden="true">${renderAvatarInner()}</div>
+              <div class="avatar" aria-hidden="true">${avatarHtml}</div>
             </div>
             <div class="tweet-body">
               <div class="tweet-header">
-                <span class="tweet-fullname">月待ルフラン</span>
-                <span class="tweet-username">@tukimatirefrain</span>
+                <span class="tweet-fullname">${escapeHtml(authorName)}</span>
+                <span class="tweet-username">@${escapeHtml(authorScreenName)}</span>
                 <span class="tweet-dot" aria-hidden="true">·</span>
                 <span class="tweet-cat">${escapeHtml(formatLivePostTime(post.created_at))}</span>
               </div>
