@@ -145,10 +145,6 @@
       border-bottom-color: #55ACEE;
     }
 
-    .gnav-item.is-dummy {
-      cursor: default;
-    }
-
     .gnav-logo {
       display: flex;
       align-items: center;
@@ -164,11 +160,33 @@
       height: auto;
     }
 
-    .gnav-search {
+    .gnav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
       justify-self: end;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .gnav-search {
       position: relative;
+      flex: 1;
       width: 100%;
       max-width: 240px;
+    }
+
+    .gnav-x-link {
+      color: #66757F;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .gnav-x-link:hover {
+      color: #0084B4;
     }
 
     .gnav-search-icon {
@@ -904,6 +922,199 @@
       font-size: 12px;
     }
 
+    a.action {
+      text-decoration: none;
+    }
+
+    /* ビュー切替タブ（ツイート／作品） */
+    .view-tabs {
+      display: flex;
+      margin: 0;
+      padding: 0 16px;
+      list-style: none;
+      border-top: 1px solid #E1E8ED;
+    }
+
+    .view-tab {
+      min-height: 40px;
+      margin: 0;
+      padding: 8px 16px;
+      border: 0;
+      border-bottom: 4px solid transparent;
+      background: none;
+      color: #66757F;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .view-tab:hover {
+      color: #0084B4;
+    }
+
+    .view-tab.is-active {
+      color: #292F33;
+      border-bottom-color: #55ACEE;
+    }
+
+    .view-tab-count {
+      color: #8899A6;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    /* このページについて（ホーム側サイドバー） */
+    .about-body {
+      padding: 0 16px 16px;
+    }
+
+    .about-text {
+      margin: 0 0 8px;
+      color: #292F33;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .about-links {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* 投稿ボックス（ホーム先頭） */
+    .compose {
+      display: flex;
+      gap: 8px;
+      padding: 16px;
+      border-bottom: 1px solid #E1E8ED;
+      background-color: #F5F8FA;
+    }
+
+    .compose-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .compose-input {
+      display: block;
+      width: 100%;
+      height: 36px;
+      margin: 0;
+      padding: 8px;
+      border: 1px solid #CCD6DD;
+      border-radius: 5px;
+      background-color: #FFFFFF;
+      color: #292F33;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.45;
+      resize: none;
+      box-sizing: border-box;
+    }
+
+    .compose-input:focus {
+      height: 80px;
+      border-color: #0084B4;
+      outline: none;
+    }
+
+    .compose-footer {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .compose-note {
+      flex: 1;
+      min-width: 0;
+      color: #8899A6;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .compose-count {
+      color: #8899A6;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .compose-count.is-warn {
+      color: #E0245E;
+      font-weight: 700;
+    }
+
+    .compose-count.is-over {
+      color: #E0245E;
+      font-weight: 700;
+    }
+
+    .compose-btn {
+      min-height: 32px;
+      margin: 0;
+      padding: 0 16px;
+      border: 1px solid #0084B4;
+      border-radius: 4px;
+      background-color: #55ACEE;
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .compose-btn:disabled {
+      border-color: #CCD6DD;
+      background-color: #CCD6DD;
+      cursor: default;
+    }
+
+    /* 引用ポストの入れ子カード */
+    .quote-card {
+      margin-top: 8px;
+      padding: 8px 16px;
+      border: 1px solid #E1E8ED;
+      border-radius: 5px;
+      background-color: #FFFFFF;
+    }
+
+    .quote-text {
+      margin: 4px 0 0;
+      color: #292F33;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .quote-text a {
+      color: #0084B4;
+    }
+
+    .quote-card .live-media {
+      margin-top: 8px;
+    }
+
+    /* ホーム末尾の注記 */
+    .feed-footer {
+      padding: 16px;
+      color: #8899A6;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .feed-footer p {
+      margin: 0 0 8px;
+    }
+
+    .feed-footer p:last-child {
+      margin-bottom: 0;
+    }
+
     /* 大型カード（commercial）／固定ツイート */
     .tweet.is-large .tweet-text {
       font-size: 16px;
@@ -1031,6 +1242,10 @@
 
       .gnav-search {
         max-width: none;
+      }
+
+      .gnav-x-link {
+        display: none;
       }
 
       .search-input {
@@ -1277,23 +1492,14 @@
               <span class="gnav-label">ホーム</span>
             </button>
           </li>
-          <li aria-hidden="true">
-            <span class="gnav-item is-dummy">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          <li>
+            <button type="button" class="gnav-item" id="nav-works-btn" aria-label="作品（作品目次を開く）">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
               </svg>
-              <span class="gnav-label">通知</span>
-            </span>
-          </li>
-          <li aria-hidden="true">
-            <span class="gnav-item is-dummy">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <span class="gnav-label">メッセージ</span>
-            </span>
+              <span class="gnav-label">作品</span>
+            </button>
           </li>
         </ul>
       </nav>
@@ -1303,25 +1509,28 @@
         <img src="assets/twitter-bird.svg" alt="" width="28" height="23" />
       </div>
 
-      <div class="gnav-search" role="search">
-        <svg class="gnav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input
-          type="search"
-          id="search-input"
-          class="search-input"
-          placeholder="作品名・シリーズ名・掲載サイトで検索"
-          autocomplete="off"
-          aria-label="作品を検索"
-        />
-        <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="検索語をクリア">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
+      <div class="gnav-right">
+        <div class="gnav-search" role="search">
+          <svg class="gnav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-        </button>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="作品名・シリーズ名で検索"
+            autocomplete="off"
+            aria-label="作品を検索"
+          />
+          <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="検索語をクリア">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <a class="gnav-x-link" href="https://x.com/tukimatirefrain" target="_blank" rel="noopener">Xで開く</a>
       </div>
     </div>
   </header>
@@ -1366,6 +1575,11 @@
         <li><span class="stat-label">カテゴリ</span><span class="stat-value js-stat-categories">7</span></li>
         <li><span class="stat-label">フォロワー</span><span class="stat-value">2,117</span></li>
       </ul>
+
+      <ul class="view-tabs" aria-label="ビュー切替">
+        <li><button type="button" class="view-tab is-active" id="view-tab-home" aria-pressed="true">ツイート</button></li>
+        <li><button type="button" class="view-tab" id="view-tab-works" aria-pressed="false">作品 <span class="view-tab-count js-stat-works">35</span></button></li>
+      </ul>
     </section>
 
     <div class="layout">
@@ -1386,14 +1600,29 @@
           </ul>
         </section>
 
-        <section class="module" aria-labelledby="category-module-title">
+        <section class="module" id="about-module" aria-labelledby="about-module-title">
+          <div class="module-header">
+            <h2 class="module-title" id="about-module-title">このページについて</h2>
+          </div>
+          <div class="about-body">
+            <p class="about-text">旧Twitter風の画面で、月待ルフランの公開ポストと作品を読むページです。</p>
+            <p class="about-text">最新ポストの最終更新：<span id="feed-updated-at">―</span></p>
+            <p class="about-links">
+              <a href="#/works">作品を見る</a>
+              ·
+              <a href="https://x.com/tukimatirefrain" target="_blank" rel="noopener">Xのプロフィール</a>
+            </p>
+          </div>
+        </section>
+
+        <section class="module hidden" id="category-module" aria-labelledby="category-module-title">
           <div class="module-header">
             <h2 class="module-title" id="category-module-title">カテゴリ</h2>
           </div>
           <ul class="side-list category-list" id="category-list"></ul>
         </section>
 
-        <section class="module" id="series-module" aria-labelledby="series-module-title">
+        <section class="module hidden" id="series-module" aria-labelledby="series-module-title">
           <div class="module-header">
             <h2 class="module-title" id="series-module-title">シリーズ</h2>
           </div>
@@ -1408,6 +1637,23 @@
         <div class="timeline-header">
           <h2 class="module-title" id="timeline-title">ツイート</h2>
           <span class="timeline-sub" id="timeline-sub"></span>
+        </div>
+        <div class="compose" id="compose-box">
+          <div class="avatar" id="compose-avatar" aria-hidden="true">月</div>
+          <div class="compose-main">
+            <textarea
+              id="compose-input"
+              class="compose-input"
+              rows="1"
+              placeholder="いまどうしてる？"
+              aria-label="いまどうしてる？"
+            ></textarea>
+            <div class="compose-footer">
+              <span class="compose-note">投稿はXで開きます</span>
+              <span class="compose-count" id="compose-count" aria-label="残り文字数">140</span>
+              <button type="button" class="compose-btn" id="compose-btn" disabled>ツイート</button>
+            </div>
+          </div>
         </div>
         <div id="timeline" aria-live="polite"></div>
       </section>
@@ -1425,31 +1671,12 @@
       </svg>
       <span>ホーム</span>
     </button>
-    <button type="button" class="ios-tab" data-tab="category" aria-label="カテゴリへ移動">
+    <button type="button" class="ios-tab" data-tab="works" aria-label="作品">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="8" y1="6" x2="21" y2="6"></line>
-        <line x1="8" y1="12" x2="21" y2="12"></line>
-        <line x1="8" y1="18" x2="21" y2="18"></line>
-        <line x1="3" y1="6" x2="3.01" y2="6"></line>
-        <line x1="3" y1="12" x2="3.01" y2="12"></line>
-        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
       </svg>
-      <span>カテゴリ</span>
-    </button>
-    <button type="button" class="ios-tab" data-tab="series" aria-label="シリーズへ移動">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="4" y1="9" x2="20" y2="9"></line>
-        <line x1="4" y1="15" x2="20" y2="15"></line>
-        <line x1="10" y1="3" x2="8" y2="21"></line>
-        <line x1="16" y1="3" x2="14" y2="21"></line>
-      </svg>
-      <span>シリーズ</span>
-    </button>
-    <button type="button" class="ios-tab" data-tab="timeline" aria-label="ツイート（タイムライン）へ移動">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-      </svg>
-      <span>ツイート</span>
+      <span>作品</span>
     </button>
     <button type="button" class="ios-tab" data-tab="search" aria-label="検索へ移動">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1457,6 +1684,14 @@
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
       <span>検索</span>
+    </button>
+    <button type="button" class="ios-tab" data-tab="x" aria-label="Xでプロフィールを開く">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <line x1="10" y1="14" x2="21" y2="3"></line>
+      </svg>
+      <span>X</span>
     </button>
   </nav>
 
@@ -1537,49 +1772,800 @@
     ];
     // === WORKS_DATA_END ===
 
-    // ==== LIVE_POST_START ====
-    // 本人の最新ポスト（X公開情報から取得した実データ。自動更新スクリプトはこのブロックを書き換える）
-    const LIVE_POST = {
-          "id": "2130588281175687201",
-          "url": "https://x.com/manatee_pr/status/2130588281175687201",
-          "author": {
-                "name": "サークル「マナティエトセトラ」広報部",
-                "screen_name": "manatee_pr",
-                "avatar_url": "https://pbs.twimg.com/profile_images/2126917400373436416/l5O5tj0U_200x200.jpg"
-          },
-          "reposted_by": {
-                "name": "月待ルフラン",
-                "screen_name": "tukimatirefrain"
-          },
-          "text": "🟨【#C109 まで残り“21”日！】\n冬コミ2日目12/30(水)「東3ホ34a」マナティエトセトラでは #映画グロテスクアンソロ を頒布予定！\n本日のサンプル:がまくんさん(@gama_rakugaki)&ひしさん(@hisibird)\n\n🍈通販→ https://www.melonbooks.co.jp/detail/detail.php?product_id=3973809\nBOOTH電子版 →https://manatee-iroiro.booth.pm/items/9287291",
-          "created_at": "2026-12-09T18:00:05+09:00",
-          "replies": 0,
-          "reposts": 20,
-          "likes": 43,
-          "views": 1519,
-          "media": [
-                "https://pbs.twimg.com/media/HY48GxQb0AAeNXU.jpg?name=medium",
-                "https://pbs.twimg.com/media/HY48GxRaUAAb3HJ.jpg?name=medium"
-          ]
-    };
-    // ==== LIVE_POST_END ====
+    // ==== LIVE_FEED_START ====
+// 本人の実ポスト（X公開情報から取得した実データ。将来の自動更新スクリプトはこのブロックを書き換える）
+const LIVE_FEED_UPDATED_AT = '2026-12-09T12:00:55Z';
+const LIVE_FEED = [
+  {
+    "id": "2130588281175687201",
+    "url": "https://x.com/manatee_pr/status/2130588281175687201",
+    "kind": "repost",
+    "created_at": "2026-12-09T09:00:05Z",
+    "created_timestamp": 1796806805,
+    "text": "🟨【#C109 まで残り“21”日！】\n冬コミ2日目12/30(水)「東3ホ34a」マナティエトセトラでは #映画グロテスクアンソロ を頒布予定！\n本日のサンプル:がまくんさん(@gama_rakugaki)&ひしさん(@hisibird)\n\n🍈通販→ https://www.melonbooks.co.jp/detail/detail.php?product_id=3973809\nBOOTH電子版 →https://manatee-iroiro.booth.pm/items/9287291",
+    "author": {
+      "name": "サークル「マナティエトセトラ」広報部",
+      "screen_name": "manatee_pr",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2126917400373436416/l5O5tj0U_200x200.jpg"
+    },
+    "reposted_by": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain"
+    },
+    "quote": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY48GxQb0AAeNXU.jpg?name=medium",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY48GxRaUAAb3HJ.jpg?name=medium",
+        "width": 1080,
+        "height": 1440
+      }
+    ],
+    "counts": {
+      "replies": 0,
+      "reposts": 22,
+      "likes": 49
+    }
+  },
+  {
+    "id": "2129880252319224069",
+    "url": "https://x.com/manatee_iroiro/status/2129880252319224069",
+    "kind": "repost",
+    "created_at": "2026-12-07T10:06:38Z",
+    "created_timestamp": 1796637998,
+    "text": "シオンとサトミとステラ",
+    "author": {
+      "name": "マナ@C109 2日目東３“ホ”34a",
+      "screen_name": "manatee_iroiro",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2039380695647404032/si0-VOSq_200x200.jpg"
+    },
+    "reposted_by": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain"
+    },
+    "quote": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY7azLUbsAAeOOH.jpg?name=medium",
+        "width": 1748,
+        "height": 1748
+      },
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY7azLLaoAAoqz9.jpg?name=medium",
+        "width": 1748,
+        "height": 1748
+      }
+    ],
+    "counts": {
+      "replies": 3,
+      "reposts": 52,
+      "likes": 190
+    }
+  },
+  {
+    "id": "2129575716711022625",
+    "url": "https://x.com/hisibird/status/2129575716711022625",
+    "kind": "repost",
+    "created_at": "2026-12-06T13:56:31Z",
+    "created_timestamp": 1796565391,
+    "text": "残酷なディストピア世界を描きました。\n#GROTESQQQUE\n#GTQ123",
+    "author": {
+      "name": "ひし",
+      "screen_name": "hisibird",
+      "avatar_url": "https://pbs.twimg.com/profile_images/1375040926792380417/vMGYAFTo_200x200.jpg"
+    },
+    "reposted_by": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain"
+    },
+    "quote": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY3F0oMaQAAa47r.jpg?name=medium",
+        "width": 2892,
+        "height": 4096
+      }
+    ],
+    "counts": {
+      "replies": 0,
+      "reposts": 114,
+      "likes": 506
+    }
+  },
+  {
+    "id": "2129142644685341007",
+    "url": "https://x.com/hisibird/status/2129142644685341007",
+    "kind": "repost",
+    "created_at": "2026-12-05T09:15:38Z",
+    "created_timestamp": 1796462138,
+    "text": "トーンの貼り方分かりました。",
+    "author": {
+      "name": "ひし",
+      "screen_name": "hisibird",
+      "avatar_url": "https://pbs.twimg.com/profile_images/1375040926792380417/vMGYAFTo_200x200.jpg"
+    },
+    "reposted_by": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain"
+    },
+    "quote": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYw78oMbYAEE5Jf.jpg?name=medium",
+        "width": 2891,
+        "height": 4096
+      }
+    ],
+    "counts": {
+      "replies": 1,
+      "reposts": 52,
+      "likes": 221
+    }
+  },
+  {
+    "id": "2129193870252761240",
+    "url": "https://x.com/hisibird/status/2129193870252761240",
+    "kind": "repost",
+    "created_at": "2026-12-05T12:39:11Z",
+    "created_timestamp": 1796474351,
+    "text": "なんかブラシを初めてインストールしてみたんで描きました。",
+    "author": {
+      "name": "ひし",
+      "screen_name": "hisibird",
+      "avatar_url": "https://pbs.twimg.com/profile_images/1375040926792380417/vMGYAFTo_200x200.jpg"
+    },
+    "reposted_by": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain"
+    },
+    "quote": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYxqibQb0AAcJlE.jpg?name=medium",
+        "width": 2892,
+        "height": 4096
+      }
+    ],
+    "counts": {
+      "replies": 2,
+      "reposts": 113,
+      "likes": 475
+    }
+  },
+  {
+    "id": "2129079982249099630",
+    "url": "https://x.com/tukimatirefrain/status/2129079982249099630",
+    "kind": "post",
+    "created_at": "2026-12-05T05:06:38Z",
+    "created_timestamp": 1796447198,
+    "text": "ああそっか私たちが前の世代に落ちるのは街中でAIと話し出した時だ",
+    "author": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+    },
+    "reposted_by": null,
+    "quote": null,
+    "media": [],
+    "counts": {
+      "replies": 0,
+      "reposts": 0,
+      "likes": 3
+    }
+  },
+  {
+    "id": "2128470988254019851",
+    "url": "https://x.com/T94761706/status/2128470988254019851",
+    "kind": "repost",
+    "created_at": "2026-12-03T12:46:43Z",
+    "created_timestamp": 1796302003,
+    "text": "セルマが可愛すぎるせいで横の白い害獣まで可愛く見えてしまう事をセルマ効果と呼んでる\n下のセルマ、ビジュ良すぎるだろ…",
+    "author": {
+      "name": "まほ",
+      "screen_name": "T94761706",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2129940345635082241/kkKdo4mY_200x200.jpg"
+    },
+    "reposted_by": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain"
+    },
+    "quote": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYnZFMcaoAAU078.jpg?name=medium",
+        "width": 1290,
+        "height": 1020
+      }
+    ],
+    "counts": {
+      "replies": 1,
+      "reposts": 29,
+      "likes": 304
+    }
+  },
+  {
+    "id": "2128826125787050275",
+    "url": "https://x.com/tukimatirefrain/status/2128826125787050275",
+    "kind": "quote",
+    "created_at": "2026-12-04T12:17:54Z",
+    "created_timestamp": 1796386674,
+    "text": "C109まで残り26日。\n寄稿しているアンソロジー『QQQUESTION』は、12月30日（水）東3ホ34aです。\n\nサンプル代わりに、非掲載分のグロテスクSS『光と夜』第三話を公開しました。\n夜パフェの店での決闘と、甘い「共食い」の行方。\n\nhttps://x.com/tukimatirefrain/status/2128824755189153992\n#映画グロテスクアンソロ",
+    "author": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+    },
+    "reposted_by": null,
+    "quote": {
+      "id": "2128414072651804868",
+      "url": "https://x.com/manatee_pr/status/2128414072651804868",
+      "text": "🟨📣【告知】\n#映画グロテスクアンソロ 頒布価格&通販と電子版のページを公開！\n\n【物理版】C109 2日目12/30(水)東3ホ34a「マナティエトセトラ」2000円\nhttps://webcatalog-auth.circle.ms/Perma/Circle/10473705/\n【物理版(通販)】メロンブックス 3142円+送料\nhttps://www.melonbooks.co.jp/detail/detail.php?product_id=3973809\n【電子版】BOOTH 2167円\nhttps://manatee-iroiro.booth.pm/items/9287291",
+      "author": {
+        "name": "サークル「マナティエトセトラ」広報部",
+        "screen_name": "manatee_pr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2126917400373436416/l5O5tj0U_200x200.jpg"
+      },
+      "created_at": "2026-12-03T09:00:33Z",
+      "created_timestamp": 1796288433,
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYmlTp3a8AAs7Yi.jpg?name=medium",
+          "width": 2508,
+          "height": 3541
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYmlTp2acAAiTcY.jpg?name=medium",
+          "width": 2508,
+          "height": 3541
+        }
+      ]
+    },
+    "media": [],
+    "counts": {
+      "replies": 0,
+      "reposts": 8,
+      "likes": 11
+    }
+  },
+  {
+    "id": "2128824755189153992",
+    "url": "https://x.com/tukimatirefrain/status/2128824755189153992",
+    "kind": "post",
+    "created_at": "2026-12-04T12:12:27Z",
+    "created_timestamp": 1796386347,
+    "text": "夜パフェの店で向き合う、アヤメとひかり。\n乱入するヒメコ。\n交錯する刃と、甘く溶け合う終幕。\n\n映画『GROTESQQQUE-グロテスク-』グロテスクSS\n『光と夜』第三話「SWEET CCCANNIBALISM」\n\nアンソロ『QQQUESTION』の宣伝を兼ね、非掲載分を公開しました。\n#GTQ123 https://x.com/i/article/2125835297015595008",
+    "author": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+    },
+    "reposted_by": null,
+    "quote": null,
+    "media": [],
+    "counts": {
+      "replies": 0,
+      "reposts": 3,
+      "likes": 16
+    }
+  },
+  {
+    "id": "2128491228174131232",
+    "url": "https://x.com/Remorco/status/2128491228174131232",
+    "kind": "repost",
+    "created_at": "2026-12-03T14:07:08Z",
+    "created_timestamp": 1796306828,
+    "text": "セルマちゃんを愛でよう",
+    "author": {
+      "name": "Rei",
+      "screen_name": "Remorco",
+      "avatar_url": "https://pbs.twimg.com/profile_images/1887327954327511040/_6duDgKU_200x200.jpg"
+    },
+    "reposted_by": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain"
+    },
+    "quote": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYnrfU1acAAEqln.jpg?name=medium",
+        "width": 1248,
+        "height": 2048
+      }
+    ],
+    "counts": {
+      "replies": 3,
+      "reposts": 119,
+      "likes": 794
+    }
+  },
+  {
+    "id": "2128649102552715520",
+    "url": "https://x.com/tukimatirefrain/status/2128649102552715520",
+    "kind": "quote",
+    "created_at": "2026-12-04T00:34:29Z",
+    "created_timestamp": 1796344469,
+    "text": "こちらのアンソロジーに『夜を食べる』を寄稿しました。\n屍体カニバ百合、カンナ×アヤメ+シオンの話です。\n素敵な企画に参加できて嬉しいです。よろしくお願いします！\n\n#映画グロテスクアンソロ",
+    "author": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+    },
+    "reposted_by": null,
+    "quote": {
+      "id": "2128414072651804868",
+      "url": "https://x.com/manatee_pr/status/2128414072651804868",
+      "text": "🟨📣【告知】\n#映画グロテスクアンソロ 頒布価格&通販と電子版のページを公開！\n\n【物理版】C109 2日目12/30(水)東3ホ34a「マナティエトセトラ」2000円\nhttps://webcatalog-auth.circle.ms/Perma/Circle/10473705/\n【物理版(通販)】メロンブックス 3142円+送料\nhttps://www.melonbooks.co.jp/detail/detail.php?product_id=3973809\n【電子版】BOOTH 2167円\nhttps://manatee-iroiro.booth.pm/items/9287291",
+      "author": {
+        "name": "サークル「マナティエトセトラ」広報部",
+        "screen_name": "manatee_pr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2126917400373436416/l5O5tj0U_200x200.jpg"
+      },
+      "created_at": "2026-12-03T09:00:33Z",
+      "created_timestamp": 1796288433,
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYmlTp3a8AAs7Yi.jpg?name=medium",
+          "width": 2508,
+          "height": 3541
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYmlTp2acAAiTcY.jpg?name=medium",
+          "width": 2508,
+          "height": 3541
+        }
+      ]
+    },
+    "media": [],
+    "counts": {
+      "replies": 0,
+      "reposts": 4,
+      "likes": 14
+    }
+  },
+  {
+    "id": "2128422002398502983",
+    "url": "https://x.com/markdyuridoo/status/2128422002398502983",
+    "kind": "repost",
+    "created_at": "2026-12-03T09:32:04Z",
+    "created_timestamp": 1796290324,
+    "text": "こちらのアンソロジーにノクターンのアヤシオ小説の「カルネアデスの板を手放して」を寄稿しました！よろしくお願いします！",
+    "author": {
+      "name": "ユリグルイ",
+      "screen_name": "markdyuridoo",
+      "avatar_url": "https://pbs.twimg.com/profile_images/1509693375330811905/FZI6tT32_200x200.jpg"
+    },
+    "reposted_by": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain"
+    },
+    "quote": {
+      "id": "2128414072651804868",
+      "url": "https://x.com/manatee_pr/status/2128414072651804868",
+      "text": "🟨📣【告知】\n#映画グロテスクアンソロ 頒布価格&通販と電子版のページを公開！\n\n【物理版】C109 2日目12/30(水)東3ホ34a「マナティエトセトラ」2000円\nhttps://webcatalog-auth.circle.ms/Perma/Circle/10473705/\n【物理版(通販)】メロンブックス 3142円+送料\nhttps://www.melonbooks.co.jp/detail/detail.php?product_id=3973809\n【電子版】BOOTH 2167円\nhttps://manatee-iroiro.booth.pm/items/9287291",
+      "author": {
+        "name": "サークル「マナティエトセトラ」広報部",
+        "screen_name": "manatee_pr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2126917400373436416/l5O5tj0U_200x200.jpg"
+      },
+      "created_at": "2026-12-03T09:00:33Z",
+      "created_timestamp": 1796288433,
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYmlTp3a8AAs7Yi.jpg?name=medium",
+          "width": 2508,
+          "height": 3541
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYmlTp2acAAiTcY.jpg?name=medium",
+          "width": 2508,
+          "height": 3541
+        }
+      ]
+    },
+    "media": [],
+    "counts": {
+      "replies": 0,
+      "reposts": 11,
+      "likes": 27
+    }
+  },
+  {
+    "id": "2128632081282748445",
+    "url": "https://x.com/tukimatirefrain/status/2128632081282748445",
+    "kind": "quote",
+    "created_at": "2026-12-03T23:26:50Z",
+    "created_timestamp": 1796340410,
+    "text": "おお！まんまと驚かされました\n綺麗ですね",
+    "author": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+    },
+    "reposted_by": null,
+    "quote": {
+      "id": "2128504946530329035",
+      "url": "https://x.com/hisibird/status/2128504946530329035",
+      "text": "目次が壮観なんよ！！！はよ読みたい！！！",
+      "author": {
+        "name": "ひし",
+        "screen_name": "hisibird",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1375040926792380417/vMGYAFTo_200x200.jpg"
+      },
+      "created_at": "2026-12-03T15:01:39Z",
+      "created_timestamp": 1796310099,
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYn34NHakAAntbQ.jpg?name=medium",
+          "width": 4096,
+          "height": 2864
+        }
+      ]
+    },
+    "media": [],
+    "counts": {
+      "replies": 0,
+      "reposts": 0,
+      "likes": 2
+    }
+  },
+  {
+    "id": "2128504946530329035",
+    "url": "https://x.com/hisibird/status/2128504946530329035",
+    "kind": "repost",
+    "created_at": "2026-12-03T15:01:39Z",
+    "created_timestamp": 1796310099,
+    "text": "目次が壮観なんよ！！！はよ読みたい！！！",
+    "author": {
+      "name": "ひし",
+      "screen_name": "hisibird",
+      "avatar_url": "https://pbs.twimg.com/profile_images/1375040926792380417/vMGYAFTo_200x200.jpg"
+    },
+    "reposted_by": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain"
+    },
+    "quote": {
+      "id": "2128414072651804868",
+      "url": "https://x.com/manatee_pr/status/2128414072651804868",
+      "text": "🟨📣【告知】\n#映画グロテスクアンソロ 頒布価格&通販と電子版のページを公開！\n\n【物理版】C109 2日目12/30(水)東3ホ34a「マナティエトセトラ」2000円\nhttps://webcatalog-auth.circle.ms/Perma/Circle/10473705/\n【物理版(通販)】メロンブックス 3142円+送料\nhttps://www.melonbooks.co.jp/detail/detail.php?product_id=3973809\n【電子版】BOOTH 2167円\nhttps://manatee-iroiro.booth.pm/items/9287291",
+      "author": {
+        "name": "サークル「マナティエトセトラ」広報部",
+        "screen_name": "manatee_pr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2126917400373436416/l5O5tj0U_200x200.jpg"
+      },
+      "created_at": "2026-12-03T09:00:33Z",
+      "created_timestamp": 1796288433,
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYmlTp3a8AAs7Yi.jpg?name=medium",
+          "width": 2508,
+          "height": 3541
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYmlTp2acAAiTcY.jpg?name=medium",
+          "width": 2508,
+          "height": 3541
+        }
+      ]
+    },
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYn34NHakAAntbQ.jpg?name=medium",
+        "width": 4096,
+        "height": 2864
+      }
+    ],
+    "counts": {
+      "replies": 2,
+      "reposts": 21,
+      "likes": 87
+    }
+  },
+  {
+    "id": "2128091520821805108",
+    "url": "https://x.com/kakarot_kana/status/2128091520821805108",
+    "kind": "repost",
+    "created_at": "2026-12-02T11:38:51Z",
+    "created_timestamp": 1796211531,
+    "text": "最近この役立たずがマジでやばい。\nコラボイベントや新グッズでスカさずに全力で頑張ってる感が良い。\nまどかみたいにセンターにはなれないけど後ろで愛想よく頑張ってるアイドルみたいでイイ。\nそして何より\"こっち側\"に対して全力で答えようとしてくれてる。",
+    "author": {
+      "name": "ちこりーた",
+      "screen_name": "kakarot_kana",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2128741827360817152/Ci62kjUr_200x200.jpg"
+    },
+    "reposted_by": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain"
+    },
+    "quote": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYh_9TVbcAAfTKl.jpg?name=medium",
+        "width": 665,
+        "height": 660
+      },
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYh_9TkbMAA_243.jpg?name=medium",
+        "width": 435,
+        "height": 940
+      },
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYh_9TZaMAAnYro.jpg?name=medium",
+        "width": 463,
+        "height": 872
+      }
+    ],
+    "counts": {
+      "replies": 10,
+      "reposts": 545,
+      "likes": 3705
+    }
+  },
+  {
+    "id": "2128104733831479575",
+    "url": "https://x.com/tukimatirefrain/status/2128104733831479575",
+    "kind": "quote",
+    "created_at": "2026-12-02T12:31:21Z",
+    "created_timestamp": 1796214681,
+    "text": "これやっぱりPixivだろ！！！！！\n〜grotesqqqueノクターン",
+    "author": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+    },
+    "reposted_by": null,
+    "quote": {
+      "id": "2128032136372601210",
+      "url": "https://x.com/tukimatirefrain/status/2128032136372601210",
+      "text": "新宿バルト9の『GROTESQQQUE-グロテスク-』発声大歓迎上映、参戦してきます！\nノクターンで声出しOK楽しみすぎるだろ",
+      "author": {
+        "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+        "screen_name": "tukimatirefrain",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+      },
+      "created_at": "2026-12-02T07:42:52Z",
+      "created_timestamp": 1796197372,
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYhJ8pebAAAwJbX.jpg?name=medium",
+          "width": 1394,
+          "height": 2048
+        }
+      ]
+    },
+    "media": [],
+    "counts": {
+      "replies": 0,
+      "reposts": 1,
+      "likes": 7
+    }
+  },
+  {
+    "id": "2128032136372601210",
+    "url": "https://x.com/tukimatirefrain/status/2128032136372601210",
+    "kind": "post",
+    "created_at": "2026-12-02T07:42:52Z",
+    "created_timestamp": 1796197372,
+    "text": "新宿バルト9の『GROTESQQQUE-グロテスク-』発声大歓迎上映、参戦してきます！\nノクターンで声出しOK楽しみすぎるだろ",
+    "author": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+    },
+    "reposted_by": null,
+    "quote": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYhJ8pebAAAwJbX.jpg?name=medium",
+        "width": 1394,
+        "height": 2048
+      }
+    ],
+    "counts": {
+      "replies": 0,
+      "reposts": 4,
+      "likes": 40
+    }
+  },
+  {
+    "id": "2127781935896469789",
+    "url": "https://x.com/tukimatirefrain/status/2127781935896469789",
+    "kind": "quote",
+    "created_at": "2026-12-01T15:08:40Z",
+    "created_timestamp": 1796137720,
+    "text": "『GROTESQQQUE-グロテスク-』5週目特典スペシャルマル秘メモ\n右中段のヒカリン、パッと見ただけでもより私好みのシャギー強めな銀髪系ボブ(ウルフ寄り)に見えるんだが目の錯覚かな？\n\nしふぉん以外ほぼ全て狂わせてきた女の説得力がすごい\n本当なら『反映』します",
+    "author": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+    },
+    "reposted_by": null,
+    "quote": {
+      "id": "2121260795023802504",
+      "url": "https://x.com/tukimatirefrain/status/2121260795023802504",
+      "text": "元トップアイドルと、居候のヴァンパイア。\n秘密の地下施設で交わす、二人だけの内緒話。\n\n映画『GROTESQQQUE-グロテスク-』グロテスクSS\n『光と夜』第一話「TOP SECCCRET」\n\nアンソロ『QQQUESTION』の宣伝を兼ね、非掲載分を公開しました。\n#GTQ123 https://x.com/i/article/2121243355137093632",
+      "author": {
+        "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+        "screen_name": "tukimatirefrain",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+      },
+      "created_at": "2026-11-13T15:15:59Z",
+      "created_timestamp": 1794582959,
+      "media": []
+    },
+    "media": [],
+    "counts": {
+      "replies": 0,
+      "reposts": 2,
+      "likes": 27
+    }
+  },
+  {
+    "id": "2127737977501843947",
+    "url": "https://x.com/tukimatirefrain/status/2127737977501843947",
+    "kind": "quote",
+    "created_at": "2026-12-01T12:13:59Z",
+    "created_timestamp": 1796127239,
+    "text": "欲しすぎる\n\nというか『必要』",
+    "author": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+    },
+    "reposted_by": null,
+    "quote": {
+      "id": "2127598698364653971",
+      "url": "https://x.com/i/status/2127598698364653971",
+      "unavailable": true
+    },
+    "media": [],
+    "counts": {
+      "replies": 0,
+      "reposts": 0,
+      "likes": 20
+    }
+  },
+  {
+    "id": "2127698023602118668",
+    "url": "https://x.com/tukimatirefrain/status/2127698023602118668",
+    "kind": "quote",
+    "created_at": "2026-12-01T09:35:14Z",
+    "created_timestamp": 1796117714,
+    "text": "参加します",
+    "author": {
+      "name": "月待ルフラン｜Nola原作大賞・大賞受賞",
+      "screen_name": "tukimatirefrain",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110382291289817088/z_VoAssr_200x200.jpg"
+    },
+    "reposted_by": null,
+    "quote": {
+      "id": "2127689168452981193",
+      "url": "https://x.com/manatee_iroiro/status/2127689168452981193",
+      "text": "💜🩵📣【告知】\n2027年3月22日まどマギ同人即売会「プリズムレコード18」合わせ\n#ほむさや合同2027 を立ち上げます！ほむさや(さやほむ)であれば全年齢でも成年向けでもOK。詳しくは画像をご覧ください\n\n参加フォーム▶︎https://forms.gle/RmUSvx2Sum11ftLX9\n\n表紙:柚木(@yumi_san0112)\n裏表紙:ぴかち(@pikachi_)",
+      "author": {
+        "name": "マナ@C109 2日目東３“ホ”34a",
+        "screen_name": "manatee_iroiro",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2039380695647404032/si0-VOSq_200x200.jpg"
+      },
+      "created_at": "2026-12-01T09:00:02Z",
+      "created_timestamp": 1796115602,
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYXAIVga4AAZDOA.jpg?name=medium",
+          "width": 2800,
+          "height": 2800
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYXAIVuaEAAGjUO.jpg?name=medium",
+          "width": 1280,
+          "height": 1280
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYXAIVkawAA8sPx.jpg?name=medium",
+          "width": 1280,
+          "height": 1280
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYXAIV6a0AAMUFJ.jpg?name=medium",
+          "width": 1280,
+          "height": 1280
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYXAIVvawAEaTzR.jpg?name=medium",
+          "width": 1280,
+          "height": 1280
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYXAIVibwAAPoWQ.jpg?name=medium",
+          "width": 1280,
+          "height": 1280
+        }
+      ]
+    },
+    "media": [],
+    "counts": {
+      "replies": 0,
+      "reposts": 2,
+      "likes": 19
+    }
+  }
+];
+// ==== LIVE_FEED_END ====
 
     const state = {
+      view: 'home',
       category: 'all',
       seriesId: '',
       query: ''
     };
 
-    // URLハッシュから初期カテゴリ復元
-    function readHashCategory() {
-      const h = (location.hash || '').replace(/^#/, '').trim();
-      return CATEGORIES.some(c => c.id === h) ? h : '';
+    // URLハッシュからビューとカテゴリを復元する
+    // 新形式: #/home / #/works / #/works/category/{categoryId}
+    // 旧形式: #{categoryId}（v3までのカテゴリハッシュ）は作品ビューとして読み替える
+    function parseRoute() {
+      const raw = (location.hash || '').replace(/^#/, '').trim();
+      if (!raw || raw === '/home') return { view: 'home', category: '' };
+      if (raw === '/works') return { view: 'works', category: 'all' };
+      const m = raw.match(/^\/works\/category\/([A-Za-z0-9_-]+)$/);
+      if (m && CATEGORIES.some(c => c.id === m[1])) return { view: 'works', category: m[1] };
+      if (CATEGORIES.some(c => c.id === raw)) return { view: 'works', category: raw };
+      return { view: 'home', category: '' };
+    }
+
+    function routeHash() {
+      if (state.view === 'works') {
+        return state.category && state.category !== 'all'
+          ? `#/works/category/${state.category}`
+          : '#/works';
+      }
+      return '#/home';
+    }
+
+    function syncHash() {
+      try {
+        history.replaceState(null, '', routeHash());
+      } catch (e) {}
     }
 
     (function initHashState() {
-      const h = readHashCategory();
-      if (h) {
-        state.category = h;
+      const route = parseRoute();
+      state.view = route.view;
+      if (route.category) {
+        state.category = route.category;
       }
     })();
 
@@ -1672,10 +2658,14 @@
         bannerEl.innerHTML = `<img src="${escapeHtml(BANNER_IMAGE_URL)}" alt="月待ルフラン ヘッダー画像" />`;
       }
       if (AVATAR_IMAGE_URL) {
-        ['profile-avatar', 'mini-avatar'].forEach(id => {
+        ['profile-avatar', 'mini-avatar', 'compose-avatar'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.innerHTML = renderAvatarInner();
         });
+      }
+      const feedUpdatedEl = document.getElementById('feed-updated-at');
+      if (feedUpdatedEl) {
+        feedUpdatedEl.textContent = formatFullDateTime(LIVE_FEED_UPDATED_AT) || '―';
       }
       const worksTotal = WORKS_DATA.length + 1; // 作品34件＋固定ポスト1件
       const categoryTotal = CATEGORIES.filter(c => c.id !== 'all').length;
@@ -1702,13 +2692,11 @@
     }
 
     function selectCategory(nextCat) {
+      state.view = 'works';
       state.category = nextCat;
       state.seriesId = '';
-      try {
-        history.replaceState(null, '', nextCat === 'all' ? location.pathname + location.search : `#${nextCat}`);
-      } catch (e) {}
-      renderSidebar();
-      renderTimeline();
+      syncHash();
+      applyView();
     }
 
     function renderCategoryList() {
@@ -1744,6 +2732,10 @@
       const visibleSeries = SERIES_LIST.filter(
         s => state.category === 'all' || s.category === state.category
       );
+      if (state.view !== 'works') {
+        moduleEl.classList.add('hidden');
+        return;
+      }
       if (visibleSeries.length === 0) {
         moduleEl.classList.add('hidden');
         list.innerHTML = '';
@@ -1943,24 +2935,86 @@
       return html;
     }
 
-    function formatLivePostTime(iso) {
+    function formatCount(n) {
+      const num = Number(n) || 0;
+      return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function formatFullDateTime(iso) {
       const d = new Date(iso);
       if (isNaN(d.getTime())) return '';
       const hh = String(d.getHours()).padStart(2, '0');
       const mm = String(d.getMinutes()).padStart(2, '0');
-      return `${d.getMonth() + 1}月${d.getDate()}日 ${hh}:${mm}`;
+      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${hh}:${mm}`;
     }
 
-    function renderLivePostHtml() {
-      const post = LIVE_POST;
-      if (!post || !post.url || !post.text) return '';
+    // フィード用時刻表示（旧Twitterの相対表記：今／n分／n時間／n日／M月d日／yyyy年M月d日）
+    function formatFeedTime(post) {
+      const ts = post && post.created_timestamp
+        ? Number(post.created_timestamp) * 1000
+        : Date.parse((post && post.created_at) || '');
+      if (!ts || isNaN(ts)) return '';
+      const d = new Date(ts);
+      const diffSec = Math.floor((Date.now() - ts) / 1000);
+      if (diffSec < 60) return '今';
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)}分`;
+      if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}時間`;
+      if (diffSec < 86400 * 7) return `${Math.floor(diffSec / 86400)}日`;
+      if (d.getFullYear() === new Date().getFullYear()) return `${d.getMonth() + 1}月${d.getDate()}日`;
+      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+    }
+
+    function renderFeedMediaHtml(media) {
+      const photos = (Array.isArray(media) ? media : [])
+        .filter(m => m && m.type === 'photo' && m.url);
+      if (photos.length === 0) return '';
+      return `<div class="live-media${photos.length === 1 ? ' single' : ''}">
+            ${photos.map((m, i) => `<img src="${escapeHtml(m.url)}" alt="ポストの画像${i + 1}" loading="lazy" />`).join('')}
+          </div>`;
+    }
+
+    function renderQuoteCardHtml(quote) {
+      if (!quote) return '';
+      // 引用元が取得できなかった場合は、本文を作らずURLへのリンクだけを表示する
+      if (quote.unavailable) {
+        if (!quote.url) return '';
+        return `
+              <div class="quote-card">
+                <div class="tweet-links">
+                  <span class="tweet-links-icon">${ICONS.link}</span>
+                  <a class="tweet-link" href="${escapeHtml(quote.url)}" target="_blank" rel="noopener">引用元のポストをXで開く</a>
+                </div>
+              </div>`;
+      }
+      if (!quote.text && !(Array.isArray(quote.media) && quote.media.length > 0)) return '';
+      const author = quote.author || {};
+      const authorName = author.name || '';
+      const authorScreenName = author.screen_name || '';
+      const mediaHtml = renderFeedMediaHtml(quote.media);
+      return `
+              <div class="quote-card">
+                <div class="tweet-header">
+                  <span class="tweet-fullname">${escapeHtml(authorName)}</span>
+                  <span class="tweet-username">@${escapeHtml(authorScreenName)}</span>
+                  <span class="tweet-dot" aria-hidden="true">·</span>
+                  <span class="tweet-cat">${escapeHtml(formatFeedTime(quote))}</span>
+                </div>
+                <p class="quote-text">${linkifyLiveText(quote.text)}</p>
+                ${mediaHtml}
+              </div>`;
+    }
+
+    function renderFeedPostHtml(post) {
+      if (!post || !post.id || !post.url) return '';
 
       const author = post.author || {};
-      const authorName = author.name || '月待ルフラン';
-      const authorScreenName = author.screen_name || 'tukimatirefrain';
+      const authorName = author.name || '';
+      const authorScreenName = author.screen_name || '';
       const avatarHtml = author.avatar_url
         ? `<img src="${escapeHtml(author.avatar_url)}" alt="${escapeHtml(authorName)}" loading="lazy" />`
-        : renderAvatarInner();
+        : (authorScreenName === 'tukimatirefrain'
+            ? renderAvatarInner()
+            : escapeHtml(authorName.slice(0, 1)));
 
       const repostHtml = post.reposted_by && post.reposted_by.name
         ? `<div class="tweet-context">
@@ -1969,11 +3023,9 @@
           </div>`
         : '';
 
-      const mediaHtml = Array.isArray(post.media) && post.media.length > 0
-        ? `<div class="live-media${post.media.length === 1 ? ' single' : ''}">
-            ${post.media.map(u => `<img src="${escapeHtml(u)}" alt="ポストの画像" loading="lazy" />`).join('')}
-          </div>`
-        : '';
+      const counts = post.counts || {};
+      const mediaHtml = renderFeedMediaHtml(post.media);
+      const quoteHtml = renderQuoteCardHtml(post.quote);
 
       return `
         <article
@@ -1981,7 +3033,7 @@
           tabindex="0"
           role="link"
           data-url="${escapeHtml(post.url)}"
-          aria-label="最新のポスト"
+          aria-label="${escapeHtml(authorName)}のポスト"
         >
           ${repostHtml}
           <div class="tweet-row">
@@ -1993,23 +3045,24 @@
                 <span class="tweet-fullname">${escapeHtml(authorName)}</span>
                 <span class="tweet-username">@${escapeHtml(authorScreenName)}</span>
                 <span class="tweet-dot" aria-hidden="true">·</span>
-                <span class="tweet-cat">${escapeHtml(formatLivePostTime(post.created_at))}</span>
+                <span class="tweet-cat">${escapeHtml(formatFeedTime(post))}</span>
               </div>
-              <p class="tweet-text live-text">${linkifyLiveText(post.text)}</p>
+              <p class="tweet-text live-text">${linkifyLiveText(post.text || '')}</p>
               ${mediaHtml}
+              ${quoteHtml}
               <div class="tweet-actions">
-                <span class="action action-reply">
+                <a class="action action-reply" href="https://twitter.com/intent/tweet?in_reply_to=${escapeHtml(post.id)}" target="_blank" rel="noopener" aria-label="返信する（Xで開く）">
                   ${ICONS.reply}
-                  <span>${post.replies}</span>
-                </span>
-                <span class="action action-retweet">
+                  <span>${formatCount(counts.replies)}</span>
+                </a>
+                <a class="action action-retweet" href="https://twitter.com/intent/retweet?tweet_id=${escapeHtml(post.id)}" target="_blank" rel="noopener" aria-label="リツイートする（Xで開く）">
                   ${ICONS.retweet}
-                  <span>${post.reposts}</span>
-                </span>
-                <span class="action action-fav">
+                  <span>${formatCount(counts.reposts)}</span>
+                </a>
+                <a class="action action-fav" href="https://twitter.com/intent/like?tweet_id=${escapeHtml(post.id)}" target="_blank" rel="noopener" aria-label="お気に入りに追加（Xで開く）">
                   ${ICONS.star}
-                  <span>${post.likes}</span>
-                </span>
+                  <span>${formatCount(counts.likes)}</span>
+                </a>
                 <button type="button" class="action share-btn" data-share-url="${escapeHtml(post.url)}" aria-label="リンクをコピー">
                   ${ICONS.share}
                   <span>共有</span>
@@ -2019,6 +3072,52 @@
           </div>
         </article>
       `;
+    }
+
+    // ホーム先頭の固定ポスト型・作品目次カード（作品ビューへの入口）
+    function renderWorksIndexCardHtml() {
+      const articleUrl = (PINNED_POST.urls && PINNED_POST.urls[1]) || PINNED_POST.url || '';
+      return `
+        <article
+          class="tweet is-pinned"
+          tabindex="0"
+          role="link"
+          data-action="works"
+          aria-label="作品目次を開く"
+        >
+          <div class="tweet-context">
+            <span class="tweet-context-icon">${ICONS.pin}</span>
+            <span>固定されたツイート</span>
+          </div>
+          <div class="tweet-row">
+            <div class="tweet-left">
+              <div class="avatar" aria-hidden="true">${renderAvatarInner()}</div>
+            </div>
+            <div class="tweet-body">
+              <div class="tweet-header">
+                <span class="tweet-fullname">月待ルフラン</span>
+                <span class="tweet-username">@tukimatirefrain</span>
+                <span class="tweet-dot" aria-hidden="true">·</span>
+                <span class="tweet-cat">作品目次</span>
+              </div>
+              <h3 class="tweet-text">${escapeHtml(PINNED_POST.title)}</h3>
+              <p class="tweet-summary">${escapeHtml(PINNED_POST.summary)}</p>
+              <div class="tweet-links">
+                <span class="tweet-links-icon">${ICONS.link}</span>
+                <a class="tweet-link" href="#/works">作品一覧を開く</a>
+                <a class="tweet-link" href="${escapeHtml(articleUrl)}" target="_blank" rel="noopener">X総合記事で開く</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // 投稿ボックスの送信先（Xインテント）。空文では空文字を返す
+    function buildComposeIntentUrl(text) {
+      const value = String(text || '');
+      if (!value.trim()) return '';
+      return `https://twitter.com/intent/tweet?text=${encodeURIComponent(value)}`;
     }
 
     function renderCategoryArticleBridgeHtml(catMeta) {
@@ -2053,6 +3152,7 @@
     }
 
     function resetFilters() {
+      state.view = 'works';
       state.category = 'all';
       state.seriesId = '';
       state.query = '';
@@ -2060,15 +3160,34 @@
       const clearBtn = document.getElementById('clear-search-btn');
       if (input) input.value = '';
       if (clearBtn) clearBtn.classList.remove('visible');
-      try {
-        history.replaceState(null, '', location.pathname + location.search);
-      } catch (e) {}
-      renderSidebar();
-      renderTimeline();
+      syncHash();
+      applyView();
     }
 
-    function renderTimeline() {
+    function renderHomeTimeline() {
       const container = document.getElementById('timeline');
+      const titleEl = document.getElementById('timeline-title');
+      const subEl = document.getElementById('timeline-sub');
+      if (titleEl) titleEl.textContent = 'ツイート';
+      if (subEl) subEl.textContent = `最新ポスト ${LIVE_FEED.length}件`;
+
+      const htmlParts = [renderWorksIndexCardHtml()];
+      LIVE_FEED.forEach(post => {
+        htmlParts.push(renderFeedPostHtml(post));
+      });
+      htmlParts.push(`
+        <div class="feed-footer">
+          <p>表示しているポストは、公開情報をもとに ${escapeHtml(formatFullDateTime(LIVE_FEED_UPDATED_AT))} 時点で取得したものです。</p>
+          <p><a href="https://x.com/tukimatirefrain" target="_blank" rel="noopener">Xでプロフィールを開く</a></p>
+        </div>
+      `);
+      container.innerHTML = htmlParts.join('');
+    }
+
+    function renderWorksTimeline() {
+      const container = document.getElementById('timeline');
+      const titleEl = document.getElementById('timeline-title');
+      if (titleEl) titleEl.textContent = '作品';
       const q = state.query.trim().toLowerCase();
 
       const filtered = WORKS_DATA.filter(item => {
@@ -2089,17 +3208,6 @@
       renderTimelineSub(filtered.length, q);
 
       const htmlParts = [];
-
-      // 「すべて」かつ未検索・シリーズ未選択時は先頭に最新ポストと固定ツイートを表示
-      if (state.category === 'all' && !q && !state.seriesId) {
-        htmlParts.push(renderLivePostHtml());
-        htmlParts.push(renderPostCardHtml({
-          ...PINNED_POST,
-          category: 'all',
-          seriesTitle: '',
-          genreTitle: ''
-        }, { pinned: true, badgeLabel: '総合案内' }));
-      }
 
       // 個別カテゴリ選択時は公開済みXアーティクルへの公式ブリッジカードを先頭または補助として表示
       if (state.category !== 'all' && !q && !state.seriesId) {
@@ -2131,6 +3239,64 @@
       container.innerHTML = htmlParts.join('');
     }
 
+    function renderTimeline() {
+      if (state.view === 'works') {
+        renderWorksTimeline();
+      } else {
+        renderHomeTimeline();
+      }
+    }
+
+    // ビュー（ホーム／作品）に応じた共通部品の表示と再描画
+    function applyView() {
+      const isWorks = state.view === 'works';
+
+      const homeTab = document.getElementById('view-tab-home');
+      const worksTab = document.getElementById('view-tab-works');
+      if (homeTab) {
+        homeTab.classList.toggle('is-active', !isWorks);
+        homeTab.setAttribute('aria-pressed', String(!isWorks));
+      }
+      if (worksTab) {
+        worksTab.classList.toggle('is-active', isWorks);
+        worksTab.setAttribute('aria-pressed', String(isWorks));
+      }
+
+      const navHome = document.getElementById('nav-home-btn');
+      const navWorks = document.getElementById('nav-works-btn');
+      if (navHome) navHome.classList.toggle('is-current', !isWorks);
+      if (navWorks) navWorks.classList.toggle('is-current', isWorks);
+
+      const aboutModule = document.getElementById('about-module');
+      const categoryModule = document.getElementById('category-module');
+      if (aboutModule) aboutModule.classList.toggle('hidden', isWorks);
+      if (categoryModule) categoryModule.classList.toggle('hidden', !isWorks);
+
+      const composeBox = document.getElementById('compose-box');
+      if (composeBox) composeBox.style.display = isWorks ? 'none' : '';
+
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) {
+        searchInput.placeholder = isWorks
+          ? '作品名・シリーズ名・掲載サイトで検索'
+          : '作品名・シリーズ名で検索';
+      }
+
+      document.querySelectorAll('.ios-tab').forEach(btn => {
+        const name = btn.getAttribute('data-tab');
+        btn.classList.toggle('is-active', name === (isWorks ? 'works' : 'home'));
+      });
+
+      renderSidebar();
+      renderTimeline();
+    }
+
+    function setView(nextView) {
+      state.view = nextView === 'works' ? 'works' : 'home';
+      syncHash();
+      applyView();
+    }
+
     function openRow(row) {
       const targetUrl = row.getAttribute('data-url');
       if (targetUrl) window.open(targetUrl, '_blank', 'noopener');
@@ -2141,8 +3307,7 @@
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       setupProfileMedia();
-      renderSidebar();
-      renderTimeline();
+      applyView();
 
       const timelineEl = document.getElementById('timeline');
 
@@ -2157,6 +3322,12 @@
           resetFilters();
           return;
         }
+        const worksCard = ev.target.closest('[data-action="works"]');
+        if (worksCard && !ev.target.closest('a, button')) {
+          setView('works');
+          scrollToTimelineOnMobile();
+          return;
+        }
         if (ev.target.closest('a, button')) return;
         const row = ev.target.closest('.tweet');
         if (row) openRow(row);
@@ -2168,37 +3339,70 @@
         if (!row || ev.target !== row) return;
         if (ev.key === 'Enter' || ev.key === ' ') {
           ev.preventDefault();
-          openRow(row);
+          if (row.hasAttribute('data-action')) {
+            setView('works');
+            scrollToTimelineOnMobile();
+          } else {
+            openRow(row);
+          }
         }
       });
 
       document.getElementById('nav-home-btn').addEventListener('click', () => {
+        setView('home');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // iOS風タブバー（スマホ表示のみ）：既存の絞り込み・スクロール機能へ接続
-      const tabBtns = document.querySelectorAll('.ios-tab');
-      const setActiveTab = name => {
-        tabBtns.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-tab') === name));
+      document.getElementById('nav-works-btn').addEventListener('click', () => {
+        setView('works');
+        scrollToTimelineOnMobile();
+      });
+
+      document.getElementById('view-tab-home').addEventListener('click', () => {
+        setView('home');
+      });
+
+      document.getElementById('view-tab-works').addEventListener('click', () => {
+        setView('works');
+        scrollToTimelineOnMobile();
+      });
+
+      // 投稿ボックス（送信先はXインテント。ページ内では投稿しない）
+      const composeInput = document.getElementById('compose-input');
+      const composeCount = document.getElementById('compose-count');
+      const composeBtn = document.getElementById('compose-btn');
+      const COMPOSE_LIMIT = 140;
+      const updateCompose = () => {
+        const len = Array.from(composeInput.value).length;
+        const remain = COMPOSE_LIMIT - len;
+        composeCount.textContent = String(remain);
+        composeCount.classList.toggle('is-over', remain < 0);
+        composeCount.classList.toggle('is-warn', remain >= 0 && remain <= 20);
+        composeBtn.disabled = len === 0 || remain < 0;
       };
+      composeInput.addEventListener('input', updateCompose);
+      composeBtn.addEventListener('click', () => {
+        const url = buildComposeIntentUrl(composeInput.value);
+        if (url) window.open(url, '_blank', 'noopener');
+      });
+
+      // iOS風タブバー（スマホ表示のみ）：ホーム／作品／検索／X の4項目
+      const tabBtns = document.querySelectorAll('.ios-tab');
       tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           const name = btn.getAttribute('data-tab');
-          setActiveTab(name);
           if (name === 'home') {
-            resetFilters();
+            setView('home');
             window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (name === 'category') {
-            const el = document.getElementById('category-list');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else if (name === 'series') {
-            const el = document.getElementById('series-module');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else if (name === 'timeline') {
+          } else if (name === 'works') {
+            setView('works');
             scrollToTimelineOnMobile();
           } else if (name === 'search') {
+            if (state.view !== 'works') setView('works');
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setTimeout(() => searchInput.focus({ preventScroll: true }), 350);
+          } else if (name === 'x') {
+            window.open('https://x.com/tukimatirefrain', '_blank', 'noopener');
           }
         });
       });
@@ -2209,6 +3413,13 @@
       searchInput.addEventListener('input', () => {
         state.query = searchInput.value || '';
         clearBtn.classList.toggle('visible', state.query.length > 0);
+        if (state.view !== 'works' && state.query) {
+          // ホームで検索を始めたら作品ビューへ移動して結果を表示する
+          state.view = 'works';
+          syncHash();
+          applyView();
+          return;
+        }
         renderTimeline();
       });
 
@@ -2220,14 +3431,20 @@
         searchInput.focus();
       });
 
-      // ブラウザの戻る・進む等でハッシュが変わった場合にカテゴリを追従
+      // ブラウザの戻る・進む等でハッシュが変わった場合にビューとカテゴリを追従
       window.addEventListener('hashchange', () => {
-        const nextCat = readHashCategory() || 'all';
-        if (nextCat !== state.category) {
-          state.category = nextCat;
-          state.seriesId = '';
-          renderSidebar();
-          renderTimeline();
+        const route = parseRoute();
+        if (route.view === 'works') {
+          const nextCat = route.category || 'all';
+          if (state.view !== 'works' || nextCat !== state.category) {
+            state.view = 'works';
+            state.category = nextCat;
+            state.seriesId = '';
+            applyView();
+          }
+        } else if (state.view !== 'home') {
+          state.view = 'home';
+          applyView();
         }
       });
     });
