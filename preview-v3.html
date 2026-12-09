@@ -1571,9 +1571,9 @@
       </div>
 
       <ul class="profile-stats" aria-label="統計">
-        <li><span class="stat-label">作品</span><span class="stat-value js-stat-works">35</span></li>
-        <li><span class="stat-label">カテゴリ</span><span class="stat-value js-stat-categories">7</span></li>
-        <li><span class="stat-label">フォロワー</span><span class="stat-value">2,117</span></li>
+        <li><span class="stat-label">ツイート</span><span class="stat-value js-stat-tweets">2,633</span></li>
+        <li><span class="stat-label">フォロー中</span><span class="stat-value js-stat-following">1,705</span></li>
+        <li><span class="stat-label">フォロワー</span><span class="stat-value js-stat-followers">2,127</span></li>
       </ul>
 
       <ul class="view-tabs" aria-label="ビュー切替">
@@ -1594,9 +1594,9 @@
             </div>
           </div>
           <ul class="mini-stats">
-            <li><span class="stat-label">作品</span><span class="stat-value js-stat-works">35</span></li>
-            <li><span class="stat-label">カテゴリ</span><span class="stat-value js-stat-categories">7</span></li>
-            <li><span class="stat-label">フォロワー</span><span class="stat-value">2,117</span></li>
+            <li><span class="stat-label">ツイート</span><span class="stat-value js-stat-tweets">2,633</span></li>
+            <li><span class="stat-label">フォロー中</span><span class="stat-value js-stat-following">1,705</span></li>
+            <li><span class="stat-label">フォロワー</span><span class="stat-value js-stat-followers">2,127</span></li>
           </ul>
         </section>
 
@@ -1606,6 +1606,7 @@
           </div>
           <div class="about-body">
             <p class="about-text">旧Twitter風の画面で、月待ルフランの公開ポストと作品を読むページです。</p>
+            <p class="about-text">作品は全<span class="js-stat-works">35</span>件・<span class="js-stat-categories">7</span>カテゴリを「作品」ビューに掲載しています。</p>
             <p class="about-text">最新ポストの最終更新：<span id="feed-updated-at">―</span></p>
             <p class="about-links">
               <a href="#/works">作品を見る</a>
@@ -1775,6 +1776,7 @@
     // ==== LIVE_FEED_START ====
 // 本人の実ポスト（X公開情報から取得した実データ。将来の自動更新スクリプトはこのブロックを書き換える）
 const LIVE_FEED_UPDATED_AT = '2026-12-09T12:00:55Z';
+const PROFILE_STATS = { tweets: 2633, following: 1705, followers: 2127 };
 const LIVE_FEED = [
   {
     "id": "2130588281175687201",
@@ -2671,6 +2673,9 @@ const LIVE_FEED = [
       const categoryTotal = CATEGORIES.filter(c => c.id !== 'all').length;
       document.querySelectorAll('.js-stat-works').forEach(el => { el.textContent = String(worksTotal); });
       document.querySelectorAll('.js-stat-categories').forEach(el => { el.textContent = String(categoryTotal); });
+      document.querySelectorAll('.js-stat-tweets').forEach(el => { el.textContent = formatCount(PROFILE_STATS.tweets); });
+      document.querySelectorAll('.js-stat-following').forEach(el => { el.textContent = formatCount(PROFILE_STATS.following); });
+      document.querySelectorAll('.js-stat-followers').forEach(el => { el.textContent = formatCount(PROFILE_STATS.followers); });
     }
 
     function isMobileLayout() {
