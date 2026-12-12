@@ -1,0 +1,68 @@
+# 巻き戻り検知
+#  - push のたびと毎日1回、一度直した問題がページに戻っていないかを調べる
+#  - 見つけた問題は Issue「巻き戻り検知：要確認」で知らせ、なくなったら自動で閉じる
+#  - push・公開・他の作業は一切止めない（問題が見つかってもこのジョブは成功扱い）
+#  - 検査の中身：scripts/regression_check.py（文言・データ）と scripts/regression_check_ui.cjs（画面）
+#  - 基準：scripts/regression_baseline.json（作品の追加・削除・改題を正本どおり行ったら更新する）
+name: 巻き戻り検知
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "43 21 * * *" # 毎日 21:43 UTC = 日本時間 6:43
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: regression-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 画面検査用のブラウザを用意
+        run: |
+          npm i --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: 画面の検査
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node scripts/regression_check_ui.cjs http://127.0.0.1:8765/index.html ui.json \
+            || echo '{"problems":[],"skipped":["画面の検査そのものが動きませんでした（Actions のログを確認してください）"]}' > ui.json
+
+      - name: 文言・データの検査と結果のまとめ
+        id: check
+        run: python3 scripts/regression_check.py --ui-json ui.json --report regression_report.md
+
+      - name: 要確認の Issue を更新
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FOUND: ${{ steps.check.outputs.found }}
+        run: |
+          LABEL="巻き戻り検知"
+          TITLE="巻き戻り検知：要確認"
+          existing=$(gh issue list --repo "${{ github.repository }}" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ "$FOUND" = "true" ]; then
+            gh label create "$LABEL" --repo "${{ github.repository }}" --color "E0245E" --description "一度直した問題がページに戻っていないかの自動検査" 2>/dev/null || true
+            if [ -n "$existing" ]; then
+              gh issue edit "$existing" --repo "${{ github.repository }}" --body-file regression_report.md
+            else
+              gh issue create --repo "${{ github.repository }}" --title "$TITLE" --label "$LABEL" --body-file regression_report.md
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" --repo "${{ github.repository }}" --comment "指摘がすべて解消したため、自動で閉じます。"
+          fi

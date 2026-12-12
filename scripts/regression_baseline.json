@@ -1,0 +1,153 @@
+{
+ "_説明": "巻き戻り検知の基準。v4 全面差し替え（b33526a）の直前の版（0c44e48、2026-12-09 時点。12/2 の第二話登録まで反映済み）の作品データ。作品の追加・削除・改題を正本（カタログ）に合わせて行ったときは、この一覧も同じ内容に更新する。",
+ "基準コミット": "0c44e48",
+ "works": {
+  "original-mushihime": {
+   "title": "虫めづる姫君の死因究明録",
+   "category": "original"
+  },
+  "original-shinimodori99": {
+   "title": "死に戻りの悪役令嬢、99回死んだその次",
+   "category": "original"
+  },
+  "original-t-bunkentai": {
+   "title": "内閣府国家情報局特殊探索群T分遣隊",
+   "category": "original"
+  },
+  "original-isabella": {
+   "title": "転生悪役令嬢イザベラ、婚約破棄も魔法も筋肉で粉砕します！",
+   "category": "original"
+  },
+  "original-oshikatsu-maid": {
+   "title": "祝・推し発見！――推し活メイドの聖戦録：銀髪令嬢の処刑を阻止せよ、転生者リリアの執念",
+   "category": "original"
+  },
+  "original-finder": {
+   "title": "ファインダーを覗く君、ファインダー越しの君",
+   "category": "original"
+  },
+  "original-yubisaki": {
+   "title": "カノジョの指先が夜を裂く",
+   "category": "original"
+  },
+  "original-gym": {
+   "title": "体育館で、きみの傷跡を舐めた話",
+   "category": "original"
+  },
+  "original-fact-emotion": {
+   "title": "ファクト＆エモーション～互いの記録を付ける新聞部の少女達の話～",
+   "category": "original"
+  },
+  "original-maou-legal": {
+   "title": "魔王軍の法務部",
+   "category": "original"
+  },
+  "original-kotodama": {
+   "title": "恋する言霊、ダダ漏れです！",
+   "category": "original"
+  },
+  "original-teito-sowaka": {
+   "title": "帝都ソワカ ――喪服の女が、人喰いの神魔に命じる",
+   "category": "original"
+  },
+  "original-christmas-super-eve": {
+   "title": "クリスマススーパーイブ",
+   "category": "original"
+  },
+  "original-ai-proof": {
+   "title": "生成AI証明不能",
+   "category": "original"
+  },
+  "original-tsundere-loop": {
+   "title": "『もう、顔も見たくない』と言われた日からループが始まったので、ツンデレなあなたの本心を見つけにいきます",
+   "category": "original"
+  },
+  "original-queen-oshikatsu": {
+   "title": "心を失った最強メイドを、今度はわたくしが『推し』ます！――氷の女王の推し活奮闘録：推しに推させろ、セレスティーナの情念",
+   "category": "original"
+  },
+  "original-alderia": {
+   "title": "アルデリア死因究明録～屍は『神託』を否定する～",
+   "category": "original"
+  },
+  "original-hyouka-tomoshibi": {
+   "title": "氷華の姫と灯火の錬金師――月夜に紡ぐ、約束の物語",
+   "category": "original"
+  },
+  "original-sommelier": {
+   "title": "追放ソムリエ、神の舌で異世界醸造無双――霊脈味覚と時酵で革命する美酒冒険譚",
+   "category": "original"
+  },
+  "activity-nola-interview": {
+   "title": "立ち止まった先で見つけた、小説家という可能性",
+   "category": "activity"
+  },
+  "activity-nola-award": {
+   "title": "第1回Nola原作大賞・大賞",
+   "category": "activity"
+  },
+  "activity-nola-early": {
+   "title": "第1回Nola原作大賞・早期受賞内定",
+   "category": "activity"
+  },
+  "activity-ai-celestina-review": {
+   "title": "AIセレスティーナ様による第1話ぶった斬りレビュー",
+   "category": "other"
+  },
+  "activity-ai-celestina-selection": {
+   "title": "AIセレスティーナ選！ 第1話高得点作品紹介企画",
+   "category": "other"
+  },
+  "x-2114566330515161138": {
+   "title": "ほむら、映画に誘う（整理用仮題）",
+   "category": "fanworks"
+  },
+  "x-2114603853220114716": {
+   "title": "映画を見た帰りに（整理用仮題）",
+   "category": "fanworks"
+  },
+  "x-2115194388557242470": {
+   "title": "トトロを見る約束（整理用仮題）",
+   "category": "fanworks"
+  },
+  "x-2119126276707582076": {
+   "title": "仁美の特等席（整理用仮題）",
+   "category": "fanworks"
+  },
+  "x-2119904573200678963": {
+   "title": "暁美ほむらの『愛』の起源についての調査記録 No.01-00",
+   "category": "fanworks"
+  },
+  "x-2119730922962706799": {
+   "title": "まどかと一緒に謝りに（整理用仮題）",
+   "category": "fanworks"
+  },
+  "x-2119824965822484969": {
+   "title": "感情のあるインキュベーター（整理用仮題）",
+   "category": "fanworks"
+  },
+  "x-2119989925517181434": {
+   "title": "助六の任務（整理用仮題）",
+   "category": "fanworks"
+  },
+  "x-2120009738868158587": {
+   "title": "助六、円環の理へ（整理用仮題）",
+   "category": "fanworks"
+  },
+  "x-2121260795023802504": {
+   "title": "第一話「TOP SECCCRET」",
+   "category": "fanworks"
+  },
+  "x-2123608049009279411": {
+   "title": "第二話「TRUE QQQUEEN」",
+   "category": "fanworks"
+  }
+ },
+ "第1話": {
+  "_説明": "各シリーズの本当の第1話（作者のX記事「二次創作SS」で2026-12-02に照合）。「第1話から読む」のリンク先はこのどれかでなければならない。",
+  "廻天後if｜箱庭管理まどかと恋人繋ぎほむらシリーズ": "2108853437714878816",
+  "ファーストテイク悪魔ほむら世界シリーズ": "2115333393680593038",
+  "1周目世界if｜まどかマミシリーズ": "2119904573200678963",
+  "光と夜": "2121260795023802504"
+ }
+}

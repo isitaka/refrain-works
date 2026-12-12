@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 # 自動点検スクリプトが作る Issue 本文（Actions 内でのみ使用）
 auto_update_report.md
+# 巻き戻り検知が Actions 内で作る作業ファイル
+node_modules/
+ui.json
+regression_report.md
