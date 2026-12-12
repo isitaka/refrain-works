@@ -1157,6 +1157,98 @@
       font-size: 15px;
     }
 
+    /* 収録0件カテゴリの案内 */
+    .category-notice {
+      margin: 0;
+      padding: 16px;
+      border-bottom: 1px solid #E1E8ED;
+      color: #66757F;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .category-notice strong {
+      color: #292F33;
+    }
+
+    /* 段階表示（もっと見る／閉じる） */
+    .load-more-wrap {
+      padding: 12px 16px;
+      border-top: 1px solid #E1E8ED;
+      background-color: #F5F8FA;
+      text-align: center;
+    }
+
+    .load-more-btn {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid #E1E8ED;
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      color: #0084B4;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .load-more-btn:hover {
+      border-color: #AAB8C2;
+      background-color: #F5F8FA;
+    }
+
+    .load-more-btn:focus-visible {
+      outline: 2px solid #0084B4;
+      outline-offset: 2px;
+    }
+
+    /* フッター（ページの終わり） */
+    /* 水色の地（#C0DEED）の上でも読めるよう、文字は濃いめ（コントラスト比 5.2／リンク 5.6） */
+    .site-footer {
+      padding: 24px 16px 8px;
+      color: #4A5864;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .footer-end {
+      margin: 0 0 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+      margin-bottom: 8px;
+    }
+
+    .footer-links a,
+    .footer-top-btn {
+      color: #00577E;
+      font-size: 13px;
+    }
+
+    .footer-top-btn {
+      padding: 0;
+      border: 0;
+      background: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-top-btn:hover {
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 12px;
+    }
+
     /* 空状態 */
     .empty-state {
       padding: 48px 16px;
@@ -1669,6 +1761,16 @@
         <div id="timeline" aria-live="polite"></div>
       </section>
     </div>
+
+    <footer class="site-footer">
+      <p class="footer-end" id="footer-end">― 作品目次はここまでです ―</p>
+      <nav class="footer-links" aria-label="フッターリンク">
+        <a href="https://x.com/tukimatirefrain" target="_blank" rel="noopener noreferrer">X @tukimatirefrain</a>
+        <a href="https://x.com/tukimatirefrain/status/2123334147577917845" target="_blank" rel="noopener noreferrer">X総合記事（作品目次）</a>
+        <button type="button" class="footer-top-btn" id="footer-top-btn">ページの先頭へ ↑</button>
+      </nav>
+      <p class="footer-copy">© 月待ルフラン</p>
+    </footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1716,7 +1818,7 @@
     // 公開済み7カテゴリ＋総合記事メタデータ（2026-11-26_refrain_blog_materials.md 正本）
     const CATEGORIES = [
       { id: 'all',        tabLabel: 'すべて',               fullLabel: 'すべての作品・記録',             articleUrl: 'https://x.com/tukimatirefrain/status/2123334147577917845', publishedCountLabel: '全7カテゴリ' },
-      { id: 'commercial', tabLabel: '📚 商業作品',          fullLabel: '📚 商業作品',                   articleUrl: 'https://x.com/tukimatirefrain/status/2123324172680237380', publishedCountLabel: '本文リンク形式（xx件）' },
+      { id: 'commercial', tabLabel: '📚 商業作品',          fullLabel: '📚 商業作品',                   articleUrl: 'https://x.com/tukimatirefrain/status/2123324172680237380', publishedCountLabel: '掲載0件・公式発表後に追加' },
       { id: 'original',   tabLabel: '✒️ オリジナル作品',     fullLabel: '✒️ オリジナル作品（一次創作）',  articleUrl: 'https://x.com/tukimatirefrain/status/2123324333670248587', publishedCountLabel: '作品19件' },
       { id: 'fanworks',   tabLabel: '🌙 二次創作SS',        fullLabel: '🌙 二次創作SS',                 articleUrl: 'https://x.com/tukimatirefrain/status/2123324493334766075', publishedCountLabel: 'X記事カード51枚' },
       { id: 'critique',   tabLabel: '🔎 考察・感想',        fullLabel: '🔎 話題作の考察・映画などの感想', articleUrl: 'https://x.com/tukimatirefrain/status/2123324682984444108', publishedCountLabel: 'X記事カード72枚' },
@@ -1779,7 +1881,8 @@
       {"id": "x-2119824965822484969", "order": 31, "title": "感情のあるインキュベーター（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2119824965822484969", "urls": ["https://x.com/tukimatirefrain/status/2119824965822484969"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-firsttake", "seriesTitle": "ファーストテイク悪魔ほむら世界シリーズ", "thumbnail": ""},
       {"id": "x-2119989925517181434", "order": 32, "title": "助六の任務（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2119989925517181434", "urls": ["https://x.com/tukimatirefrain/status/2119989925517181434"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-firsttake", "seriesTitle": "ファーストテイク悪魔ほむら世界シリーズ", "thumbnail": ""},
       {"id": "x-2120009738868158587", "order": 33, "title": "助六、円環の理へ（整理用仮題）", "summary": "", "url": "https://x.com/tukimatirefrain/status/2120009738868158587", "urls": ["https://x.com/tukimatirefrain/status/2120009738868158587"], "category": "fanworks", "kind": "main", "genreId": "madoka", "genreTitle": "魔法少女まどか☆マギカ", "seriesId": "madoka-firsttake", "seriesTitle": "ファーストテイク悪魔ほむら世界シリーズ", "thumbnail": ""},
-      {"id": "x-2121260795023802504", "order": 34, "title": "光と夜 第一話「TOP SECCCRET」", "summary": "", "url": "https://x.com/tukimatirefrain/status/2121260795023802504", "urls": ["https://x.com/tukimatirefrain/status/2121260795023802504"], "category": "fanworks", "kind": "main", "genreId": "grotesqqque", "genreTitle": "GROTESQQQUE－グロテスク－", "seriesId": "grotes-hikari-yoru", "seriesTitle": "光と夜", "thumbnail": ""}
+      {"id": "x-2121260795023802504", "order": 34, "title": "第一話「TOP SECCCRET」", "summary": "", "url": "https://x.com/tukimatirefrain/status/2121260795023802504", "urls": ["https://x.com/tukimatirefrain/status/2121260795023802504"], "category": "fanworks", "kind": "main", "genreId": "grotesqqque", "genreTitle": "GROTESQQQUE－グロテスク－", "seriesId": "grotes-hikari-yoru", "seriesTitle": "光と夜", "thumbnail": ""},
+      {"id": "x-2123608049009279411", "order": 35, "title": "第二話「TRUE QQQUEEN」", "summary": "", "url": "https://x.com/tukimatirefrain/status/2123608049009279411", "urls": ["https://x.com/tukimatirefrain/status/2123608049009279411"], "category": "fanworks", "kind": "main", "genreId": "grotesqqque", "genreTitle": "GROTESQQQUE－グロテスク－", "seriesId": "grotes-hikari-yoru", "seriesTitle": "光と夜", "thumbnail": ""}
     ];
     // === WORKS_DATA_END ===
 
@@ -2538,12 +2641,19 @@ const LIVE_FEED = [
 ];
 // ==== LIVE_FEED_END ====
 
+    // 段階表示の1ページ分（作品一覧の初期表示件数／「もっと見る」1回分の追加件数）
+    const PAGE_SIZE = 8;
+
     const state = {
       view: 'home',
       category: 'all',
       seriesId: '',
-      query: ''
+      query: '',
+      visibleCount: PAGE_SIZE
     };
+
+    // 絞り込み条件の署名（変わったら段階表示を先頭に戻すために保持）
+    let lastFilterSignature = null;
 
     // URLハッシュからビューとカテゴリを復元する
     // 新形式: #/home / #/works / #/works/category/{categoryId}
@@ -2679,7 +2789,7 @@ const LIVE_FEED = [
       if (feedUpdatedEl) {
         feedUpdatedEl.textContent = formatFullDateTime(LIVE_FEED_UPDATED_AT) || '―';
       }
-      const worksTotal = WORKS_DATA.length + 1; // 作品34件＋固定ポスト1件
+      const worksTotal = WORKS_DATA.length; // 作品データの件数そのもの（固定ポストは作品ではないので数えない）
       const categoryTotal = CATEGORIES.filter(c => c.id !== 'all').length;
       document.querySelectorAll('.js-stat-works').forEach(el => { el.textContent = String(worksTotal); });
       document.querySelectorAll('.js-stat-categories').forEach(el => { el.textContent = String(categoryTotal); });
@@ -2885,6 +2995,7 @@ const LIVE_FEED = [
           role="link"
           data-url="${escapeHtml(primaryUrl)}"
           aria-label="${escapeHtml(item.title)}"
+          ${opts.workIndex !== undefined ? `data-work-index="${opts.workIndex}"` : ''}
         >
           ${contextHtml}
           <div class="tweet-row">
@@ -3170,20 +3281,35 @@ const LIVE_FEED = [
       return renderPostCardHtml(bridgeItem, { badgeLabel: 'Xアーティクル正本' });
     }
 
-    function renderTimelineSub(filteredCount, q) {
+    function renderTimelineSub(filteredCount, q, shownCount = filteredCount, bridgeShown = false) {
       const subEl = document.getElementById('timeline-sub');
       if (!subEl) return;
       const catMeta = getCategoryMeta(state.category);
       const parts = [displayLabel(catMeta.fullLabel)];
-      parts.push(state.category === 'all' && !q && !state.seriesId
-        ? `${WORKS_DATA.length}件の作品・記録`
-        : `${filteredCount}件を表示中`);
+      let countText;
+      if (filteredCount === 0 && bridgeShown) {
+        countText = '収録0件（X記事のみ表示）';
+      } else {
+        countText = shownCount < filteredCount
+          ? `${shownCount}／${filteredCount}件を表示中`
+          : `${filteredCount}件を表示中`;
+        if (bridgeShown) countText += '（＋X記事）';
+      }
+      parts.push(countText);
       if (state.seriesId) {
         const series = SERIES_LIST.find(s => s.id === state.seriesId);
         if (series) parts.push(toHashtags(series.label).map(t => `#${t}`).join(' '));
       }
       if (q) parts.push(`「${state.query.trim()}」で検索`);
       subEl.textContent = parts.join(' · ');
+    }
+
+    function updateFooterEnd(remaining) {
+      const el = document.getElementById('footer-end');
+      if (!el) return;
+      if (state.view !== 'works') el.textContent = '― 最新ポストはここまでです ―';
+      else if (remaining > 0) el.textContent = `― 残り${remaining}件は「もっと見る」で表示できます ―`;
+      else el.textContent = '― 作品目次はここまでです ―';
     }
 
     function resetFilters() {
@@ -3217,9 +3343,10 @@ const LIVE_FEED = [
         </div>
       `);
       container.innerHTML = htmlParts.join('');
+      updateFooterEnd(0);
     }
 
-    function renderWorksTimeline() {
+    function renderWorksTimeline(renderOpts = {}) {
       const container = document.getElementById('timeline');
       const titleEl = document.getElementById('timeline-title');
       if (titleEl) titleEl.textContent = '作品';
@@ -3240,24 +3367,37 @@ const LIVE_FEED = [
         return haystack.includes(q);
       });
 
-      renderTimelineSub(filtered.length, q);
+      // 絞り込み条件（カテゴリ／シリーズ／検索語）が変わったら段階表示を先頭に戻す
+      const filterSignature = `${state.category}|${state.seriesId}|${state.query}`;
+      if (filterSignature !== lastFilterSignature) {
+        state.visibleCount = PAGE_SIZE;
+        lastFilterSignature = filterSignature;
+      }
+      // 段階表示：先頭から visibleCount 件だけを描画する
+      const visibleItems = filtered.slice(0, state.visibleCount);
+
+      // 個別カテゴリ選択時は公開済みXアーティクルへの公式ブリッジカードを先頭に表示
+      const catMeta = getCategoryMeta(state.category);
+      const showBridge = state.category !== 'all' && !q && !state.seriesId && Boolean(catMeta.articleUrl) &&
+        (filtered.length === 0 || ['fanworks', 'critique', 'mousou', 'commercial', 'activity', 'other'].includes(state.category));
+
+      renderTimelineSub(filtered.length, q, visibleItems.length, showBridge);
 
       const htmlParts = [];
 
-      // 個別カテゴリ選択時は公開済みXアーティクルへの公式ブリッジカードを先頭または補助として表示
-      if (state.category !== 'all' && !q && !state.seriesId) {
-        const catMeta = getCategoryMeta(state.category);
-        if (filtered.length === 0 || ['fanworks', 'critique', 'mousou', 'commercial', 'activity', 'other'].includes(state.category)) {
-          htmlParts.push(renderCategoryArticleBridgeHtml(catMeta));
+      if (showBridge) {
+        if (filtered.length === 0) {
+          htmlParts.push(`<p class="category-notice"><strong>このカテゴリの作品は、まだこの目次に収録していません。</strong>下のX記事で最新の状態を読めます。</p>`);
         }
+        htmlParts.push(renderCategoryArticleBridgeHtml(catMeta));
       }
 
-      filtered.forEach((item, idx) => {
-        const prev = idx > 0 ? filtered[idx - 1] : null;
-        const next = idx < filtered.length - 1 ? filtered[idx + 1] : null;
+      visibleItems.forEach((item, idx) => {
+        const prev = idx > 0 ? visibleItems[idx - 1] : null;
+        const next = idx < visibleItems.length - 1 ? visibleItems[idx + 1] : null;
         const threadContinue = Boolean(item.seriesId && next && next.seriesId === item.seriesId);
         const threadChild = Boolean(item.seriesId && prev && prev.seriesId === item.seriesId);
-        htmlParts.push(renderPostCardHtml(item, { threadContinue, threadChild }));
+        htmlParts.push(renderPostCardHtml(item, { threadContinue, threadChild, workIndex: idx }));
       });
 
       if (htmlParts.length === 0) {
@@ -3268,10 +3408,25 @@ const LIVE_FEED = [
             <button type="button" class="reset-btn" id="reset-filter-btn">すべて表示に戻す</button>
           </div>
         `;
+        updateFooterEnd(0);
         return;
       }
 
+      // 段階表示ボタン：残りがある間は「もっと見る」、全件表示後は「閉じる」
+      if (filtered.length > PAGE_SIZE) {
+        htmlParts.push(state.visibleCount < filtered.length
+          ? `<div class="load-more-wrap"><button type="button" class="load-more-btn" id="load-more-btn">もっと見る（残り${filtered.length - state.visibleCount}件）</button></div>`
+          : `<div class="load-more-wrap"><button type="button" class="load-more-btn" id="collapse-btn">閉じる（先頭${PAGE_SIZE}件に戻す）</button></div>`);
+      }
+
       container.innerHTML = htmlParts.join('');
+      updateFooterEnd(filtered.length - visibleItems.length);
+
+      // 「もっと見る」で増えた最初のカードへフォーカスを移す（押したボタンは再描画で消えるため）
+      if (typeof renderOpts.newFrom === 'number') {
+        const firstNew = container.querySelector(`[data-work-index="${renderOpts.newFrom}"]`);
+        if (firstNew) firstNew.focus({ preventScroll: true });
+      }
     }
 
     function renderTimeline() {
@@ -3357,6 +3512,22 @@ const LIVE_FEED = [
           resetFilters();
           return;
         }
+        if (ev.target.closest('#load-more-btn')) {
+          const newFrom = state.visibleCount;
+          state.visibleCount += PAGE_SIZE;
+          renderWorksTimeline({ newFrom });
+          return;
+        }
+        if (ev.target.closest('#collapse-btn')) {
+          state.visibleCount = PAGE_SIZE;
+          renderWorksTimeline();
+          // 畳むとページが縮むので、一覧の先頭が見える位置へ戻す
+          const section = document.getElementById('timeline-section');
+          if (section && section.getBoundingClientRect().top < 0) section.scrollIntoView({ block: 'start' });
+          const more = document.getElementById('load-more-btn');
+          if (more) more.focus({ preventScroll: true });
+          return;
+        }
         const worksCard = ev.target.closest('[data-action="works"]');
         if (worksCard && !ev.target.closest('a, button')) {
           setView('works');
@@ -3391,6 +3562,10 @@ const LIVE_FEED = [
       document.getElementById('nav-works-btn').addEventListener('click', () => {
         setView('works');
         scrollToTimelineOnMobile();
+      });
+
+      document.getElementById('footer-top-btn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       document.getElementById('view-tab-home').addEventListener('click', () => {
